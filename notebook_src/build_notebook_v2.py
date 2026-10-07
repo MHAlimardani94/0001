@@ -48,7 +48,7 @@ else:
 
 code(r"""
 # 2) Install (same transformers version as the frozen v1.0 run)
-!pip -q install "transformers==4.51.3" "huggingface_hub<1.0" decord openpyxl xlsxwriter pandas numpy tqdm scenedetect librosa open_clip_torch timm
+!pip -q install "transformers==4.51.3" "huggingface_hub<1.0" decord openpyxl xlsxwriter pandas numpy tqdm scenedetect librosa open_clip_torch timm einops
 print('installed')
 """)
 

@@ -44,7 +44,7 @@ print('CPU threads used:', torch.get_num_threads())
 
 code(r"""
 # 2) Install (same transformers version as the frozen v1.0 run)
-%pip install -q "transformers==4.51.3" "huggingface_hub<1.0" decord openpyxl xlsxwriter pandas numpy tqdm scenedetect librosa open_clip_torch timm imageio-ffmpeg
+%pip install -q "transformers==4.51.3" "huggingface_hub<1.0" decord openpyxl xlsxwriter pandas numpy tqdm scenedetect librosa open_clip_torch timm einops imageio-ffmpeg
 print('installed')
 """)
 
