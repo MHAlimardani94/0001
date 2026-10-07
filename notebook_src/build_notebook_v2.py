@@ -125,10 +125,19 @@ def get_model():
         print('InternVideo2 loaded')
     return _model
 
+V_MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 1, 3, 1, 1)
+V_STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 1, 3, 1, 1)
+
+def preprocess(frames):
+    # official InternVideo2 demo preprocessing: resize to 224x224, scale to [0,1], ImageNet mean/std, shape [1,T,3,224,224]
+    x = frames.float() / 255.0                                            # T,C,H,W
+    x = F.interpolate(x, size=(224, 224), mode='bilinear', align_corners=False)
+    return ((x.unsqueeze(0) - V_MEAN) / V_STD)
+
 @torch.inference_mode()
 def encode_clip(frames):
-    feat = get_model().encode_vision(frames.to(DEVICE).half(), test=True).float()
-    return F.normalize(feat, dim=-1).squeeze(0).cpu()
+    feat = get_model().encode_vision(preprocess(frames).to(DEVICE).half(), test=True).float()
+    return F.normalize(feat, dim=-1).reshape(-1).cpu()
 
 def l2n(x, axis=-1):
     return x / np.clip(np.linalg.norm(x, axis=axis, keepdims=True), 1e-12, None)
