@@ -91,17 +91,9 @@ MODEL_ID, DEVICE = 'OpenGVLab/InternVideo2_CLIP_S', 'cuda'
 NUM_FRAMES, CLIP_SECONDS, STRIDE_SECONDS, EMB_DIM = 8, 8.0, 4.0, 512
 
 def make_clip_starts(duration, clip_seconds=CLIP_SECONDS, stride_seconds=STRIDE_SECONDS):
-    if duration <= clip_seconds:
-        return [0.0]
-    starts = list(np.arange(0.0, duration - clip_seconds + 1e-9, stride_seconds, dtype=float))
-    last_start = duration - clip_seconds
-    if not starts or starts[-1] < last_start - 1e-6:
-        starts.append(float(last_start))
-    clean = []
-    for s in starts:
-        if not clean or abs(s - clean[-1]) > 1e-6:
-            clean.append(float(s))
-    return clean
+    # Rule of the FIRST REAL RUN (verified from its checkpoints: 198.24 s -> 50 windows, 186.98 s -> 47 windows):
+    # a window starts every 4 s until the end of the video; windows near the end are clipped at the video end.
+    return [i * stride_seconds for i in range(max(1, math.ceil(duration / stride_seconds)))]
 
 def sample_video_clip(vr, fps, start_sec, end_sec, num_frames=8):
     n = len(vr)
@@ -160,31 +152,17 @@ if OLD_CKPT.exists():
             print('unreadable old checkpoint', p.name, e)
 print('old checkpoints with window embeddings:', len(OLD_INDEX))
 
-# video-level vectors (and window counts) of the first real run, for the reproducibility check
-def norm_key(x): return re.sub(r'[^0-9a-z]+', '', Path(str(x)).stem.lower())
+# video-level vectors of the FIRST REAL RUN (files in .../embeddings, identified by the video's SHA-256)
 OLD_VEC = {}
 if OLD_ANALYSIS is not None and (OLD_ANALYSIS / 'embeddings').exists():
-    for p in (OLD_ANALYSIS / 'embeddings').rglob('*.np[yz]'):
+    for p in (OLD_ANALYSIS / 'embeddings').rglob('*.npz'):
         try:
-            z = np.load(p, allow_pickle=True)
-            if p.suffix == '.npy':
-                if z.ndim == 1 and z.shape[0] == EMB_DIM: OLD_VEC[norm_key(p.name)] = dict(vec=z, n_windows=None)
-                continue
-            arrs = {k: z[k] for k in z.files}
-            vec = next((a for a in arrs.values() if getattr(a, 'shape', None) == (EMB_DIM,)), None)
-            if vec is None:
-                vec = next((a.reshape(-1) for a in arrs.values() if getattr(a, 'shape', None) == (1, EMB_DIM)), None)
-            nwin = next((int(arrs[k]) for k in arrs if 'window' in k.lower() and np.ndim(arrs[k]) == 0), None)
-            label = next((str(arrs[k]) for k in arrs if any(t in k.lower() for t in ('file', 'name', 'path', 'source')) and np.ndim(arrs[k]) == 0), p.name)
-            if vec is not None: OLD_VEC[norm_key(label)] = dict(vec=vec, n_windows=nwin)
+            z = np.load(p, allow_pickle=False)
+            OLD_VEC[str(z['source_sha256'].item())] = dict(vec=z['embedding'].astype(np.float64), n_windows=int(z['n_windows']),
+                                                           duration=float(z['duration_sec']))
         except Exception as e:
             print('skip', p.name, e)
 print('first-run video vectors found:', len(OLD_VEC))
-def old_vec_for(fname):
-    k = norm_key(fname)
-    if k in OLD_VEC: return OLD_VEC[k]
-    hits = [v for kk, v in OLD_VEC.items() if k in kk or kk in k]
-    return hits[0] if len(hits) == 1 else None
 """)
 
 code(r"""
@@ -333,7 +311,7 @@ print('pipeline ready')
 
 code(r"""
 # 7) SMOKE TEST (first time only): extract ONE video from scratch and compare with the old v1.0 window embeddings
-smoke = next((p for p in list_videos(KPOP_DIR) if p.name in OLD_INDEX or old_vec_for(p.name) is not None), list_videos(KPOP_DIR)[0])
+smoke = list_videos(KPOP_DIR)[0]
 d = OUT / 'smoke_test' / slug(smoke.name); d.mkdir(parents=True, exist_ok=True)
 for f in d.glob('*'): f.unlink()
 print('smoke video:', smoke.name)
@@ -357,10 +335,11 @@ if smoke.name in OLD_INDEX:
     cos_min = float((l2n(old) * l2n(E)).sum(1).min()) if same_n else float('nan')
     checks['same number of windows as v1.0'] = same_n
     checks[f'window vectors match v1.0 (min cos={cos_min:.4f} > 0.995)'] = same_n and cos_min > 0.995
-ov = old_vec_for(smoke.name)
+ov = OLD_VEC.get(json.loads((d / 'info.json').read_text())['sha256'] if (d / 'info.json').exists() else sha256(smoke))
 if ov is not None:
-    c = float(l2n(ov['vec'].astype(np.float64)) @ l2n(E.mean(0)))
-    checks[f'video vector matches first run (cos={c:.4f} > 0.995)'] = c > 0.995
+    c = float(l2n(ov['vec']) @ l2n(E.mean(0)))
+    print(f'cosine with first-run vector = {c:.4f}  (>0.995 identical pipeline; 0.98-0.995 nearly identical, tell me; <0.98 different)')
+    checks['video vector matches first run (cos > 0.995)'] = c > 0.995
     if ov['n_windows'] is not None:
         checks[f"window count matches first run ({len(E)} vs {ov['n_windows']})"] = len(E) == ov['n_windows']
 else:
