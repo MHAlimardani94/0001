@@ -282,7 +282,7 @@ def stage_audio(path, d, sr=22050, hop_sec=0.5):
     wav = d / 'audio.wav'
     if not wav.exists():
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(path), '-ac', '1', '-ar', str(sr), str(wav)], check=True)
-    y, _ = librosa.load(wav, sr=sr); hop = int(sr * hop_sec)
+    y, _ = librosa.load(wav, sr=sr); hop = int(sr * hop_sec); gc.collect()
     tempo, beats = librosa.beat.beat_track(y=y, sr=sr)
     save_npz_atomic(out, hop_sec=np.float32(hop_sec), sr=np.int32(sr),
                     chroma=librosa.feature.chroma_cqt(y=y, sr=sr, hop_length=hop).astype(np.float32),
@@ -304,6 +304,7 @@ def stage_contact(path, d, seg=8.0, cols=6, tw=320):
         x, y = (i % cols) * tw, (i // cols) * (th + 18); s0 = int(t - seg / 2)
         sheet.paste(Image.fromarray(f).resize((tw, th)), (x, y + 18)); dr.text((x + 4, y + 2), f'seg {i+1:02d}  {s0//60}:{s0%60:02d}', fill='black')
     tmp = d / 'contact_sheet.tmp.jpg'; sheet.save(tmp, quality=80); os.replace(tmp, out)
+    del vr, fr, sheet; gc.collect()
     return 'done'
 
 STAGES = [('embeddings', stage_embeddings), ('visual', stage_visual), ('shots', stage_shots), ('audio', stage_audio), ('contact', stage_contact)]
@@ -325,7 +326,12 @@ def process_corpus(src_dir, corpus, only=None):
                 status[name] = 'ERROR: ' + repr(e)[:200]
         row = pd.DataFrame([{'time': time.strftime('%Y-%m-%d %H:%M'), 'file_name': p.name, **status}])
         row.to_csv(log_path, mode='a', header=not log_path.exists(), index=False)
-        print(f'[{i+1}/{len(files)}] {p.name[:60]} ->', {k: v for k, v in status.items() if not k.endswith('_s')})
+        gc.collect(); torch.cuda.empty_cache()
+        import psutil; ram = psutil.virtual_memory().percent
+        print(f'[{i+1}/{len(files)}] RAM {ram:.0f}% | {p.name[:55]} ->', {k: v for k, v in status.items() if not k.endswith('_s')})
+        if ram > 85:
+            print('RAM above 85%: stopping safely. Restart the session (Runtime > Restart session), run cells 1-6, then cell 8 again; finished videos are skipped.')
+            return
 print('pipeline ready')
 """)
 
