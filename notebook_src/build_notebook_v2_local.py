@@ -157,7 +157,7 @@ def save_npz_atomic(path, **kw):
     tmp = Path(str(path) + '.tmp.npz'); np.savez_compressed(tmp, **kw); os.replace(tmp, path)
 
 def save_json_atomic(path, obj):
-    tmp = Path(str(path) + '.tmp'); tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1)); os.replace(tmp, path)
+    tmp = Path(str(path) + '.tmp'); tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding='utf-8'); os.replace(tmp, path)
 import imageio_ffmpeg
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()   # ffmpeg shipped via pip (no conda needed)
 print('ffmpeg:', FFMPEG)
@@ -352,7 +352,7 @@ for name, fn in STAGES:
     t0 = time.time(); r = fn(smoke, d, force_new=True) if name == 'embeddings' else fn(smoke, d)
     print(f'  {name:10s}: {r} ({time.time()-t0:.0f}s)')
 z = np.load(d / 'embeddings.npz'); E = z['clip_embeddings']
-v = np.load(d / 'visual.npz'); a = np.load(d / 'audio.npz'); sh = json.loads((d / 'shots.json').read_text())
+v = np.load(d / 'visual.npz'); a = np.load(d / 'audio.npz'); sh = json.loads((d / 'shots.json').read_text(encoding='utf-8'))
 checks = {
     'embedding shape ok': E.ndim == 2 and E.shape[1] == EMB_DIM,
     'embeddings finite & unit length': bool(np.isfinite(E).all() and np.allclose(np.linalg.norm(E, axis=1), 1, atol=1e-3)),
@@ -368,7 +368,7 @@ if smoke.name in OLD_INDEX:
     cos_min = float((l2n(old) * l2n(E)).sum(1).min()) if same_n else float('nan')
     checks['same number of windows as v1.0'] = same_n
     checks[f'window vectors match v1.0 (min cos={cos_min:.4f} > 0.995)'] = same_n and cos_min > 0.995
-ov = OLD_VEC.get(json.loads((d / 'info.json').read_text())['sha256'] if (d / 'info.json').exists() else sha256(smoke))
+ov = OLD_VEC.get(json.loads((d / 'info.json').read_text(encoding='utf-8'))['sha256'] if (d / 'info.json').exists() else sha256(smoke))
 if ov is not None:
     c = float(l2n(ov['vec']) @ l2n(E.mean(0)))
     print(f'cosine with first-run vector = {c:.4f}  (>0.995 identical pipeline; 0.98-0.995 nearly identical, tell me; <0.98 different)')
@@ -399,7 +399,7 @@ def load_corpus(corpus):
     for d in sorted((OUT / 'per_video' / corpus).iterdir()):
         need = ['info.json', 'embeddings.npz', 'visual.npz', 'shots.json', 'audio.npz']
         if not all((d / n).exists() for n in need): continue
-        info = json.loads((d / 'info.json').read_text()); e = np.load(d / 'embeddings.npz', allow_pickle=True)
+        info = json.loads((d / 'info.json').read_text(encoding='utf-8')); e = np.load(d / 'embeddings.npz', allow_pickle=True)
         W = l2n(e['clip_embeddings'].astype(np.float64))
         rows[info['file_name']] = dict(dir=d, W=W, starts=e['clip_starts'], ends=e['clip_ends'], dur=float(e['duration_sec']),
                                        v=l2n(W.mean(0)), u=W.mean(0))
@@ -438,7 +438,7 @@ T['visual_repetition'] = rep; T['resultant_R'] = R; T['n_windows'] = nw
 
 # automatic features (means over the whole video)
 def feats(d):
-    v = np.load(d / 'visual.npz'); sh = json.loads((d / 'shots.json').read_text())['shots']; a = np.load(d / 'audio.npz')
+    v = np.load(d / 'visual.npz'); sh = json.loads((d / 'shots.json').read_text(encoding='utf-8'))['shots']; a = np.load(d / 'audio.npz')
     dur = float(v['n_frames']) / float(v['fps']); L = [e - s for s, e in sh] or [dur]
     mf = v['max_face_area']
     return dict(luminance=v['luminance'].mean(), contrast=v['contrast'].mean(), colorfulness=v['colorfulness'].mean(),
@@ -623,7 +623,7 @@ for _, r in chk.iterrows():
     sel = (np.clip(np.minimum(en, c + EXC) - np.maximum(st, c), 0, None) / (en - st)) >= 0.5
     if not sel.any(): continue
     exc_v[x] = l2n(W[sel].mean(0))
-    v = np.load(K[x]['dir'] / 'visual.npz'); sh = json.loads((K[x]['dir'] / 'shots.json').read_text())['shots']
+    v = np.load(K[x]['dir'] / 'visual.npz'); sh = json.loads((K[x]['dir'] / 'shots.json').read_text(encoding='utf-8'))['shots']
     inf = (v['t_frame'] >= c) & (v['t_frame'] < c + EXC); inm = (v['t_motion'] >= c) & (v['t_motion'] < c + EXC)
     exc_feat[x] = dict(chorus_start=c, ex_luminance=v['luminance'][inf].mean(), ex_contrast=v['contrast'][inf].mean(),
                        ex_motion=v['motion'][inm].mean(), ex_cuts_per_min=60 * sum(1 for s, e in sh if c < s < c + EXC) / EXC,
