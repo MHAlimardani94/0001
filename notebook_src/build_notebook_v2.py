@@ -103,7 +103,7 @@ def sample_video_clip(vr, fps, start_sec, end_sec, num_frames=8):
     k = min(num_frames, end_frame - start_frame)
     edges = np.linspace(start_frame, end_frame, k + 1).astype(int)
     idx = [min(int(edges[i]), n - 1) if int(edges[i + 1]) <= int(edges[i]) else (int(edges[i]) + int(edges[i + 1]) - 1) // 2 for i in range(k)]
-    return vr.get_batch(idx).permute(0, 3, 1, 2).contiguous()   # T,C,H,W uint8
+    return torch.from_numpy(vr.get_batch(idx).asnumpy()).permute(0, 3, 1, 2).contiguous()   # T,C,H,W uint8
 
 _model = None
 def get_model():
