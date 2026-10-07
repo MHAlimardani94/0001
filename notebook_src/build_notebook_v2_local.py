@@ -44,7 +44,7 @@ print('CPU threads used:', torch.get_num_threads())
 
 code(r"""
 # 2) Install (same transformers version as the frozen v1.0 run)
-%pip install -q "transformers==4.51.3" "huggingface_hub<1.0" decord openpyxl xlsxwriter pandas numpy tqdm scenedetect librosa open_clip_torch timm
+%pip install -q "transformers==4.51.3" "huggingface_hub<1.0" decord openpyxl xlsxwriter pandas numpy tqdm scenedetect librosa open_clip_torch timm imageio-ffmpeg
 print('installed')
 """)
 
@@ -158,6 +158,9 @@ def save_npz_atomic(path, **kw):
 
 def save_json_atomic(path, obj):
     tmp = Path(str(path) + '.tmp'); tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1)); os.replace(tmp, path)
+import imageio_ffmpeg
+FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()   # ffmpeg shipped via pip (no conda needed)
+print('ffmpeg:', FFMPEG)
 print('functions ready')
 """)
 
@@ -284,7 +287,7 @@ def stage_audio(path, d, sr=22050, hop_sec=0.5):
     import librosa
     wav = d / 'audio.wav'
     if not wav.exists():
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(path), '-ac', '1', '-ar', str(sr), str(wav)], check=True)
+        subprocess.run([FFMPEG, '-loglevel', 'error', '-y', '-i', str(path), '-ac', '1', '-ar', str(sr), str(wav)], check=True)
     y, _ = librosa.load(wav, sr=sr); hop = int(sr * hop_sec); gc.collect()
     tempo, beats = librosa.beat.beat_track(y=y, sr=sr)
     save_npz_atomic(out, hop_sec=np.float32(hop_sec), sr=np.int32(sr),
@@ -666,7 +669,7 @@ if best:
     src = {p.name: p for p in list_videos(KPOP_DIR)}
     for i, r in SEL.reset_index(drop=True).iterrows():
         outc = clip_dir / f"ET{i+1}_{r['level']}_{slug(r['file_name'])}.mp4"
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(r['chorus_start']), '-i', str(src[r['file_name']]), '-t', str(EXC),
+        subprocess.run([FFMPEG, '-loglevel', 'error', '-y', '-ss', str(r['chorus_start']), '-i', str(src[r['file_name']]), '-t', str(EXC),
                         '-c:v', 'libx264', '-crf', '16', '-c:a', 'aac', '-b:a', '192k', str(outc)], check=True)
     print('8 clips saved in', clip_dir)
 else:
