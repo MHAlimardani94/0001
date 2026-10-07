@@ -118,6 +118,14 @@ def sample_video_clip(vr, fps, start_sec, end_sec, num_frames=8):
     idx = [min(int(edges[i]), n - 1) if int(edges[i + 1]) <= int(edges[i]) else (int(edges[i]) + int(edges[i + 1]) - 1) // 2 for i in range(k)]
     return torch.from_numpy(vr.get_batch(idx).asnumpy()).permute(0, 3, 1, 2).contiguous()   # T,C,H,W uint8
 
+def window_frame_indices(n, fps, start_sec, end_sec, num_frames=8):
+    start_frame = max(0, int(round(start_sec * fps))); end_frame = min(n, int(round(end_sec * fps)))
+    if end_frame <= start_frame: end_frame = min(n, start_frame + 1)
+    if end_frame - start_frame < num_frames:
+        return np.linspace(start_frame, end_frame - 1, num_frames).round().astype(int).clip(0, n - 1).tolist()
+    edges = np.linspace(start_frame, end_frame, num_frames + 1).astype(int)
+    return [min(int(edges[i]), n - 1) if int(edges[i + 1]) <= int(edges[i]) else (int(edges[i]) + int(edges[i + 1]) - 1) // 2 for i in range(num_frames)]
+
 _model = None
 def get_model():
     global _model
@@ -222,15 +230,37 @@ def stage_embeddings(path, d, force_new=False):
         save_npz_atomic(out, clip_embeddings=z['clip_embeddings'], clip_starts=z['clip_starts'], clip_ends=z['clip_ends'],
                         fps=z['fps'], duration_sec=z['duration_sec'], source='v1.0 checkpoint ' + OLD_INDEX[path.name].name)
         return 'reused v1.0'
-    vr = VideoReader(str(path), ctx=cpu(0)); fps = float(vr.get_avg_fps()); dur = len(vr) / fps
-    E, S, Ee = [], [], []
-    for s in make_clip_starts(dur):
-        e = min(dur, s + CLIP_SECONDS)
-        E.append(encode_clip(sample_video_clip(vr, fps, s, e, NUM_FRAMES)).numpy().astype(np.float32)); S.append(s); Ee.append(e)
-    save_npz_atomic(out, clip_embeddings=np.stack(E), clip_starts=np.array(S, np.float32), clip_ends=np.array(Ee, np.float32),
-                    fps=np.float32(fps), duration_sec=np.float32(dur), source='extracted v2.0 (frozen v1.0 settings)')
-    del vr; gc.collect()
-    if DEVICE == 'cuda': torch.cuda.empty_cache()
+    vr = VideoReader(str(path), ctx=cpu(0)); fps = float(vr.get_avg_fps()); n = len(vr); dur = n / fps; del vr; gc.collect()
+    wins = [(s_, min(dur, s_ + CLIP_SECONDS)) for s_ in make_clip_starts(dur)]
+    win_idx = [window_frame_indices(n, fps, s_, e_, NUM_FRAMES) for s_, e_ in wins]
+    need = {}                                      # frame index -> windows that use it
+    for w, idx in enumerate(win_idx):
+        for j in idx: need.setdefault(j, set()).add(w)
+    # memory-light: read the video ONCE sequentially (no decord batch buffers), keep only frames still needed
+    cap = cv2.VideoCapture(str(path)); buf = {}; E = [None] * len(wins); nxt = 0; k = 0
+    last_needed = max(need)
+    while k <= last_needed:
+        if k in need:
+            ok, fr = cap.read()
+            if not ok: break
+            buf[k] = torch.from_numpy(cv2.cvtColor(fr, cv2.COLOR_BGR2RGB)).permute(2, 0, 1).contiguous()
+        else:
+            if not cap.grab(): break
+        while nxt < len(wins) and all(j in buf for j in win_idx[nxt]):     # window complete -> encode, free frames
+            E[nxt] = encode_clip(torch.stack([buf[j] for j in win_idx[nxt]])).numpy().astype(np.float32)
+            for j in set(win_idx[nxt]):
+                need[j].discard(nxt)
+                if not need[j]: buf.pop(j, None)
+            nxt += 1
+        k += 1
+    cap.release()
+    while nxt < len(wins):                         # frames past the decodable end: repeat the last decoded frame
+        last = buf[max(buf)] if buf else None
+        E[nxt] = encode_clip(torch.stack([buf.get(j, last) for j in win_idx[nxt]])).numpy().astype(np.float32); nxt += 1
+    save_npz_atomic(out, clip_embeddings=np.stack(E), clip_starts=np.array([w[0] for w in wins], np.float32),
+                    clip_ends=np.array([w[1] for w in wins], np.float32), fps=np.float32(fps), duration_sec=np.float32(dur),
+                    source='extracted v2.0 (frozen v1.0 settings, sequential cv2 read)')
+    buf.clear(); gc.collect()
     return 'extracted'
 
 def stage_visual(path, d, motion_fps=10.0, face_fps=2.0, small_w=320):
@@ -302,15 +332,23 @@ def stage_contact(path, d, seg=8.0, cols=6, tw=320):
     out = d / 'contact_sheet.jpg'
     if out.exists(): return 'skip'
     from PIL import Image, ImageDraw
-    vr = VideoReader(str(path), ctx=cpu(0)); fps = float(vr.get_avg_fps()); n = len(vr); dur = n / fps
-    times = np.arange(seg / 2, dur, seg); fr = vr.get_batch([min(n - 1, int(t * fps)) for t in times]).asnumpy()
+    cap = cv2.VideoCapture(str(path)); fps = cap.get(cv2.CAP_PROP_FPS) or 25.0; n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); dur = n / fps
+    times = np.arange(seg / 2, dur, seg); want = {min(n - 1, int(t * fps)): i for i, t in enumerate(times)}; got = {}; k = 0
+    while k <= max(want):
+        if k in want:
+            ok, f_ = cap.read()
+            if not ok: break
+            got[want[k]] = cv2.cvtColor(f_, cv2.COLOR_BGR2RGB)
+        elif not cap.grab(): break
+        k += 1
+    cap.release(); fr = np.stack([got[i] for i in sorted(got)]); times = times[sorted(got)]
     th = int(fr.shape[1] * tw / fr.shape[2]); rows = math.ceil(len(fr) / cols)
     sheet = Image.new('RGB', (cols * tw, rows * (th + 18)), 'white'); dr = ImageDraw.Draw(sheet)
     for i, (f, t) in enumerate(zip(fr, times)):
         x, y = (i % cols) * tw, (i // cols) * (th + 18); s0 = int(t - seg / 2)
         sheet.paste(Image.fromarray(f).resize((tw, th)), (x, y + 18)); dr.text((x + 4, y + 2), f'seg {i+1:02d}  {s0//60}:{s0%60:02d}', fill='black')
     tmp = d / 'contact_sheet.tmp.jpg'; sheet.save(tmp, quality=80); os.replace(tmp, out)
-    del vr, fr, sheet; gc.collect()
+    del fr, sheet, got; gc.collect()
     return 'done'
 
 STAGES = [('embeddings', stage_embeddings), ('visual', stage_visual), ('shots', stage_shots), ('audio', stage_audio), ('contact', stage_contact)]
