@@ -111,7 +111,10 @@ def sample_video_clip(vr, fps, start_sec, end_sec, num_frames=8):
     start_frame = max(0, int(round(start_sec * fps))); end_frame = min(n, int(round(end_sec * fps)))
     if end_frame <= start_frame:
         raise ValueError('Invalid temporal range.')
-    k = min(num_frames, end_frame - start_frame)
+    if end_frame - start_frame < num_frames:   # very short last window: repeat frames so the model always gets 8
+        idx = np.linspace(start_frame, end_frame - 1, num_frames).round().astype(int).clip(0, n - 1).tolist()
+        return torch.from_numpy(vr.get_batch(idx).asnumpy()).permute(0, 3, 1, 2).contiguous()
+    k = num_frames
     edges = np.linspace(start_frame, end_frame, k + 1).astype(int)
     idx = [min(int(edges[i]), n - 1) if int(edges[i + 1]) <= int(edges[i]) else (int(edges[i]) + int(edges[i + 1]) - 1) // 2 for i in range(k)]
     return torch.from_numpy(vr.get_batch(idx).asnumpy()).permute(0, 3, 1, 2).contiguous()   # T,C,H,W uint8
