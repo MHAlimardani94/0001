@@ -1,0 +1,669 @@
+"""Builds KPOP_Product_Analysis_v2_0.ipynb (one pass over every video; everything checkpointed on Google Drive)."""
+import sys
+import nbformat as nbf
+
+cells = []
+md = lambda s: cells.append(nbf.v4.new_markdown_cell(s.strip('\n')))
+code = lambda s: cells.append(nbf.v4.new_code_cell(s.strip('\n')))
+
+md(r"""
+# تحلیل ماشینی محصول، نسخه ۲.۰ (کی‌پاپ ۱۰۵ و ایندی ۳۰)
+
+این نوتبوک **یک بار** هر ویدئو را می‌خواند و همه‌چیزهایی را که از خود ویدئو لازم داریم، همان‌جا استخراج و روی گوگل‌درایو ذخیره می‌کند:
+
+| بخش | با چه کتابخانه‌ای | خروجی |
+|---|---|---|
+| بردار پنجره‌ها | InternVideo2-CLIP-S (همان تنظیمات منجمد نسخه ۱.۰) | `embeddings.npz` |
+| تحلیل محتوای کمّی خودکار | OpenCV، PySceneDetect، YuNet | روشنایی، کنتراست، رنگ‌مایه، حرکت، حرکت دوربین، برش‌ها و طول نما، چهره و کلوزآپ (سری زمانی کامل، نه فقط میانگین) |
+| MIR | librosa، ffmpeg | فایل صدا، کروما، MFCC، انرژی، تمپو و ضرب‌ها |
+| مواد کدگذاری انسانی | decord، PIL | برگه تماس (یک فریم برای هر ۸ ثانیه) |
+
+**چرا دیگر بار سوم لازم نیست؟** چون به‌جای میانگین‌ها، سری زمانی کامل هر ویژگی و فایل صدا ذخیره می‌شود. هر شاخص تازه‌ای (مثلاً ویژگی‌های قطعه کورس برای ردیاب چشم) بعداً فقط از همین فایل‌ها حساب می‌شود و ویدئوها دوباره خوانده نمی‌شوند.
+
+**وقفه:** نتیجه هر مرحله از هر ویدئو جدا ذخیره می‌شود. اگر کولب قطع شد، همه سلول‌ها را از اول اجرا کنید؛ کارهای انجام‌شده رد می‌شوند.
+
+## ترتیب اجرا
+1. **سلول‌های ۱ تا ۶** (آماده‌سازی): هر بار که کولب را باز می‌کنید.
+2. **سلول ۷، آزمون دود (smoke test):** فقط بار اول. یک ویدئو را از صفر استخراج می‌کند و با بردارهای اجرای قبلی مقایسه می‌کند. اگر نوشت `SMOKE TEST PASSED` ادامه دهید.
+3. **سلول ۸، اجرای اصلی ۱۰۵ ویدئو** (گام ۱ شما). چند ساعت طول می‌کشد.
+4. **سلول ۹، تحلیل کی‌پاپ:** شاخص‌ها، تکرار، دو تیپ جنسیتی، روند زمانی، نمونه ۳۰تایی و برگه کدگذاری. همه در `tables/`.
+5. **سلول ۱۰:** بعد از کدگذاری انسانی (گام ۲ شما): روایی شاخص.
+6. **سلول ۱۱:** بعد از دانلود ایندی‌ها (گام ۳ شما): همان استخراج روی ایندی و مقایسه.
+7. **سلول ۱۲:** بعد از واردکردن زمان کورس‌ها (گام ۴ شما): شاخص قطعه‌ها و انتخاب ۸ قطعه ردیاب چشم.
+
+**Runtime → Change runtime type → T4 GPU**
+""")
+
+code(r"""
+# 1) GPU + Google Drive check (mounts only if it is not already mounted)
+import os, sys, torch
+assert torch.cuda.is_available(), 'GPU not active: Runtime > Change runtime type > T4 GPU'
+print('GPU:', torch.cuda.get_device_name(0))
+if os.path.ismount('/content/drive') and os.path.isdir('/content/drive/MyDrive'):
+    print('Google Drive is already mounted.')
+else:
+    from google.colab import drive
+    drive.mount('/content/drive')
+""")
+
+code(r"""
+# 2) Install (same transformers version as the frozen v1.0 run)
+!pip -q install "transformers==4.51.3" "huggingface_hub<1.0" decord openpyxl xlsxwriter pandas numpy tqdm scenedetect librosa
+print('installed')
+""")
+
+code(r"""
+# 3) Paths  >>> only edit if your folders are elsewhere <<<
+from pathlib import Path
+KPOP_DIR    = Path('/content/drive/MyDrive/KPOP/kpop100_extracted/kpop Corpus')       # 105 K-pop MVs
+INDIE_DIR   = Path('/content/drive/MyDrive/KPOP/kindie_30')                             # 30 indie MVs (later)
+OLD_CKPT    = Path('/content/drive/MyDrive/InternVideo2_Kpop_InternVideo2/mv_checkpoints_v1_0')  # v1.0 window embeddings (if any)
+# folder of the FIRST real run (its 'embeddings' subfolder is used to check that the new extraction reproduces it)
+_c = sorted(Path('/content/drive/MyDrive').glob('*InternVideo2_Analysis'))
+OLD_ANALYSIS = _c[0] if _c else None
+METADATA    = Path('/content/drive/MyDrive/KPOP/MV_metadata_105_verified_v2.xlsx')     # upload the v2 Excel here
+OUT         = Path('/content/drive/MyDrive/KPOP/analysis_v2_0')                         # everything new goes here
+
+VIDEO_EXT = ('.mp4', '.mkv', '.webm', '.mov')
+def list_videos(d):
+    return sorted(p for p in Path(d).rglob('*') if p.suffix.lower() in VIDEO_EXT and not p.name.startswith('.'))
+for d in ['per_video', 'tables', 'figures', 'smoke_test']:
+    (OUT / d).mkdir(parents=True, exist_ok=True)
+print('K-pop folder exists:', KPOP_DIR.exists(), '| videos:', len(list_videos(KPOP_DIR)) if KPOP_DIR.exists() else 0)
+print('old v1.0 checkpoints:', len(list(OLD_CKPT.glob('*.npz'))) if OLD_CKPT.exists() else 'folder not found (all videos will be extracted)')
+print('metadata found:', METADATA.exists())
+print('first-run folder:', OLD_ANALYSIS)
+""")
+
+code(r"""
+# 4) Frozen v1.0 settings and functions (copied unchanged from InternVideo2_Kpop_Main100_Frozen_v1_0)
+import types, importlib.machinery, re, json, gc, hashlib, math, time, shutil, subprocess, urllib.request
+import numpy as np, pandas as pd, cv2
+import torch.nn.functional as F
+from decord import VideoReader, cpu
+from tqdm.auto import tqdm
+
+if 'flash_attn' not in sys.modules:   # import shim used in the validated v1.0 run
+    m = types.ModuleType('flash_attn'); m.__path__ = []
+    m.__spec__ = importlib.machinery.ModuleSpec('flash_attn', loader=None, is_package=True); sys.modules['flash_attn'] = m
+
+MODEL_ID, DEVICE = 'OpenGVLab/InternVideo2_CLIP_S', 'cuda'
+NUM_FRAMES, CLIP_SECONDS, STRIDE_SECONDS, EMB_DIM = 8, 8.0, 4.0, 512
+
+def make_clip_starts(duration, clip_seconds=CLIP_SECONDS, stride_seconds=STRIDE_SECONDS):
+    if duration <= clip_seconds:
+        return [0.0]
+    starts = list(np.arange(0.0, duration - clip_seconds + 1e-9, stride_seconds, dtype=float))
+    last_start = duration - clip_seconds
+    if not starts or starts[-1] < last_start - 1e-6:
+        starts.append(float(last_start))
+    clean = []
+    for s in starts:
+        if not clean or abs(s - clean[-1]) > 1e-6:
+            clean.append(float(s))
+    return clean
+
+def sample_video_clip(vr, fps, start_sec, end_sec, num_frames=8):
+    n = len(vr)
+    start_frame = max(0, int(round(start_sec * fps))); end_frame = min(n, int(round(end_sec * fps)))
+    if end_frame <= start_frame:
+        raise ValueError('Invalid temporal range.')
+    k = min(num_frames, end_frame - start_frame)
+    edges = np.linspace(start_frame, end_frame, k + 1).astype(int)
+    idx = [min(int(edges[i]), n - 1) if int(edges[i + 1]) <= int(edges[i]) else (int(edges[i]) + int(edges[i + 1]) - 1) // 2 for i in range(k)]
+    return vr.get_batch(idx).permute(0, 3, 1, 2).contiguous()   # T,C,H,W uint8
+
+_model = None
+def get_model():
+    global _model
+    if _model is None:
+        from transformers import AutoModel
+        _model = AutoModel.from_pretrained(MODEL_ID, trust_remote_code=True, torch_dtype=torch.float16).eval().to(DEVICE)
+        print('InternVideo2 loaded')
+    return _model
+
+@torch.inference_mode()
+def encode_clip(frames):
+    feat = get_model().encode_vision(frames.to(DEVICE).half(), test=True).float()
+    return F.normalize(feat, dim=-1).squeeze(0).cpu()
+
+def l2n(x, axis=-1):
+    return x / np.clip(np.linalg.norm(x, axis=axis, keepdims=True), 1e-12, None)
+
+def slug(name):
+    return re.sub(r'[^\w\-.]+', '_', Path(name).stem, flags=re.UNICODE).strip('._')[:90] or 'video'
+
+def sha256(path, chunk=1 << 20):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for b in iter(lambda: f.read(chunk), b''): h.update(b)
+    return h.hexdigest()
+
+def save_npz_atomic(path, **kw):
+    tmp = Path(str(path) + '.tmp.npz'); np.savez_compressed(tmp, **kw); os.replace(tmp, path)
+
+def save_json_atomic(path, obj):
+    tmp = Path(str(path) + '.tmp'); tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1)); os.replace(tmp, path)
+print('functions ready')
+""")
+
+code(r"""
+# 5) Index the old v1.0 checkpoints by video filename (so the 100 already-extracted MVs are reused, not recomputed)
+OLD_INDEX = {}
+if OLD_CKPT.exists():
+    for p in OLD_CKPT.glob('*.npz'):
+        try:
+            z = np.load(p, allow_pickle=False)
+            if 'clip_embeddings' in z and z['clip_embeddings'].ndim == 2 and z['clip_embeddings'].shape[1] == EMB_DIM:
+                OLD_INDEX[Path(str(z['relative_path'].item())).name] = p
+        except Exception as e:
+            print('unreadable old checkpoint', p.name, e)
+print('old checkpoints with window embeddings:', len(OLD_INDEX))
+
+# video-level vectors (and window counts) of the first real run, for the reproducibility check
+def norm_key(x): return re.sub(r'[^0-9a-z]+', '', Path(str(x)).stem.lower())
+OLD_VEC = {}
+if OLD_ANALYSIS is not None and (OLD_ANALYSIS / 'embeddings').exists():
+    for p in (OLD_ANALYSIS / 'embeddings').rglob('*.np[yz]'):
+        try:
+            z = np.load(p, allow_pickle=True)
+            if p.suffix == '.npy':
+                if z.ndim == 1 and z.shape[0] == EMB_DIM: OLD_VEC[norm_key(p.name)] = dict(vec=z, n_windows=None)
+                continue
+            arrs = {k: z[k] for k in z.files}
+            vec = next((a for a in arrs.values() if getattr(a, 'shape', None) == (EMB_DIM,)), None)
+            if vec is None:
+                vec = next((a.reshape(-1) for a in arrs.values() if getattr(a, 'shape', None) == (1, EMB_DIM)), None)
+            nwin = next((int(arrs[k]) for k in arrs if 'window' in k.lower() and np.ndim(arrs[k]) == 0), None)
+            label = next((str(arrs[k]) for k in arrs if any(t in k.lower() for t in ('file', 'name', 'path', 'source')) and np.ndim(arrs[k]) == 0), p.name)
+            if vec is not None: OLD_VEC[norm_key(label)] = dict(vec=vec, n_windows=nwin)
+        except Exception as e:
+            print('skip', p.name, e)
+print('first-run video vectors found:', len(OLD_VEC))
+def old_vec_for(fname):
+    k = norm_key(fname)
+    if k in OLD_VEC: return OLD_VEC[k]
+    hits = [v for kk, v in OLD_VEC.items() if k in kk or kk in k]
+    return hits[0] if len(hits) == 1 else None
+""")
+
+code(r"""
+# 6) One pass per video: every stage is saved separately in OUT/per_video/<video>/ and skipped next time
+YUNET = OUT / 'face_detection_yunet_2023mar.onnx'
+if not YUNET.exists():
+    try:
+        urllib.request.urlretrieve('https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx', YUNET)
+    except Exception as e:
+        print('YuNet download failed (Haar fallback will be used):', e)
+
+def face_detector():
+    if YUNET.exists():
+        det = cv2.FaceDetectorYN.create(str(YUNET), '', (320, 320), 0.6)
+        def f(img):
+            det.setInputSize((img.shape[1], img.shape[0])); _, faces = det.detect(img)
+            return [] if faces is None else [tuple(map(float, fc[:4])) for fc in faces]
+        return f, 'yunet'
+    haar = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
+    return (lambda img: [tuple(map(float, b)) for b in haar.detectMultiScale(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), 1.1, 5)]), 'haar'
+
+def colorfulness(img):
+    b, g, r = [c.astype(np.float32) for c in cv2.split(img)]
+    rg, yb = r - g, 0.5 * (r + g) - b
+    return float(np.sqrt(rg.std() ** 2 + yb.std() ** 2) + 0.3 * np.sqrt(rg.mean() ** 2 + yb.mean() ** 2))
+
+def stage_embeddings(path, d, force_new=False):
+    out = d / 'embeddings.npz'
+    if out.exists() and not force_new: return 'skip'
+    if not force_new and path.name in OLD_INDEX:                     # reuse frozen v1.0 window embeddings
+        z = np.load(OLD_INDEX[path.name], allow_pickle=False)
+        save_npz_atomic(out, clip_embeddings=z['clip_embeddings'], clip_starts=z['clip_starts'], clip_ends=z['clip_ends'],
+                        fps=z['fps'], duration_sec=z['duration_sec'], source='v1.0 checkpoint ' + OLD_INDEX[path.name].name)
+        return 'reused v1.0'
+    vr = VideoReader(str(path), ctx=cpu(0)); fps = float(vr.get_avg_fps()); dur = len(vr) / fps
+    E, S, Ee = [], [], []
+    for s in make_clip_starts(dur):
+        e = min(dur, s + CLIP_SECONDS)
+        E.append(encode_clip(sample_video_clip(vr, fps, s, e, NUM_FRAMES)).numpy().astype(np.float32)); S.append(s); Ee.append(e)
+    save_npz_atomic(out, clip_embeddings=np.stack(E), clip_starts=np.array(S, np.float32), clip_ends=np.array(Ee, np.float32),
+                    fps=np.float32(fps), duration_sec=np.float32(dur), source='extracted v2.0 (frozen v1.0 settings)')
+    del vr; gc.collect(); torch.cuda.empty_cache()
+    return 'extracted'
+
+def stage_visual(path, d, motion_fps=10.0, face_fps=2.0, small_w=320):
+    out = d / 'visual.npz'
+    if out.exists(): return 'skip'
+    cap = cv2.VideoCapture(str(path)); fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
+    m_step, f_step = max(1, round(fps / motion_fps)), max(1, round(fps / face_fps))
+    det, det_name = face_detector()
+    t_m, motion, cam = [], [], []
+    t_f, lum, con, col, nface, maxface, face_off = [], [], [], [], [], [], []
+    prev = None; k = 0; hann = None
+    while True:
+        ok, fr = cap.read()
+        if not ok: break
+        if k % m_step == 0:
+            small = cv2.resize(fr, (small_w, int(fr.shape[0] * small_w / fr.shape[1])))
+            g = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0
+            if prev is not None:
+                if hann is None: hann = cv2.createHanningWindow(g.shape[::-1], cv2.CV_32F)
+                (dx, dy), _ = cv2.phaseCorrelate(prev, g, hann)           # global shift ~ camera pan/tilt
+                t_m.append(k / fps); motion.append(float(np.abs(g - prev).mean())); cam.append(float(np.hypot(dx, dy) / small_w))
+            prev = g
+        if k % f_step == 0:
+            small = cv2.resize(fr, (small_w, int(fr.shape[0] * small_w / fr.shape[1])))
+            g = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0
+            t_f.append(k / fps); lum.append(float(g.mean())); con.append(float(g.std())); col.append(colorfulness(small))
+            faces = det(fr); H, W = fr.shape[:2]; nface.append(len(faces))
+            if faces:
+                areas = [a[2] * a[3] / (H * W) for a in faces]; j = int(np.argmax(areas)); x, y, w, h = faces[j]
+                maxface.append(areas[j]); face_off.append(float(np.hypot((x + w / 2) / W - 0.5, (y + h / 2) / H - 0.5)))
+            else:
+                maxface.append(0.0); face_off.append(np.nan)
+        k += 1
+    cap.release()
+    save_npz_atomic(out, t_motion=np.array(t_m, np.float32), motion=np.array(motion, np.float32), camera_shift=np.array(cam, np.float32),
+                    t_frame=np.array(t_f, np.float32), luminance=np.array(lum, np.float32), contrast=np.array(con, np.float32),
+                    colorfulness=np.array(col, np.float32), n_faces=np.array(nface, np.int16), max_face_area=np.array(maxface, np.float32),
+                    face_centre_offset=np.array(face_off, np.float32), fps=np.float32(fps), n_frames=np.int64(k), face_detector=det_name)
+    return 'done'
+
+def stage_shots(path, d):
+    out = d / 'shots.json'
+    if out.exists(): return 'skip'
+    from scenedetect import open_video as sd_open, SceneManager
+    from scenedetect.detectors import ContentDetector
+    sm = SceneManager(); sm.add_detector(ContentDetector(threshold=27.0)); v = sd_open(str(path)); sm.detect_scenes(v)
+    shots = [[s.get_seconds(), e.get_seconds()] for s, e in sm.get_scene_list()]
+    save_json_atomic(out, {'detector': 'PySceneDetect ContentDetector threshold=27', 'shots': shots})
+    return 'done'
+
+def stage_audio(path, d, sr=22050, hop_sec=0.5):
+    out = d / 'audio.npz'
+    if out.exists(): return 'skip'
+    import librosa
+    wav = d / 'audio.wav'
+    if not wav.exists():
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(path), '-ac', '1', '-ar', str(sr), str(wav)], check=True)
+    y, _ = librosa.load(wav, sr=sr); hop = int(sr * hop_sec)
+    tempo, beats = librosa.beat.beat_track(y=y, sr=sr)
+    save_npz_atomic(out, hop_sec=np.float32(hop_sec), sr=np.int32(sr),
+                    chroma=librosa.feature.chroma_cqt(y=y, sr=sr, hop_length=hop).astype(np.float32),
+                    mfcc=librosa.feature.mfcc(y=y, sr=sr, n_mfcc=20, hop_length=hop).astype(np.float32),
+                    rms=librosa.feature.rms(y=y, hop_length=hop)[0].astype(np.float32),
+                    onset=librosa.onset.onset_strength(y=y, sr=sr, hop_length=hop).astype(np.float32),
+                    tempo=np.float32(np.atleast_1d(tempo)[0]), beat_times=librosa.frames_to_time(beats, sr=sr).astype(np.float32))
+    return 'done'
+
+def stage_contact(path, d, seg=8.0, cols=6, tw=320):
+    out = d / 'contact_sheet.jpg'
+    if out.exists(): return 'skip'
+    from PIL import Image, ImageDraw
+    vr = VideoReader(str(path), ctx=cpu(0)); fps = float(vr.get_avg_fps()); n = len(vr); dur = n / fps
+    times = np.arange(seg / 2, dur, seg); fr = vr.get_batch([min(n - 1, int(t * fps)) for t in times]).asnumpy()
+    th = int(fr.shape[1] * tw / fr.shape[2]); rows = math.ceil(len(fr) / cols)
+    sheet = Image.new('RGB', (cols * tw, rows * (th + 18)), 'white'); dr = ImageDraw.Draw(sheet)
+    for i, (f, t) in enumerate(zip(fr, times)):
+        x, y = (i % cols) * tw, (i // cols) * (th + 18); s0 = int(t - seg / 2)
+        sheet.paste(Image.fromarray(f).resize((tw, th)), (x, y + 18)); dr.text((x + 4, y + 2), f'seg {i+1:02d}  {s0//60}:{s0%60:02d}', fill='black')
+    tmp = d / 'contact_sheet.tmp.jpg'; sheet.save(tmp, quality=80); os.replace(tmp, out)
+    return 'done'
+
+STAGES = [('embeddings', stage_embeddings), ('visual', stage_visual), ('shots', stage_shots), ('audio', stage_audio), ('contact', stage_contact)]
+
+def process_corpus(src_dir, corpus, only=None):
+    base = OUT / 'per_video' / corpus; base.mkdir(parents=True, exist_ok=True)
+    log_path = OUT / 'tables' / f'run_log_{corpus}.csv'
+    files = list_videos(src_dir)[: only or None]
+    for i, p in enumerate(files):
+        d = base / slug(p.name); d.mkdir(exist_ok=True)
+        info = d / 'info.json'
+        if not info.exists():
+            save_json_atomic(info, {'file_name': p.name, 'relative_path': str(p.relative_to(src_dir)), 'sha256': sha256(p), 'size_mb': p.stat().st_size / 2**20})
+        status = {}
+        for name, fn in STAGES:
+            try:
+                t0 = time.time(); status[name] = fn(p, d); status[name + '_s'] = round(time.time() - t0, 1)
+            except Exception as e:
+                status[name] = 'ERROR: ' + repr(e)[:200]
+        row = pd.DataFrame([{'time': time.strftime('%Y-%m-%d %H:%M'), 'file_name': p.name, **status}])
+        row.to_csv(log_path, mode='a', header=not log_path.exists(), index=False)
+        print(f'[{i+1}/{len(files)}] {p.name[:60]} ->', {k: v for k, v in status.items() if not k.endswith('_s')})
+print('pipeline ready')
+""")
+
+code(r"""
+# 7) SMOKE TEST (first time only): extract ONE video from scratch and compare with the old v1.0 window embeddings
+smoke = next((p for p in list_videos(KPOP_DIR) if p.name in OLD_INDEX or old_vec_for(p.name) is not None), list_videos(KPOP_DIR)[0])
+d = OUT / 'smoke_test' / slug(smoke.name); d.mkdir(parents=True, exist_ok=True)
+for f in d.glob('*'): f.unlink()
+print('smoke video:', smoke.name)
+for name, fn in STAGES:
+    t0 = time.time(); r = fn(smoke, d, force_new=True) if name == 'embeddings' else fn(smoke, d)
+    print(f'  {name:10s}: {r} ({time.time()-t0:.0f}s)')
+z = np.load(d / 'embeddings.npz'); E = z['clip_embeddings']
+v = np.load(d / 'visual.npz'); a = np.load(d / 'audio.npz'); sh = json.loads((d / 'shots.json').read_text())
+checks = {
+    'embedding shape ok': E.ndim == 2 and E.shape[1] == EMB_DIM,
+    'embeddings finite & unit length': bool(np.isfinite(E).all() and np.allclose(np.linalg.norm(E, axis=1), 1, atol=1e-3)),
+    'visual series non-empty': len(v['luminance']) > 10 and len(v['motion']) > 10,
+    'faces detected somewhere': int(v['n_faces'].sum()) > 0,
+    'shots detected': len(sh['shots']) > 1,
+    'audio features ok': a['chroma'].shape[0] == 12 and a['chroma'].shape[1] > 50,
+    'contact sheet saved': (d / 'contact_sheet.jpg').exists(),
+}
+if smoke.name in OLD_INDEX:
+    old = np.load(OLD_INDEX[smoke.name])['clip_embeddings']
+    same_n = old.shape == E.shape
+    cos_min = float((l2n(old) * l2n(E)).sum(1).min()) if same_n else float('nan')
+    checks['same number of windows as v1.0'] = same_n
+    checks[f'window vectors match v1.0 (min cos={cos_min:.4f} > 0.995)'] = same_n and cos_min > 0.995
+ov = old_vec_for(smoke.name)
+if ov is not None:
+    c = float(l2n(ov['vec'].astype(np.float64)) @ l2n(E.mean(0)))
+    checks[f'video vector matches first run (cos={c:.4f} > 0.995)'] = c > 0.995
+    if ov['n_windows'] is not None:
+        checks[f"window count matches first run ({len(E)} vs {ov['n_windows']})"] = len(E) == ov['n_windows']
+else:
+    print('NOTE: no first-run vector found for this video; reproducibility vs. the first run is NOT checked.')
+for k, ok in checks.items(): print(('OK   ' if ok else 'FAIL ') + k)
+print('\nSMOKE TEST PASSED' if all(checks.values()) else '\nSMOKE TEST FAILED -> send me this output')
+""")
+
+code(r"""
+# 8) MAIN RUN: all K-pop videos (step 1). Safe to re-run after a disconnect: finished stages are skipped.
+process_corpus(KPOP_DIR, 'kpop')
+log = pd.read_csv(OUT / 'tables' / 'run_log_kpop.csv')
+errs = log[log.astype(str).apply(lambda r: r.str.startswith('ERROR').any(), axis=1)]
+print('\nvideos with an ERROR in the latest pass:', errs['file_name'].nunique(), '(re-run this cell; if it repeats, send me the error)')
+""")
+
+code(r"""
+# 9) ANALYSIS of the K-pop corpus -> OUT/tables/kpop_product_analysis.xlsx (+ figures)
+from scipy.stats import spearmanr, mannwhitneyu
+import matplotlib.pyplot as plt
+
+def load_corpus(corpus):
+    rows = {}
+    for d in sorted((OUT / 'per_video' / corpus).iterdir()):
+        need = ['info.json', 'embeddings.npz', 'visual.npz', 'shots.json', 'audio.npz']
+        if not all((d / n).exists() for n in need): continue
+        info = json.loads((d / 'info.json').read_text()); e = np.load(d / 'embeddings.npz', allow_pickle=True)
+        W = l2n(e['clip_embeddings'].astype(np.float64))
+        rows[info['file_name']] = dict(dir=d, W=W, starts=e['clip_starts'], ends=e['clip_ends'], dur=float(e['duration_sec']),
+                                       v=l2n(W.mean(0)), u=W.mean(0))
+    return rows
+
+K = load_corpus('kpop')
+meta = pd.read_excel(METADATA, sheet_name='Metadata_105')
+meta = meta[meta['file_name'].isin(K)].reset_index(drop=True)
+missing = sorted(set(K) - set(meta['file_name']))
+print('videos analysed:', len(meta), '| in Drive but not in metadata:', missing)
+names = list(meta['file_name']); n = len(names)
+fem = (meta['gender'].str.lower() == 'female').to_numpy()
+V = np.stack([K[x]['v'] for x in names]); S = V @ V.T; np.fill_diagonal(S, np.nan)
+zs = lambda x: (x - np.nanmean(x)) / np.nanstd(x, ddof=1)
+
+def balanced(Smat, f):
+    return 0.5 * np.nanmean(np.where(f[None, :], Smat, np.nan), 1) + 0.5 * np.nanmean(np.where(~f[None, :], Smat, np.nan), 1)
+
+T = meta[['file_name', 'artist', 'song', 'gender', 'release_year', 'mv_release_date', 'generation_by_debut_rule']].copy()
+T['index_raw'] = np.nanmean(S, 1); T['index_raw_z'] = zs(T['index_raw'])
+T['index_balanced'] = balanced(S, fem); T['index_balanced_z'] = zs(T['index_balanced'])          # PRIMARY INDEX
+within = np.where(fem, np.nanmean(np.where(fem[None, :], S, np.nan), 1), np.nanmean(np.where(~fem[None, :], S, np.nan), 1))
+T['index_within_gender_z'] = np.nan
+T.loc[fem, 'index_within_gender_z'] = zs(within[fem]); T.loc[~fem, 'index_within_gender_z'] = zs(within[~fem])
+T['index_knn10_z'] = zs(np.array([np.sort(r[~np.isnan(r)])[-10:].mean() for r in S]))
+U = np.stack([K[x]['u'] for x in names]); Su = U @ U.T; np.fill_diagonal(Su, np.nan)
+T['index_windowlevel_z'] = zs(balanced(Su, fem))
+
+# within-video structure: visual repetition (non-adjacent windows), resultant length, n windows
+rep, R, nw = [], [], []
+for x in names:
+    W = K[x]['W']; G = W @ W.T; st = K[x]['starts']
+    far = np.abs(np.subtract.outer(st, st)) >= CLIP_SECONDS          # windows that do not overlap
+    rep.append(G[far].mean() if far.any() else np.nan); R.append(np.linalg.norm(W.mean(0))); nw.append(len(W))
+T['visual_repetition'] = rep; T['resultant_R'] = R; T['n_windows'] = nw
+
+# automatic features (means over the whole video)
+def feats(d):
+    v = np.load(d / 'visual.npz'); sh = json.loads((d / 'shots.json').read_text())['shots']; a = np.load(d / 'audio.npz')
+    dur = float(v['n_frames']) / float(v['fps']); L = [e - s for s, e in sh] or [dur]
+    mf = v['max_face_area']
+    return dict(luminance=v['luminance'].mean(), contrast=v['contrast'].mean(), colorfulness=v['colorfulness'].mean(),
+                motion=v['motion'].mean(), camera_movement=v['camera_shift'].mean(), cuts_per_min=60 * max(len(sh) - 1, 0) / dur,
+                median_shot_s=float(np.median(L)), faces_per_frame=v['n_faces'].mean(), closeup_share=float((mf >= 0.05).mean()),
+                face_centre_offset=np.nanmean(v['face_centre_offset']), tempo_bpm=float(a['tempo']))
+FEAT = pd.DataFrame([dict(file_name=x, **feats(K[x]['dir'])) for x in names])
+
+# audio repetition + chorus candidates from saved features (no video reading)
+def audio_structure(d, seg_sec=10.0, min_start=15.0):
+    a = np.load(d / 'audio.npz'); hop = float(a['hop_sec']); m = a['mfcc'][:13]
+    Fm = np.vstack([a['chroma'], (m - m.mean(1, keepdims=True)) / (m.std(1, keepdims=True) + 1e-9)]).T
+    Fm = l2n(Fm); Sm = Fm @ Fm.T; nn = len(Fm); L = int(seg_sec / hop)
+    seg = np.full((nn - L, nn - L), np.nan)
+    for lag in range(L, nn - L):
+        c = np.convolve(np.diagonal(Sm, lag), np.ones(L) / L, mode='valid'); mm = min(len(c), nn - L - lag)
+        seg[np.arange(mm), np.arange(mm) + lag] = c[:mm]; seg[np.arange(mm) + lag, np.arange(mm)] = c[:mm]
+    reps = np.nansum(seg > np.nanpercentile(seg, 90), 1)
+    rms = a['rms'][: nn - L]; score = reps / (reps.max() + 1e-9) + 0.25 * (rms - rms.mean()) / (rms.std() + 1e-9)
+    t = np.arange(len(score)) * hop; cands = []
+    for i in np.argsort(-score):
+        if t[i] >= min_start and all(abs(t[i] - c) >= 20 for c in cands): cands.append(float(t[i]))
+        if len(cands) == 3: break
+    return dict(audio_repetition=float(np.mean(reps > 0)), chorus_cand_1=cands[0] if cands else np.nan,
+                chorus_cand_2=cands[1] if len(cands) > 1 else np.nan, chorus_cand_3=cands[2] if len(cands) > 2 else np.nan)
+AUD = pd.DataFrame([dict(file_name=x, **audio_structure(K[x]['dir'])) for x in names])
+T = T.merge(FEAT, on='file_name').merge(AUD, on='file_name')
+
+# --- reports ---
+summary = []
+summary.append(('n videos', n)); summary.append(('mean pairwise cosine', np.nanmean(S)))
+summary.append(('norm of mean vector (squared ~ mean cosine)', np.linalg.norm(V.mean(0))))
+for c in ['visual_repetition', 'resultant_R', 'n_windows', 'index_windowlevel_z', 'index_raw_z', 'index_within_gender_z', 'index_knn10_z']:
+    r, p = spearmanr(T[c], T['index_balanced_z'], nan_policy='omit'); summary.append((f'rho({c}, balanced index)', f'{r:+.3f} (p={p:.3f})'))
+Sf, Sm_, Sx = S[np.ix_(fem, fem)], S[np.ix_(~fem, ~fem)], S[np.ix_(fem, ~fem)]
+summary += [('within-female similarity', np.nanmean(Sf)), ('within-male similarity', np.nanmean(Sm_)), ('between-gender similarity', np.nanmean(Sx))]
+d_raw = (T.loc[fem, 'index_raw'].mean() - T.loc[~fem, 'index_raw'].mean()) / T['index_raw'].std()
+d_bal = (T.loc[fem, 'index_balanced'].mean() - T.loc[~fem, 'index_balanced'].mean()) / T['index_balanced'].std()
+summary += [('gender gap, raw index (d)', d_raw), ('gender gap, balanced index (d)', d_bal)]
+summary.append(('averaging check rule', 'OK if |rho(visual_repetition)| < .30; if rho <= -.30 report index_windowlevel too'))
+SUM = pd.DataFrame(summary, columns=['quantity', 'value'])
+
+# gender types: standardised F-M differences with act-level cluster bootstrap
+rng = np.random.default_rng(2026); acts = T['artist'].unique(); GT = []
+for c in ['luminance', 'contrast', 'colorfulness', 'motion', 'camera_movement', 'cuts_per_min', 'median_shot_s', 'faces_per_frame',
+          'closeup_share', 'face_centre_offset', 'tempo_bpm', 'audio_repetition', 'visual_repetition']:
+    sd = T[c].std(); obs = (T.loc[fem, c].mean() - T.loc[~fem, c].mean()) / sd; bs = []
+    for _ in range(2000):
+        b = pd.concat([T[T.artist == a_] for a_ in rng.choice(acts, len(acts))]); bf = b[b.gender.str.lower() == 'female'][c]; bm = b[b.gender.str.lower() == 'male'][c]
+        if len(bf) and len(bm): bs.append((bf.mean() - bm.mean()) / sd)
+    GT.append(dict(feature=c, female_mean=T.loc[fem, c].mean(), male_mean=T.loc[~fem, c].mean(), d_F_minus_M=obs,
+                   ci_low=np.nanpercentile(bs, 2.5), ci_high=np.nanpercentile(bs, 97.5)))
+GT = pd.DataFrame(GT)
+
+# which formal features go with the index? (exploratory path analysis)
+PATH = pd.DataFrame([dict(feature=c, rho_with_balanced_index=spearmanr(T[c], T['index_balanced_z'], nan_policy='omit')[0])
+                     for c in GT['feature']])
+
+# time trend (exploratory): mixed model with random intercept for act
+TT = T.copy(); TT['year_frac'] = pd.to_datetime(TT['mv_release_date']).dt.year + pd.to_datetime(TT['mv_release_date']).dt.dayofyear / 365.25
+try:
+    import statsmodels.formula.api as smf
+    mm = smf.mixedlm('index_balanced_z ~ year_frac + C(gender)', TT, groups=TT['artist']).fit()
+    TREND = pd.DataFrame({'term': mm.params.index, 'coef': mm.params.values, 'se': mm.bse.values, 'p': mm.pvalues.values})
+except Exception as e:
+    TREND = pd.DataFrame({'note': [f'mixed model failed: {e}']})
+
+# stratified sample of 30 for human coding (tertiles x gender, max 2 per act), blind list + segment coding sheet
+rng = np.random.default_rng(2026)
+T['tertile'] = pd.qcut(T['index_balanced_z'], 3, labels=['low', 'mid', 'high'])
+picked = []
+for ter in ['low', 'mid', 'high']:
+    for g, k in [('female', 5), ('male', 5)]:
+        pool = T[(T.tertile == ter) & (T.gender.str.lower() == g)].sample(frac=1, random_state=int(rng.integers(1e9)))
+        for _, r in pool.iterrows():
+            if sum(1 for p_ in picked if p_['artist'] == r['artist']) < 2 and len([p_ for p_ in picked if p_['tertile'] == ter and p_['gender'].lower() == g]) < k:
+                picked.append(r.to_dict())
+SAMPLE = pd.DataFrame(picked)
+BLIND = SAMPLE[['file_name']].sample(frac=1, random_state=7).reset_index(drop=True)
+BLIND.insert(0, 'code_id', [f'V{i+1:02d}' for i in range(len(BLIND))])
+seg_rows = []
+for _, r in BLIND.iterrows():
+    dur = K[r['file_name']]['dur']
+    for sidx, s0 in enumerate(np.arange(0, dur, 8.0)):
+        seg_rows.append(dict(coder='', code_id=r['code_id'], file_name=r['file_name'], segment_no=sidx + 1, start_s=int(s0),
+                             is_chorus='', shot='', performance='', setting='', n_performers='', camera_gaze='', point_move='', note=''))
+for c_ in ['contact_sheets_for_coding']:
+    (OUT / 'tables' / c_).mkdir(exist_ok=True)
+for _, r in BLIND.iterrows():
+    shutil.copy(K[r['file_name']]['dir'] / 'contact_sheet.jpg', OUT / 'tables' / 'contact_sheets_for_coding' / f"{r['code_id']}.jpg")
+
+CHORUS = T[['file_name', 'chorus_cand_1', 'chorus_cand_2', 'chorus_cand_3']].copy()
+CHORUS['chorus_start_verified'] = np.nan; CHORUS['exclude_for_eyetracking'] = ''; CHORUS['note'] = ''
+chorus_path = OUT / 'tables' / 'chorus_check.xlsx'
+if not chorus_path.exists(): CHORUS.to_excel(chorus_path, index=False)
+
+with pd.ExcelWriter(OUT / 'tables' / 'kpop_product_analysis.xlsx', engine='xlsxwriter') as xw:
+    SUM.to_excel(xw, 'summary', index=False); T.drop(columns=['tertile']).to_excel(xw, 'per_video', index=False)
+    GT.to_excel(xw, 'gender_types', index=False); PATH.to_excel(xw, 'index_vs_features', index=False)
+    TREND.to_excel(xw, 'time_trend', index=False)
+    SAMPLE[['file_name', 'artist', 'gender', 'tertile', 'index_balanced_z']].to_excel(xw, 'coding_sample_KEY', index=False)
+with pd.ExcelWriter(OUT / 'tables' / 'coding_sheet_BLIND.xlsx', engine='xlsxwriter') as xw:
+    BLIND.to_excel(xw, 'videos', index=False); pd.DataFrame(seg_rows).drop(columns=['file_name']).to_excel(xw, 'Segment_coding', index=False)
+    pd.DataFrame({'code_id': BLIND['code_id'], 'coder': '', 'outfits': '', 'sets': '', 'concept': '', 'gender_display': '', 'memo': ''}).to_excel(xw, 'Video_level', index=False)
+pd.DataFrame(S, index=names, columns=names).to_csv(OUT / 'tables' / 'similarity_matrix_kpop.csv', encoding='utf-8-sig')
+
+# figures
+fig, ax = plt.subplots(1, 2, figsize=(12, 4))
+ax[0].hist(T['index_balanced_z'], bins=20); ax[0].set_title('balanced index (z)')
+for g, c in [('Female', 'tab:red'), ('Male', 'tab:blue')]:
+    sel = T.gender == g; ax[1].scatter(T.loc[sel, 'index_raw_z'], T.loc[sel, 'index_balanced_z'], c=c, label=g, s=14)
+ax[1].set_xlabel('raw index (z)'); ax[1].set_ylabel('balanced index (z)'); ax[1].legend()
+plt.tight_layout(); plt.savefig(OUT / 'figures' / 'index_distribution.png', dpi=150); plt.show()
+display(SUM); display(GT.round(3))
+print('saved: tables/kpop_product_analysis.xlsx, tables/coding_sheet_BLIND.xlsx, tables/contact_sheets_for_coding/, tables/chorus_check.xlsx')
+""")
+
+md(r"""
+### بعد از سلول ۹: کارهای انسانی (گام ۲)
+- `tables/coding_sheet_BLIND.xlsx` را به کدگذارها بدهید. شاخص در آن نیست و ویدئوها با کد V01 تا V30 آمده‌اند. نام فایل هر کد در برگه `videos` هست تا ویدئو را پیدا کنند. برگه‌های تماس با همان کد در `tables/contact_sheets_for_coding/` هستند. فایل `coding_sample_KEY` را به کدگذارها ندهید.
+- هر کدگذار فایل خودش را با نام `coding_coder1.xlsx` و `coding_coder2.xlsx` در پوشه `tables` بگذارد (شش ویدئوی مشترک را هر دو کد کنند).
+- در `tables/chorus_check.xlsx` برای هر ویدئو زمان شروع نخستین کورس را (به ثانیه) در ستون `chorus_start_verified` بنویسید. سه ستون `chorus_cand` پیشنهاد ماشین است.
+""")
+
+code(r"""
+# 10) After human coding: reliability (Krippendorff alpha) + validity of the index (V1)
+!pip -q install krippendorff
+import krippendorff
+CODES = ['shot', 'performance', 'setting', 'n_performers', 'camera_gaze', 'point_move']
+c1 = pd.read_excel(OUT / 'tables' / 'coding_coder1.xlsx', sheet_name='Segment_coding')
+c2 = pd.read_excel(OUT / 'tables' / 'coding_coder2.xlsx', sheet_name='Segment_coding')
+key = ['code_id', 'segment_no']
+both = c1.merge(c2, on=key, suffixes=('_1', '_2'))
+both = both[both[[f'{c}_1' for c in CODES]].notna().any(axis=1) & both[[f'{c}_2' for c in CODES]].notna().any(axis=1)]
+REL = pd.DataFrame([dict(code=c, n_units=len(both),
+                         alpha=krippendorff.alpha(reliability_data=both[[f'{c}_1', f'{c}_2']].T.to_numpy(dtype=float), level_of_measurement='nominal'))
+                    for c in CODES])
+allc = pd.concat([c1, c2]).dropna(subset=['shot']).drop_duplicates(key)
+blind = pd.read_excel(OUT / 'tables' / 'coding_sheet_BLIND.xlsx', sheet_name='videos')
+prof = []
+for cid, g in allc.groupby('code_id'):
+    row = {'code_id': cid}
+    for c in ['shot', 'performance', 'setting', 'n_performers', 'camera_gaze']:
+        for v_, share in g[c].value_counts(normalize=True).items(): row[f'{c}={int(v_)}'] = share
+    prof.append(row)
+P = pd.DataFrame(prof).fillna(0).merge(blind, on='code_id').merge(T[['file_name', 'gender', 'index_balanced_z']], on='file_name')
+X = l2n(P.filter(like='=').to_numpy(float)); Sp = X @ X.T; np.fill_diagonal(Sp, np.nan)
+P['template_conformity_z'] = zs(balanced(Sp, (P['gender'].str.lower() == 'female').to_numpy()))
+rho, p = spearmanr(P['template_conformity_z'], P['index_balanced_z'])
+print(REL.round(3)); print(f'\nV1 validity: rho(template conformity, balanced index) = {rho:+.2f} (p={p:.3f}); pre-registered: positive and >= .30')
+with pd.ExcelWriter(OUT / 'tables' / 'coding_validity.xlsx', engine='xlsxwriter') as xw:
+    REL.to_excel(xw, 'reliability', index=False); P.to_excel(xw, 'profiles', index=False)
+    pd.DataFrame({'rho': [rho], 'p': [p], 'rule': ['V1 supported if rho >= .30']}).to_excel(xw, 'V1', index=False)
+""")
+
+code(r"""
+# 11) Step 3: Korean indie reference corpus (same pipeline), then descriptive comparison
+process_corpus(INDIE_DIR, 'kindie')
+I = load_corpus('kindie'); VI = np.stack([I[k]['v'] for k in sorted(I)])
+coh = lambda X: (X @ X.T)[np.triu_indices(len(X), 1)].mean()
+rng = np.random.default_rng(11); by_act = meta.groupby('artist')['file_name'].apply(list)
+k = min(len(VI), len(by_act))
+kk = np.array([coh(np.stack([K[rng.choice(by_act[a_])]['v'] for a_ in rng.choice(by_act.index, k, replace=False)])) for _ in range(2000)])
+bi = np.array([coh(VI[rng.choice(len(VI), len(VI))]) for _ in range(2000)])
+REF = pd.DataFrame([
+    ('indie videos', len(VI)), ('indie coherence', coh(VI)), ('indie 95% bootstrap', f'{np.percentile(bi,2.5):.3f} to {np.percentile(bi,97.5):.3f}'),
+    (f'K-pop coherence, {k} videos one per act (median)', np.median(kk)), ('K-pop 95% range', f'{np.percentile(kk,2.5):.3f} to {np.percentile(kk,97.5):.3f}'),
+    ('share of K-pop subsets more coherent than indie', np.mean(kk > coh(VI))), ('mean K-pop x indie similarity', float((VI @ V.T).mean()))],
+    columns=['quantity', 'value'])
+REF.to_excel(OUT / 'tables' / 'indie_reference_comparison.xlsx', index=False); display(REF)
+""")
+
+code(r"""
+# 12) Step 4 prep: chorus-excerpt index + selection of 8 excerpts for the eye-tracking study
+EXC = 20.0
+chk = pd.read_excel(OUT / 'tables' / 'chorus_check.xlsx'); chk = chk[chk['chorus_start_verified'].notna()]
+exc_v, exc_feat = {}, {}
+for _, r in chk.iterrows():
+    x, c = r['file_name'], float(r['chorus_start_verified'])
+    if x not in K: continue
+    st, en, W = K[x]['starts'], K[x]['ends'], K[x]['W']
+    sel = (np.clip(np.minimum(en, c + EXC) - np.maximum(st, c), 0, None) / (en - st)) >= 0.5
+    if not sel.any(): continue
+    exc_v[x] = l2n(W[sel].mean(0))
+    v = np.load(K[x]['dir'] / 'visual.npz'); sh = json.loads((K[x]['dir'] / 'shots.json').read_text())['shots']
+    inf = (v['t_frame'] >= c) & (v['t_frame'] < c + EXC); inm = (v['t_motion'] >= c) & (v['t_motion'] < c + EXC)
+    exc_feat[x] = dict(chorus_start=c, ex_luminance=v['luminance'][inf].mean(), ex_contrast=v['contrast'][inf].mean(),
+                       ex_motion=v['motion'][inm].mean(), ex_cuts_per_min=60 * sum(1 for s, e in sh if c < s < c + EXC) / EXC,
+                       ex_closeup_share=float((v['max_face_area'][inf] >= 0.05).mean()))
+EN = [x for x in names if x in exc_v]; VE = np.stack([exc_v[x] for x in EN]); SE = VE @ VE.T; np.fill_diagonal(SE, np.nan)
+fe = np.array([fem[names.index(x)] for x in EN])
+EX = pd.DataFrame({'file_name': EN, 'excerpt_index_z': zs(balanced(SE, fe))})
+EX = EX.merge(pd.DataFrame([dict(file_name=x, **exc_feat[x]) for x in EN]), on='file_name').merge(T[['file_name', 'artist', 'gender', 'index_balanced_z']], on='file_name')
+EX = EX.merge(chk[['file_name', 'exclude_for_eyetracking']], on='file_name')
+EX = EX[EX['exclude_for_eyetracking'].fillna('').astype(str).str.strip() == ''].reset_index(drop=True)
+from itertools import combinations
+MATCH = ['ex_luminance', 'ex_contrast', 'ex_motion', 'ex_cuts_per_min']; sdv = EX[MATCH].std()
+def pools(q):
+    out = {}
+    for g in ['female', 'male']:
+        s_ = EX[EX.gender.str.lower() == g]; lo, hi = s_['excerpt_index_z'].quantile([q, 1 - q])
+        out[g] = (s_[s_['excerpt_index_z'] >= hi], s_[s_['excerpt_index_z'] <= lo])
+    return out
+def pairs(pool): return [c for c in combinations(pool.index, 2) if pool.loc[list(c), 'artist'].nunique() == 2]
+best = None
+for q, label in [(0.25, 'quartiles'), (1 / 3, 'tertiles')]:
+    P_ = pools(q)
+    for fh in pairs(P_['female'][0]):
+        for fl in pairs(P_['female'][1]):
+            for mh in pairs(P_['male'][0]):
+                for ml in pairs(P_['male'][1]):
+                    ch = list(fh) + list(fl) + list(mh) + list(ml)
+                    if EX.loc[ch, 'artist'].nunique() < 8: continue
+                    hi_, lo_ = EX.loc[list(fh) + list(mh)], EX.loc[list(fl) + list(ml)]
+                    cost = float((np.abs(hi_[MATCH].mean() - lo_[MATCH].mean()) / sdv).sum())
+                    if best is None or cost < best[0]: best = (cost, ch, label)
+    if best: break
+if best:
+    SEL = EX.loc[best[1]].copy(); SEL['level'] = ['high'] * 2 + ['low'] * 2 + ['high'] * 2 + ['low'] * 2
+    SEL['excerpt_end'] = SEL['chorus_start'] + EXC
+    gap = (SEL[SEL.level == 'high']['excerpt_index_z'].mean() - SEL[SEL.level == 'low']['excerpt_index_z'].mean()) / EX['excerpt_index_z'].std()
+    print(f'selection rule: {best[2]} | matching cost {best[0]:.3f} | index gap high-low = {gap:.2f} SD (needs >= 1)')
+    with pd.ExcelWriter(OUT / 'tables' / 'eyetracking_selection.xlsx', engine='xlsxwriter') as xw:
+        SEL.to_excel(xw, 'selected_8', index=False); EX.to_excel(xw, 'all_excerpts', index=False)
+    display(SEL[['file_name', 'gender', 'level', 'excerpt_index_z', 'chorus_start'] + MATCH].round(3))
+    # cut the 8 clips (original quality) for the eye-tracker
+    clip_dir = OUT / 'eyetracking_clips'; clip_dir.mkdir(exist_ok=True)
+    src = {p.name: p for p in list_videos(KPOP_DIR)}
+    for i, r in SEL.reset_index(drop=True).iterrows():
+        outc = clip_dir / f"ET{i+1}_{r['level']}_{slug(r['file_name'])}.mp4"
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(r['chorus_start']), '-i', str(src[r['file_name']]), '-t', str(EXC),
+                        '-c:v', 'libx264', '-crf', '16', '-c:a', 'aac', '-b:a', '192k', str(outc)], check=True)
+    print('8 clips saved in', clip_dir)
+else:
+    print('No admissible set even with tertiles. Send me this message.')
+""")
+
+nb = nbf.v4.new_notebook(); nb['cells'] = cells
+nb['metadata'] = {'accelerator': 'GPU', 'colab': {'provenance': [], 'gpuType': 'T4'}, 'kernelspec': {'name': 'python3', 'display_name': 'Python 3'}}
+nbf.write(nb, sys.argv[1]); print('written', len(cells), 'cells')
