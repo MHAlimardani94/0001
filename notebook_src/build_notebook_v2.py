@@ -83,9 +83,20 @@ import torch.nn.functional as F
 from decord import VideoReader, cpu
 from tqdm.auto import tqdm
 
-if 'flash_attn' not in sys.modules:   # import shim used in the validated v1.0 run
-    m = types.ModuleType('flash_attn'); m.__path__ = []
-    m.__spec__ = importlib.machinery.ModuleSpec('flash_attn', loader=None, is_package=True); sys.modules['flash_attn'] = m
+def install_flash_attn_stub():
+    # FlashAttention is disabled in the model config; these empty modules only let the model code import.
+    class _Unused:
+        def __init__(self, *a, **k): raise RuntimeError('flash_attn stub called: FlashAttention must stay disabled')
+    def _getattr(name):
+        if name.startswith('__'): raise AttributeError(name)
+        return _Unused
+    for name in ['flash_attn', 'flash_attn.flash_attn_interface', 'flash_attn.bert_padding', 'flash_attn.modules',
+                 'flash_attn.modules.mlp', 'flash_attn.ops', 'flash_attn.ops.rms_norm', 'flash_attn.ops.fused_dense', 'flash_attn.layers',
+                 'flash_attn.layers.rotary']:
+        m = types.ModuleType(name); m.__path__ = []
+        m.__spec__ = importlib.machinery.ModuleSpec(name, loader=None, is_package=True); m.__getattr__ = _getattr
+        sys.modules[name] = m
+install_flash_attn_stub()
 
 MODEL_ID, DEVICE = 'OpenGVLab/InternVideo2_CLIP_S', 'cuda'
 NUM_FRAMES, CLIP_SECONDS, STRIDE_SECONDS, EMB_DIM = 8, 8.0, 4.0, 512
