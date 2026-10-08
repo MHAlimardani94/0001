@@ -610,7 +610,19 @@ REF = pd.DataFrame([
     (f'K-pop coherence, {k} videos one per act (median)', np.median(kk)), ('K-pop 95% range', f'{np.percentile(kk,2.5):.3f} to {np.percentile(kk,97.5):.3f}'),
     ('share of K-pop subsets more coherent than indie', np.mean(kk > coh(VI))), ('mean K-pop x indie similarity', float((VI @ V.T).mean()))],
     columns=['quantity', 'value'])
-REF.to_excel(OUT / 'tables' / 'indie_reference_comparison.xlsx', index=False); display(REF)
+# same formal + MIR features for indie, compared with K-pop (descriptive)
+FI = []
+for x in sorted(I):
+    W = I[x]['W']; st = I[x]['starts']; far = np.abs(np.subtract.outer(st, st)) >= CLIP_SECONDS; G = W @ W.T
+    FI.append(dict(file_name=x, **feats(I[x]['dir']), audio_repetition=audio_structure(I[x]['dir'])['audio_repetition'],
+                   visual_repetition=G[far].mean() if far.any() else np.nan))
+FI = pd.DataFrame(FI)
+CMP = pd.DataFrame([dict(feature=c, kpop_mean=T[c].mean(), indie_mean=FI[c].mean(),
+                         d_kpop_minus_indie=(T[c].mean() - FI[c].mean()) / np.sqrt((T[c].var() + FI[c].var()) / 2)) for c in GT['feature']])
+with pd.ExcelWriter(OUT / 'tables' / 'indie_reference_comparison.xlsx', engine='xlsxwriter') as xw:
+    REF.astype(str).to_excel(xw, sheet_name='coherence', index=False); CMP.to_excel(xw, sheet_name='features_MIR', index=False)
+    FI.to_excel(xw, sheet_name='indie_per_video', index=False)
+display(REF); display(CMP.round(3))
 """)
 
 code(r"""
