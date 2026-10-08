@@ -630,12 +630,22 @@ cross = VI @ V.T
 # how K-pop-like is each indie video? (balanced similarity to K-pop, same scale as the K-pop raw index)
 ind_bal = 0.5 * cross[:, fem].mean(1) + 0.5 * cross[:, ~fem].mean(1)
 # separability (Nie's 'distinctive' convention): leave-one-out nearest-centroid with cosine, K-pop vs indie
-ALLV = np.vstack([V, VI]); lab = np.r_[np.zeros(len(V)), np.ones(len(VI))]; hit = []
-for j in range(len(ALLV)):
-    m = np.ones(len(ALLV), bool); m[j] = False
-    c0 = l2n(ALLV[m & (lab == 0)].mean(0)); c1 = l2n(ALLV[m & (lab == 1)].mean(0))
-    hit.append((ALLV[j] @ c1 > ALLV[j] @ c0) == bool(lab[j]))
-hit = np.array(hit); acc_k, acc_i = hit[lab == 0].mean(), hit[lab == 1].mean()
+def sep_acc(X, lab):
+    # leave-one-out classification by class-standardised mean similarity (fair when one class is more diffuse)
+    G = X @ X.T; np.fill_diagonal(G, np.nan); hit = np.zeros(len(X), bool); cls = np.unique(lab)
+    for j in range(len(X)):
+        sc = []
+        for c in cls:
+            m = (lab == c); m[j] = False
+            W_ = G[np.ix_(m, m)]; mu, sd = np.nanmean(W_), np.nanstd(W_) + 1e-9
+            sc.append((np.nanmean(G[j, m]) - mu) / sd)
+        hit[j] = cls[int(np.argmax(sc))] == lab[j]
+    return np.array([hit[lab == c].mean() for c in cls])
+def sep_test(X, lab, n_perm=100, seed=3):
+    acc = sep_acc(X, lab); bal = acc.mean(); r_ = np.random.default_rng(seed)
+    null = np.array([sep_acc(X, r_.permutation(lab)).mean() for _ in range(n_perm)])
+    return acc, bal, float(np.mean(null >= bal)), float(np.mean(null))
+(acc_k, acc_i), bal_ki, p_ki, null_ki = sep_test(np.vstack([V, VI]), np.r_[np.zeros(len(V)), np.ones(len(VI))])
 REF = pd.DataFrame([
     ('indie videos / artists', f'{len(VI)} / {IART.nunique()}'),
     (f'K-pop coherence, {k} videos one per act (median, 95% range)', f'{np.median(kk):.4f} ({np.percentile(kk,2.5):.4f} to {np.percentile(kk,97.5):.4f})'),
@@ -645,7 +655,7 @@ REF = pd.DataFrame([
     ('K-pop raw index (mean similarity to other K-pop), median', f'{np.median(T["index_raw"]):.4f}'),
     ('indie: balanced similarity to K-pop, median', f'{np.median(ind_bal):.4f}'),
     ('share of indie videos more K-pop-like than the median K-pop video', f'{np.mean(ind_bal > np.median(T["index_balanced"])):.3f}'),
-    ('separability: leave-one-out nearest-centroid accuracy K-pop / indie', f'{acc_k:.3f} / {acc_i:.3f} (chance = 0.5)'),
+    ('separability: leave-one-out accuracy (class-standardised similarity) K-pop / indie', f'{acc_k:.3f} / {acc_i:.3f}; balanced {bal_ki:.3f} vs permutation null {null_ki:.3f}, p={p_ki:.3f}'),
 ], columns=['quantity', 'value'])
 
 FI = []
@@ -870,8 +880,8 @@ verdict('Within-song repetition goes with between-song standardization', fmt(r, 
 pk = float(np.mean(kk[:, None] > ii[None, :1000]))
 verdict('K-pop visually more homogeneous than Korean indie', f'P(K-pop subset more coherent)={pk:.3f}', '> .95 yes; < .05 opposite',
         'YES' if pk > .95 else ('OPPOSITE' if pk < .05 else 'INDETERMINATE'))
-verdict('K-pop and indie visually separable (distinctive convention)', f'LOO accuracy K-pop={acc_k:.2f}, indie={acc_i:.2f}', 'both > .75',
-        'SEPARABLE' if min(acc_k, acc_i) > .75 else 'WEAKLY SEPARABLE')
+verdict('K-pop and indie visually separable (distinctive convention)', f'LOO accuracy K-pop={acc_k:.2f}, indie={acc_i:.2f}; balanced={bal_ki:.2f} (null {null_ki:.2f}), p={p_ki:.3f}',
+        'p < .05 and balanced > .75', 'SEPARABLE' if (p_ki < .05 and bal_ki > .75) else ('PARTLY SEPARABLE' if p_ki < .05 else 'NOT SEPARABLE'))
 for c in ['visual_repetition', 'audio_repetition', 'cuts_per_min', 'camera_movement']:
     row = CMP.set_index('feature').loc[c]
     verdict(f'K-pop vs indie: {c}', f'd={row.d_kpop_minus_indie:+.2f}, p_holm={row.p_holm:.3f}', 'p_holm < .05',
@@ -905,13 +915,9 @@ for _ in range(2000):
 p_perm = np.mean(np.abs(diffs) >= abs(cohF - cohM))
 verdict('Female and male videos equally coherent inside their type', f'F={cohF:.3f}, M={cohM:.3f}, permutation p={p_perm:.3f}', 'p >= .05 equal',
         'EQUAL' if p_perm >= .05 else ('FEMALE MORE COHERENT' if cohF > cohM else 'MALE MORE COHERENT'))
-gh = []
-for j in range(n):
-    m_ = np.ones(n, bool); m_[j] = False
-    cF = l2n(V[m_ & fem].mean(0)); cM = l2n(V[m_ & ~fem].mean(0)); gh.append((V[j] @ cF > V[j] @ cM) == fem[j])
-gh = np.array(gh)
-verdict('Gender types separable in the model space', f'LOO accuracy female={gh[fem].mean():.2f}, male={gh[~fem].mean():.2f}', 'both > .75',
-        'SEPARABLE' if min(gh[fem].mean(), gh[~fem].mean()) > .75 else 'WEAKLY SEPARABLE')
+(acc_m, acc_f), bal_g, p_g, null_g = sep_test(V, fem.astype(int))
+verdict('Gender types separable in the model space', f'LOO accuracy female={acc_f:.2f}, male={acc_m:.2f}; balanced={bal_g:.2f} (null {null_g:.2f}), p={p_g:.3f}',
+        'p < .05 and balanced > .75', 'SEPARABLE' if (p_g < .05 and bal_g > .75) else ('PARTLY SEPARABLE' if p_g < .05 else 'NOT SEPARABLE'))
 # time: cluster bootstrap of the slope (resampling acts) + generations
 TT2 = T.copy(); TT2['yr'] = pd.to_datetime(TT2['mv_release_date']).dt.year + pd.to_datetime(TT2['mv_release_date']).dt.dayofyear / 365.25
 acts2 = TT2['artist'].unique(); brng = np.random.default_rng(9); slopes = []
