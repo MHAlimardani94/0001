@@ -42,3 +42,12 @@
 - Adorno 1938/2002 page reference in chapter 1 is still `??`.
 - Check the InternVideo2 author order against the paper; NMIXX "Heavy Serenade" and TWICE "Strategy" rows: check the generation labels against the user's original file.
 - Previous GitHub push failed (no access to the repo); all files were delivered directly.
+
+## Literature notes to cite in the chapter rewrites
+### Nie, K. (2025). Machine learning of sound and music for sociological research. In Borch & Pardo-Guerra (Eds.), *Oxford Handbook of the Sociology of Machine Learning*, ch. 10, pp. 173–188.
+- Two conceptions of "convention" (p. 182): (a) average of a collection's features (Askin & Mauskapf 2017) → our balanced similarity / typicality index; (b) what distinguishes a collection from others, via classifier probability (Nie 2021; Negro et al. 2022) → possible "K-pop-ness" classifier vs the indie corpus.
+- Choice of the reference group (benchmark) is "largely arbitrary, depending on the research question"; conventions are contextual and move over time (p. 182) → justifies balanced reference + sensitivity versions + time trend.
+- Black-box APIs (Spotify / Echo Nest) and culturally biased training sets (pp. 181–182) → we use open-source librosa (as Nie 2023 did for Chinese pop not on Spotify).
+- Genre is a social construct (Lena & Peterson 2008, p. 698); formal features alone do not capture it (p. 182) → K-pop vs indie comparison is descriptive, not essentialist.
+- Precedents: Dowd (2000) dissimilarity score from 29 music features of 100+ hits; Askin & Mauskapf (2017) similarity of ~27,000 Billboard songs; Cerulo (1995) hand-coded anthems (pp. 178–179).
+- ML = "analytical system for formal comparison, not a deterministic mechanism" (pp. 182–183) → no causal claims from features.
