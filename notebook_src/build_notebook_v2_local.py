@@ -53,7 +53,7 @@ code(r"""
 from pathlib import Path
 BASE        = Path.home() / 'KPOP'                                                   # e.g. C:/Users/<you>/KPOP
 KPOP_DIR    = BASE / 'kpop Corpus'                                                    # 105 K-pop MVs
-INDIE_DIR   = BASE / 'kindie_30'                             # 30 indie MVs (later)
+INDIE_DIR   = BASE / 'Kindie Corp' if (BASE / 'Kindie Corp').exists() else BASE / 'kindie_30'   # Korean indie MVs
 OLD_CKPT    = BASE / 'mv_checkpoints_v1_0'   # not used
 # folder of the FIRST real run (its 'embeddings' subfolder is used to check that the new extraction reproduces it)
 _c = sorted(BASE.glob('*InternVideo2_Analysis'))
@@ -600,10 +600,128 @@ display(SUM); display(GT.round(3))
 print('saved: tables/kpop_product_analysis.xlsx, tables/coding_sheet_BLIND.xlsx, tables/contact_sheets_for_coding/, tables/chorus_check.xlsx')
 """)
 
+
+md(r"""
+### بعد از سلول ۹: کارهای انسانی (گام ۲)
+- `tables/coding_sheet_BLIND.xlsx` را به کدگذارها بدهید. شاخص در آن نیست و ویدئوها با کد V01 تا V30 آمده‌اند. نام فایل هر کد در برگه `videos` هست تا ویدئو را پیدا کنند. برگه‌های تماس با همان کد در `tables/contact_sheets_for_coding/` هستند. فایل `coding_sample_KEY` را به کدگذارها ندهید.
+- هر کدگذار فایل خودش را با نام `coding_coder1.xlsx` و `coding_coder2.xlsx` در پوشه `tables` بگذارد (شش ویدئوی مشترک را هر دو کد کنند).
+- در `tables/chorus_check.xlsx` برای هر ویدئو زمان شروع نخستین کورس را (به ثانیه) در ستون `chorus_start_verified` بنویسید. سه ستون `chorus_cand` پیشنهاد ماشین است.
+""")
+
 code(r"""
-# 9b) MIR (music side, Adorno's constructs) + feature typicality + exploratory dimensions
+# 10) After human coding: reliability (Krippendorff alpha) + validity of the index (V1)
+%pip install -q krippendorff
+import krippendorff
+CODES = ['shot', 'performance', 'setting', 'n_performers', 'camera_gaze', 'point_move']
+c1 = pd.read_excel(OUT / 'tables' / 'coding_coder1.xlsx', sheet_name='Segment_coding')
+c2 = pd.read_excel(OUT / 'tables' / 'coding_coder2.xlsx', sheet_name='Segment_coding')
+key = ['code_id', 'segment_no']
+both = c1.merge(c2, on=key, suffixes=('_1', '_2'))
+both = both[both[[f'{c}_1' for c in CODES]].notna().any(axis=1) & both[[f'{c}_2' for c in CODES]].notna().any(axis=1)]
+REL = pd.DataFrame([dict(code=c, n_units=len(both),
+                         alpha=krippendorff.alpha(reliability_data=both[[f'{c}_1', f'{c}_2']].T.to_numpy(dtype=float), level_of_measurement='nominal'))
+                    for c in CODES])
+allc = pd.concat([c1, c2]).dropna(subset=['shot']).drop_duplicates(key)
+blind = pd.read_excel(OUT / 'tables' / 'coding_sheet_BLIND.xlsx', sheet_name='videos')
+prof = []
+for cid, g in allc.groupby('code_id'):
+    row = {'code_id': cid}
+    for c in ['shot', 'performance', 'setting', 'n_performers', 'camera_gaze']:
+        for v_, share in g[c].value_counts(normalize=True).items(): row[f'{c}={int(v_)}'] = share
+    prof.append(row)
+P = pd.DataFrame(prof).fillna(0).merge(blind, on='code_id').merge(T[['file_name', 'gender', 'index_balanced_z']], on='file_name')
+X = l2n(P.filter(like='=').to_numpy(float)); Sp = X @ X.T; np.fill_diagonal(Sp, np.nan)
+P['template_conformity_z'] = zs(balanced(Sp, (P['gender'].str.lower() == 'female').to_numpy()))
+rho, p = spearmanr(P['template_conformity_z'], P['index_balanced_z'])
+print(REL.round(3)); print(f'\nV1 validity: rho(template conformity, balanced index) = {rho:+.2f} (p={p:.3f}); pre-registered: positive and >= .30')
+with pd.ExcelWriter(OUT / 'tables' / 'coding_validity.xlsx', engine='xlsxwriter') as xw:
+    REL.to_excel(xw, sheet_name='reliability', index=False); P.to_excel(xw, sheet_name='profiles', index=False)
+    pd.DataFrame({'rho': [rho], 'p': [p], 'rule': ['V1 supported if rho >= .30']}).to_excel(xw, sheet_name='V1', index=False)
+""")
+
+md(r"""
+### ترتیب اجرا برای کیندی، MIR و جمع‌بندی
+Kernel → Restart، سلول‌های ۱ تا ۶، سلول ۹، سپس **۱۱** (سنگین، فقط بار اول)، **11b** و **۱۳**. سلول‌های ۷، ۸، ۱۰ و ۱۲ را اجرا نکنید. فایلی که باید بفرستید: `tables/FINAL_product_results.xlsx`.
+""")
+
+code(r"""
+# 11) Step 3: Korean indie reference corpus -> same visual pipeline, then visual comparison with K-pop
+#     Heavy the first time (all stages for every indie video, ~ as slow per video as K-pop). Safe to re-run: finished stages are skipped.
+print('indie folder:', INDIE_DIR, '| exists:', INDIE_DIR.exists(), '| videos:', len(list_videos(INDIE_DIR)) if INDIE_DIR.exists() else 0)
+process_corpus(INDIE_DIR, 'kindie')
+I = load_corpus('kindie'); inames = sorted(I)
+print('indie videos with all stages done:', len(inames))
+
+def indie_artist(x):
+    s = unicodedata.normalize('NFC', x).lower()
+    for key, art in [('lang lee', 'Lang Lee'), ('이랑', 'Lang Lee'), ('adoy', 'ADOY'), ('선우정아', 'swja'), ('swja', 'swja'), ('sunwoojunga', 'swja')]:
+        if key in s: return art
+    return re.sub(r'_720p.*$', '', x)                      # every other file is its own artist
+IART = pd.Series({x: indie_artist(x) for x in inames})
+print('indie artists:', IART.nunique(), '| artists with >1 video:', IART.value_counts()[lambda v: v > 1].to_dict())
+
+VI = np.stack([I[x]['v'] for x in inames])
+coh = lambda X: (X @ X.T)[np.triu_indices(len(X), 1)].mean()
+rng = np.random.default_rng(11)
+by_act = meta.groupby('artist')['file_name'].apply(list); by_iart = IART.groupby(IART).apply(lambda s: list(s.index))
+k = min(len(by_iart), len(by_act))
+one_per = lambda groups, R: np.stack([R[rng.choice(g)]['v'] for g in groups])
+kk = np.array([coh(one_per([by_act[a_] for a_ in rng.choice(by_act.index, k, replace=False)], K)) for _ in range(2000)])
+ii = np.array([coh(one_per([by_iart[a_] for a_ in rng.choice(by_iart.index, k, replace=False)], I)) for _ in range(2000)])
+cross = VI @ V.T
+# how K-pop-like is each indie video? (balanced similarity to K-pop, same scale as the K-pop raw index)
+ind_bal = 0.5 * cross[:, fem].mean(1) + 0.5 * cross[:, ~fem].mean(1)
+# separability (Nie's 'distinctive' convention): leave-one-out nearest-centroid with cosine, K-pop vs indie
+ALLV = np.vstack([V, VI]); lab = np.r_[np.zeros(len(V)), np.ones(len(VI))]; hit = []
+for j in range(len(ALLV)):
+    m = np.ones(len(ALLV), bool); m[j] = False
+    c0 = l2n(ALLV[m & (lab == 0)].mean(0)); c1 = l2n(ALLV[m & (lab == 1)].mean(0))
+    hit.append((ALLV[j] @ c1 > ALLV[j] @ c0) == bool(lab[j]))
+hit = np.array(hit); acc_k, acc_i = hit[lab == 0].mean(), hit[lab == 1].mean()
+REF = pd.DataFrame([
+    ('indie videos / artists', f'{len(VI)} / {IART.nunique()}'),
+    (f'K-pop coherence, {k} videos one per act (median, 95% range)', f'{np.median(kk):.4f} ({np.percentile(kk,2.5):.4f} to {np.percentile(kk,97.5):.4f})'),
+    (f'indie coherence, {k} videos one per artist (median, 95% range)', f'{np.median(ii):.4f} ({np.percentile(ii,2.5):.4f} to {np.percentile(ii,97.5):.4f})'),
+    ('P(K-pop subset more coherent than indie subset)', f'{np.mean(kk[:, None] > ii[None, :1000]):.3f}'),
+    ('mean K-pop x indie similarity', f'{cross.mean():.4f}'),
+    ('K-pop raw index (mean similarity to other K-pop), median', f'{np.median(T["index_raw"]):.4f}'),
+    ('indie: balanced similarity to K-pop, median', f'{np.median(ind_bal):.4f}'),
+    ('share of indie videos more K-pop-like than the median K-pop video', f'{np.mean(ind_bal > np.median(T["index_balanced"])):.3f}'),
+    ('separability: leave-one-out nearest-centroid accuracy K-pop / indie', f'{acc_k:.3f} / {acc_i:.3f} (chance = 0.5)'),
+], columns=['quantity', 'value'])
+
+FI = []
+for x in inames:
+    W = I[x]['W']; st = I[x]['starts']; far = np.abs(np.subtract.outer(st, st)) >= CLIP_SECONDS; G = W @ W.T
+    FI.append(dict(file_name=x, artist=IART[x], **feats(I[x]['dir']), audio_repetition=audio_structure(I[x]['dir'])['audio_repetition'],
+                   visual_repetition=G[far].mean() if far.any() else np.nan, kpop_likeness=ind_bal[inames.index(x)]))
+FI = pd.DataFrame(FI)
+CMP = pd.DataFrame([dict(feature=c, kpop_mean=T[c].mean(), indie_mean=FI[c].mean(),
+                         d_kpop_minus_indie=(T[c].mean() - FI[c].mean()) / np.sqrt((T[c].var() + FI[c].var()) / 2),
+                         p_mannwhitney=mannwhitneyu(T[c].dropna(), FI[c].dropna())[1]) for c in GT['feature']])
+o = np.argsort(CMP['p_mannwhitney'].to_numpy()); ph = np.empty(len(o)); run = 0
+for i_, j_ in enumerate(o): run = max(run, (len(o) - i_) * CMP['p_mannwhitney'].iloc[j_]); ph[j_] = min(1, run)
+CMP['p_holm'] = ph
+
+fig, ax = plt.subplots(1, 2, figsize=(12, 4))
+iu = np.triu_indices(len(V), 1); ju = np.triu_indices(len(VI), 1)
+ax[0].hist((V @ V.T)[iu], bins=40, alpha=.6, density=True, label='within K-pop')
+ax[0].hist((VI @ VI.T)[ju], bins=40, alpha=.6, density=True, label='within indie')
+ax[0].hist(cross.ravel(), bins=40, alpha=.6, density=True, label='K-pop x indie'); ax[0].legend(); ax[0].set_title('pairwise cosine similarity')
+ax[1].hist(kk, bins=40, alpha=.6, label='K-pop subsets'); ax[1].hist(ii, bins=40, alpha=.6, label='indie subsets'); ax[1].legend()
+ax[1].set_title(f'coherence of {k}-video subsets (one per act)')
+plt.tight_layout(); plt.savefig(OUT / 'figures' / 'kpop_vs_indie_visual.png', dpi=150); plt.show()
+with pd.ExcelWriter(OUT / 'tables' / 'indie_reference_comparison.xlsx', engine='xlsxwriter') as xw:
+    REF.to_excel(xw, sheet_name='coherence', index=False); CMP.to_excel(xw, sheet_name='features', index=False)
+    FI.to_excel(xw, sheet_name='indie_per_video', index=False)
+display(REF); display(CMP.round(3))
+print('saved: tables/indie_reference_comparison.xlsx, figures/kpop_vs_indie_visual.png')
+""")
+
+code(r"""
+# 11b) MIR (music side, Adorno's constructs) + feature typicality + exploratory dimensions
 #     Uses only the saved audio.npz / per-video tables (no video reading; a few minutes on CPU).
-#     Run after cell 9. After cell 11 (indie), run this cell AGAIN: it then adds the K-pop vs indie comparison.
+#     Run after cells 9 and 11. If the indie folder is missing it runs for K-pop only.
 from scipy.signal import find_peaks
 from scipy.stats import entropy
 
@@ -750,74 +868,81 @@ with pd.ExcelWriter(OUT / 'tables' / 'mir_and_typicality.xlsx', engine='xlsxwrit
     if CMPM is not None: CMPM.to_excel(xw, sheet_name='kpop_vs_indie_MIR', index=False)
 display(MSUM); display(MDESC.round(3)); display(TYP.round(3)); display(DIMR.round(3))
 if CMPM is not None: display(CMPM.round(3))
-print('saved: tables/mir_and_typicality.xlsx', '' if CMPM is not None else '(indie part will be added when you re-run this cell after cell 11)')
+print('saved: tables/mir_and_typicality.xlsx', '' if CMPM is not None else '(indie part missing: run cell 11 first)')
 """)
 
-md(r"""
-### بعد از سلول ۹: کارهای انسانی (گام ۲)
-- `tables/coding_sheet_BLIND.xlsx` را به کدگذارها بدهید. شاخص در آن نیست و ویدئوها با کد V01 تا V30 آمده‌اند. نام فایل هر کد در برگه `videos` هست تا ویدئو را پیدا کنند. برگه‌های تماس با همان کد در `tables/contact_sheets_for_coding/` هستند. فایل `coding_sample_KEY` را به کدگذارها ندهید.
-- هر کدگذار فایل خودش را با نام `coding_coder1.xlsx` و `coding_coder2.xlsx` در پوشه `tables` بگذارد (شش ویدئوی مشترک را هر دو کد کنند).
-- در `tables/chorus_check.xlsx` برای هر ویدئو زمان شروع نخستین کورس را (به ثانیه) در ستون `chorus_start_verified` بنویسید. سه ستون `chorus_cand` پیشنهاد ماشین است.
-""")
 
 code(r"""
-# 10) After human coding: reliability (Krippendorff alpha) + validity of the index (V1)
-%pip install -q krippendorff
-import krippendorff
-CODES = ['shot', 'performance', 'setting', 'n_performers', 'camera_gaze', 'point_move']
-c1 = pd.read_excel(OUT / 'tables' / 'coding_coder1.xlsx', sheet_name='Segment_coding')
-c2 = pd.read_excel(OUT / 'tables' / 'coding_coder2.xlsx', sheet_name='Segment_coding')
-key = ['code_id', 'segment_no']
-both = c1.merge(c2, on=key, suffixes=('_1', '_2'))
-both = both[both[[f'{c}_1' for c in CODES]].notna().any(axis=1) & both[[f'{c}_2' for c in CODES]].notna().any(axis=1)]
-REL = pd.DataFrame([dict(code=c, n_units=len(both),
-                         alpha=krippendorff.alpha(reliability_data=both[[f'{c}_1', f'{c}_2']].T.to_numpy(dtype=float), level_of_measurement='nominal'))
-                    for c in CODES])
-allc = pd.concat([c1, c2]).dropna(subset=['shot']).drop_duplicates(key)
-blind = pd.read_excel(OUT / 'tables' / 'coding_sheet_BLIND.xlsx', sheet_name='videos')
-prof = []
-for cid, g in allc.groupby('code_id'):
-    row = {'code_id': cid}
-    for c in ['shot', 'performance', 'setting', 'n_performers', 'camera_gaze']:
-        for v_, share in g[c].value_counts(normalize=True).items(): row[f'{c}={int(v_)}'] = share
-    prof.append(row)
-P = pd.DataFrame(prof).fillna(0).merge(blind, on='code_id').merge(T[['file_name', 'gender', 'index_balanced_z']], on='file_name')
-X = l2n(P.filter(like='=').to_numpy(float)); Sp = X @ X.T; np.fill_diagonal(Sp, np.nan)
-P['template_conformity_z'] = zs(balanced(Sp, (P['gender'].str.lower() == 'female').to_numpy()))
-rho, p = spearmanr(P['template_conformity_z'], P['index_balanced_z'])
-print(REL.round(3)); print(f'\nV1 validity: rho(template conformity, balanced index) = {rho:+.2f} (p={p:.3f}); pre-registered: positive and >= .30')
-with pd.ExcelWriter(OUT / 'tables' / 'coding_validity.xlsx', engine='xlsxwriter') as xw:
-    REL.to_excel(xw, sheet_name='reliability', index=False); P.to_excel(xw, sheet_name='profiles', index=False)
-    pd.DataFrame({'rho': [rho], 'p': [p], 'rule': ['V1 supported if rho >= .30']}).to_excel(xw, sheet_name='V1', index=False)
-""")
+# 13) FINAL SYNTHESIS of the product side -> OUT/tables/FINAL_product_results.xlsx
+#     Run after cells 9, 11 and 11b. Collects every result, applies the rules fixed in chapter 3, writes one verdict table.
+def rho_p(a, b):
+    r, p = spearmanr(a, b, nan_policy='omit'); return r, p
+def fmt(r, p): return f'rho={r:+.3f}, p={p:.3f}'
+V_ = []
+def verdict(q, stat, rule, text): V_.append(dict(question=q, statistic=stat, rule=rule, verdict=text))
 
-code(r"""
-# 11) Step 3: Korean indie reference corpus (same pipeline), then descriptive comparison
-process_corpus(INDIE_DIR, 'kindie')
-I = load_corpus('kindie'); VI = np.stack([I[k]['v'] for k in sorted(I)])
-coh = lambda X: (X @ X.T)[np.triu_indices(len(X), 1)].mean()
-rng = np.random.default_rng(11); by_act = meta.groupby('artist')['file_name'].apply(list)
-k = min(len(VI), len(by_act))
-kk = np.array([coh(np.stack([K[rng.choice(by_act[a_])]['v'] for a_ in rng.choice(by_act.index, k, replace=False)])) for _ in range(2000)])
-bi = np.array([coh(VI[rng.choice(len(VI), len(VI))]) for _ in range(2000)])
-REF = pd.DataFrame([
-    ('indie videos', len(VI)), ('indie coherence', coh(VI)), ('indie 95% bootstrap', f'{np.percentile(bi,2.5):.3f} to {np.percentile(bi,97.5):.3f}'),
-    (f'K-pop coherence, {k} videos one per act (median)', np.median(kk)), ('K-pop 95% range', f'{np.percentile(kk,2.5):.3f} to {np.percentile(kk,97.5):.3f}'),
-    ('share of K-pop subsets more coherent than indie', np.mean(kk > coh(VI))), ('mean K-pop x indie similarity', float((VI @ V.T).mean()))],
-    columns=['quantity', 'value'])
-# same formal + MIR features for indie, compared with K-pop (descriptive)
-FI = []
-for x in sorted(I):
-    W = I[x]['W']; st = I[x]['starts']; far = np.abs(np.subtract.outer(st, st)) >= CLIP_SECONDS; G = W @ W.T
-    FI.append(dict(file_name=x, **feats(I[x]['dir']), audio_repetition=audio_structure(I[x]['dir'])['audio_repetition'],
-                   visual_repetition=G[far].mean() if far.any() else np.nan))
-FI = pd.DataFrame(FI)
-CMP = pd.DataFrame([dict(feature=c, kpop_mean=T[c].mean(), indie_mean=FI[c].mean(),
-                         d_kpop_minus_indie=(T[c].mean() - FI[c].mean()) / np.sqrt((T[c].var() + FI[c].var()) / 2)) for c in GT['feature']])
-with pd.ExcelWriter(OUT / 'tables' / 'indie_reference_comparison.xlsx', engine='xlsxwriter') as xw:
-    REF.astype(str).to_excel(xw, sheet_name='coherence', index=False); CMP.to_excel(xw, sheet_name='features_MIR', index=False)
-    FI.to_excel(xw, sheet_name='indie_per_video', index=False)
-display(REF); display(CMP.round(3))
+r, p = rho_p(T['visual_repetition'], T['index_balanced_z'])
+verdict('Index not driven by within-video repetition (averaging check)', fmt(r, p), '|rho| < .30',
+        'PASS' if abs(r) < .30 else ('FAIL: report window-level index too' if r <= -.30 else 'CHECK'))
+r2, _ = rho_p(T['n_windows'], T['index_balanced_z'])
+verdict('Index not driven by video length', f'rho={r2:+.3f}', '|rho| < .30', 'PASS' if abs(r2) < .30 else 'CHECK')
+sens = {c: rho_p(T[c], T['index_balanced_z'])[0] for c in ['index_raw_z', 'index_within_gender_z', 'index_knn10_z', 'index_windowlevel_z']}
+verdict('Robustness across index versions', ', '.join(f'{k_}={v_:+.2f}' for k_, v_ in sens.items()), 'all rho >= .60',
+        'ROBUST' if min(sens.values()) >= .60 else 'PARTLY ROBUST (see lowest version)')
+Sf, Sm2, Sx = np.nanmean(S[np.ix_(fem, fem)]), np.nanmean(S[np.ix_(~fem, ~fem)]), np.nanmean(S[np.ix_(fem, ~fem)])
+verdict('Two gender types of visual form', f'within F={Sf:.3f}, within M={Sm2:.3f}, between={Sx:.3f}', 'both within > between',
+        'TWO TYPES' if min(Sf, Sm2) > Sx else 'NO CLEAR TYPES')
+d_raw = (T.loc[fem, 'index_raw'].mean() - T.loc[~fem, 'index_raw'].mean()) / T['index_raw'].std()
+d_bal = (T.loc[fem, 'index_balanced'].mean() - T.loc[~fem, 'index_balanced'].mean()) / T['index_balanced'].std()
+verdict('Raw gender gap is a composition artifact', f'd raw={d_raw:.2f}, d balanced={d_bal:.2f}', 'balanced |d| clearly smaller',
+        'YES' if abs(d_bal) < abs(d_raw) / 2 else 'NO')
+try:
+    pt = float(TREND.set_index('term').loc['year_frac', 'p']); ct = float(TREND.set_index('term').loc['year_frac', 'coef'])
+    verdict('Standardization increases over time (2018-2026)', f'coef/year={ct:+.3f}, p={pt:.3f}', 'coef > 0 and p < .05',
+            'SUPPORTED' if (ct > 0 and pt < .05) else ('OPPOSITE DIRECTION' if (ct < 0 and pt < .05) else 'NOT SUPPORTED (no reliable trend)'))
+except Exception as e:
+    verdict('Standardization increases over time', 'n/a', '', f'not available: {e}')
+r, p = rho_p(-maha, T['index_balanced_z'])
+verdict('Index tracks typicality of simple features (closeness to corpus centre)', fmt(r, p), 'rho > 0, p < .05',
+        'YES' if (r > 0 and p < .05) else 'NO: the index captures something not reducible to these features')
+r, p = rho_p(TM['audio_index_balanced_z'], TM['index_balanced_z'])
+verdict('Audio and visual standardization go together', fmt(r, p), 'rho > 0, p < .05', 'YES' if (r > 0 and p < .05) else 'NO / INDEPENDENT')
+r, p = rho_p(TM['audio_repetition'], TM['audio_index_balanced_z'])
+verdict('Within-song repetition goes with between-song standardization', fmt(r, p), 'rho > 0, p < .05', 'YES' if (r > 0 and p < .05) else 'NO: repetition and standardization are distinct')
+pk = float(np.mean(kk[:, None] > ii[None, :1000]))
+verdict('K-pop visually more homogeneous than Korean indie', f'P(K-pop subset more coherent)={pk:.3f}', '> .95 yes; < .05 opposite',
+        'YES' if pk > .95 else ('OPPOSITE' if pk < .05 else 'INDETERMINATE'))
+verdict('K-pop and indie visually separable (distinctive convention)', f'LOO accuracy K-pop={acc_k:.2f}, indie={acc_i:.2f}', 'both > .75',
+        'SEPARABLE' if min(acc_k, acc_i) > .75 else 'WEAKLY SEPARABLE')
+for c in ['visual_repetition', 'audio_repetition', 'cuts_per_min', 'camera_movement']:
+    row = CMP.set_index('feature').loc[c]
+    verdict(f'K-pop vs indie: {c}', f'd={row.d_kpop_minus_indie:+.2f}, p_holm={row.p_holm:.3f}', 'p_holm < .05',
+            ('K-POP HIGHER' if row.d_kpop_minus_indie > 0 else 'INDIE HIGHER') if row.p_holm < .05 else 'NO RELIABLE DIFFERENCE')
+if CMPM is not None:
+    cm = CMPM.set_index('feature')
+    last = cm.loc['song-to-song audio similarity']
+    verdict('K-pop sonically more homogeneous than indie', f'K-pop median subset={last.kpop_mean:.3f}, indie={last.indie_mean:.3f}, share K-pop not more coherent={last.p_mannwhitney:.3f}',
+            'share < .05', 'YES' if last.p_mannwhitney < .05 else ('OPPOSITE' if last.p_mannwhitney > .95 else 'INDETERMINATE'))
+    mm = cm.drop(index='song-to-song audio similarity').dropna(subset=['p_mannwhitney'])
+    o = np.argsort(mm['p_mannwhitney'].to_numpy()); ph = np.empty(len(o)); run = 0
+    for i_, j_ in enumerate(o): run = max(run, (len(o) - i_) * mm['p_mannwhitney'].iloc[j_]); ph[j_] = min(1, run)
+    mm = mm.assign(p_holm=ph)
+    for f_, row in mm.iterrows():
+        verdict(f'MIR K-pop vs indie: {f_} [{row.construct}]', f'd={row.d_kpop_minus_indie:+.2f}, p_holm={row.p_holm:.3f}', 'p_holm < .05',
+                ('K-POP HIGHER' if row.d_kpop_minus_indie > 0 else 'INDIE HIGHER') if row.p_holm < .05 else 'no reliable difference')
+else:
+    verdict('MIR K-pop vs indie', 'n/a', '', 'run cell 11b after cell 11, then this cell again')
+verdict('V1: index agrees with human template-conformity coding', 'pending', 'rho >= .30', 'PENDING (cell 10 after human coding)')
+VERD = pd.DataFrame(V_)
+with pd.ExcelWriter(OUT / 'tables' / 'FINAL_product_results.xlsx', engine='xlsxwriter') as xw:
+    VERD.to_excel(xw, sheet_name='verdicts', index=False); SUM.to_excel(xw, sheet_name='kpop_summary', index=False)
+    GT.to_excel(xw, sheet_name='gender_types', index=False); TREND.to_excel(xw, sheet_name='time_trend', index=False)
+    REF.to_excel(xw, sheet_name='indie_visual', index=False); CMP.to_excel(xw, sheet_name='indie_features', index=False)
+    MSUM.to_excel(xw, sheet_name='mir_summary', index=False); MDESC.to_excel(xw, sheet_name='mir_constructs', index=False)
+    TYP.to_excel(xw, sheet_name='typicality', index=False); DIMR.to_excel(xw, sheet_name='dimensions', index=False)
+    if CMPM is not None: CMPM.to_excel(xw, sheet_name='indie_mir', index=False)
+pd.set_option('display.max_colwidth', 120); display(VERD)
+print('saved: tables/FINAL_product_results.xlsx  -> send this file')
 """)
 
 code(r"""
