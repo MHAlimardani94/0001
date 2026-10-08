@@ -51,3 +51,19 @@
 - Genre is a social construct (Lena & Peterson 2008, p. 698); formal features alone do not capture it (p. 182) → K-pop vs indie comparison is descriptive, not essentialist.
 - Precedents: Dowd (2000) dissimilarity score from 29 music features of 100+ hits; Askin & Mauskapf (2017) similarity of ~27,000 Billboard songs; Cerulo (1995) hand-coded anthems (pp. 178–179).
 - ML = "analytical system for formal comparison, not a deterministic mechanism" (pp. 182–183) → no causal claims from features.
+
+### Other chapters of the same Handbook (Borch & Pardo-Guerra, Eds., 2025) for the "metaphorical / arbitrary" defence
+- **Ch. 4 Stoltz, Combs & Taylor (pp. 59–78), meaning spaces as metaphor and method:** "be content to use meaning spaces as a pragmatic merging of metaphor and method" (p. 63); validation = "agreement rather than accuracy" (p. 66); the corpus shapes the space (p. 68); default to pretrained models (p. 68); warnings: curse of dimensionality (p. 63), forking paths, "epistemic humility" (p. 72).
+- **Ch. 8 Zhang (pp. 141–154), image data:** pretrained vector representations (pp. 145–146); validation of unsupervised measures "arguably more important" (p. 147); Krippendorff transfers to images (p. 144); treating video as still images loses information (p. 151).
+- **Ch. 15 Brandt (pp. 273–293), abduction:** Peirce's abduction as surprising findings leading to new hypotheses (p. 277); iterating between formal measures and concrete activities (p. 281); Shwed & Bearman's contrast cases → our indie corpus (p. 281); hand-code then scale (p. 282).
+- **Ch. 30 Santana & Nelson (pp. 569–588):** "Data … are themselves models of a social system" (p. 569); operationalization "in reverse" (p. 579); theory as validation when ground truth is lacking (p. 580); a proxy is a social indicator, not the thing itself (p. 575).
+- **Ch. 31 Yung, Colyvas & Hwang (pp. 589–611), quality control for computational concepts:** **main defence chapter.**
+  - Concept quality = cognitive adequacy, communicability, improvability (p. 590); Table 31.2 (p. 595), after Stinchcombe.
+  - "all concepts are … a hypothesis" (p. 591); avoid conceptual stretching (Sartori) (p. 592).
+  - Askin & Mauskapf cosine-similarity typicality as a "cognitive shorthand" (p. 597).
+  - Robustness by "weaving multiple analytic lenses onto the same data" (p. 602), plus sensitivity checks.
+- **Ch. 33 Stuhler, Stoltz & Martin (pp. 633–648), meaning and machines:** one can compare whether x is closer to y than to z "even if we do not know what these meanings are!" (p. 641); compare subcorpora (p. 645); warnings: opacity (pp. 639, 643), not reducible to one dimension (p. 642), surprisal is meaningful (pp. 645–646).
+- **Ch. 34 Mützel & Ollion (pp. 649–671), ML and culture:** new tools operationalize existing concepts within "a long tradition of measuring culture" (p. 649); Banerjee et al. 2023 measure painters' CNN distance from the canon (p. 657); models do not "understand" meaning (p. 659); DiMaggio 2015 on interpretive uncertainty (p. 662).
+- **Ch. 27 Dzhimova (pp. 509–526), arts and creative industries:** recommender logic of "statistical similarities" (p. 516); "technologically managed form of homology" (Wright 2015, p. 517); "computational mannerism" (Arielli 2021).
+- **Ch. 12 Shin:** correlation is not causality; report subgroups separately (pp. 221–222).
+- **Note:** page numbers come from the running headers of the PDF; check them against the printed book before submission.
