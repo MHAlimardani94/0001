@@ -558,6 +558,159 @@ display(SUM); display(GT.round(3))
 print('saved: tables/kpop_product_analysis.xlsx, tables/coding_sheet_BLIND.xlsx, tables/contact_sheets_for_coding/, tables/chorus_check.xlsx')
 """)
 
+code(r"""
+# 9b) MIR (music side, Adorno's constructs) + feature typicality + exploratory dimensions
+#     Uses only the saved audio.npz / per-video tables (no video reading; a few minutes on CPU).
+#     Run after cell 9. After cell 11 (indie), run this cell AGAIN: it then adds the K-pop vs indie comparison.
+from scipy.signal import find_peaks
+from scipy.stats import entropy
+
+KS_MAJ = np.array([6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88])
+KS_MIN = np.array([6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17])
+TRIADS = np.array([np.roll([1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0], r) for r in range(12)] +
+                  [np.roll([1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0], r) for r in range(12)], float)
+
+def mir_song(d):
+    a = np.load(d / 'audio.npz'); hop = float(a['hop_sec']); C = a['chroma'].astype(float); M = a['mfcc'].astype(float)
+    rms = a['rms'].astype(float); on = a['onset'].astype(float); bt = a['beat_times'].astype(float)
+    nfr = min(C.shape[1], M.shape[1], len(rms)); C, M, rms = C[:, :nfr], M[:, :nfr], rms[:nfr]; dur = nfr * hop
+    # key (Krumhansl-Schmuckler) -> key-invariant chroma profile
+    pc = C.mean(1); best = max(((np.corrcoef(pc, np.roll(p, k))[0, 1], k, m) for k in range(12) for m, p in [('maj', KS_MAJ), ('min', KS_MIN)]))
+    pc_rel = np.roll(pc / pc.sum(), -best[1])
+    # chords (24 triad templates) -> harmonic vocabulary and schematism
+    Cn = C / (np.linalg.norm(C, axis=0, keepdims=True) + 1e-9); ch = (TRIADS / np.linalg.norm(TRIADS, axis=1, keepdims=True) @ Cn).argmax(0)
+    chg = ch[np.r_[True, ch[1:] != ch[:-1]]]                      # chord sequence without repeats
+    cnt = np.bincount(ch, minlength=24) / len(ch)
+    trans = [f'{x}>{y}' for x, y in zip(chg[:-1], chg[1:])]; tc = pd.Series(trans).value_counts(normalize=True) if trans else pd.Series([1.0])
+    # rhythm and dynamics
+    ibi = np.diff(bt); db = 20 * np.log10(rms + 1e-6)
+    # form: Foote novelty on chroma+timbre self-similarity -> section boundaries
+    Z = np.vstack([Cn, (M[:13] - M[:13].mean(1, keepdims=True)) / (M[:13].std(1, keepdims=True) + 1e-9)]).T
+    Z = l2n(Z); SS = Z @ Z.T; w = 16; g = np.outer(np.r_[-np.ones(w), np.ones(w)], np.r_[-np.ones(w), np.ones(w)]) * -1
+    nov = np.array([np.sum(SS[i - w:i + w, i - w:i + w] * g) if w <= i < nfr - w else 0 for i in range(nfr)])
+    pk, _ = find_peaks(nov, distance=int(6 / hop), prominence=np.std(nov) * 0.5 if nov.std() > 0 else None)
+    bounds = np.r_[0, pk, nfr] * hop; secl = np.diff(bounds)
+    st = audio_structure(d)
+    return dict(
+        tempo_bpm=float(a['tempo']), beat_regularity=float(1 - np.std(ibi) / (np.mean(ibi) + 1e-9)) if len(ibi) > 4 else np.nan,
+        onset_strength=float(on.mean()), dynamic_range_db=float(np.percentile(db, 95) - np.percentile(db, 10)),
+        loudness_variation=float(np.std(db[db > np.percentile(db, 10)])),
+        key_clarity=float(best[0]), mode_major=int(best[2] == 'maj'),
+        chord_vocabulary=int((cnt > 0.02).sum()), chord_entropy=float(entropy(cnt[cnt > 0], base=2)),
+        chord_changes_per_min=float(60 * (len(chg) - 1) / dur), progression_entropy=float(entropy(tc.values, base=2)),
+        top4_progressions_share=float(tc.iloc[:4].sum()),
+        sections_per_min=float(60 * len(secl) / dur), section_length_regularity=float(1 - np.std(secl) / (np.mean(secl) + 1e-9)),
+        audio_repetition=st['audio_repetition'],
+        first_hook_s=float(np.nanmin([st['chorus_cand_1'], st['chorus_cand_2'], st['chorus_cand_3']])),
+        _timbre=np.r_[M.mean(1), M.std(1)], _harmony=np.r_[pc_rel, cnt], _key=best[1])
+
+MIR_COLS = ['tempo_bpm', 'beat_regularity', 'onset_strength', 'dynamic_range_db', 'loudness_variation', 'key_clarity', 'mode_major',
+            'chord_vocabulary', 'chord_entropy', 'chord_changes_per_min', 'progression_entropy', 'top4_progressions_share',
+            'sections_per_min', 'section_length_regularity', 'audio_repetition', 'first_hook_s']
+CONSTRUCT = {'tempo_bpm': 'rhythmic standardization', 'beat_regularity': 'rhythmic standardization ("beaten time")',
+             'onset_strength': 'rhythmic drive', 'dynamic_range_db': 'production standardization (compression)',
+             'loudness_variation': 'production standardization (compression)', 'key_clarity': 'harmonic schematism',
+             'mode_major': 'harmonic schematism', 'chord_vocabulary': 'harmonic schematism (limited vocabulary)',
+             'chord_entropy': 'harmonic schematism', 'chord_changes_per_min': 'harmonic rhythm',
+             'progression_entropy': 'formula / interchangeable progressions', 'top4_progressions_share': 'formula / interchangeable progressions',
+             'sections_per_min': 'form (part interchangeability)', 'section_length_regularity': 'form (fixed scheme)',
+             'audio_repetition': 'repetition / plugging', 'first_hook_s': 'immediacy of the hook (regression of listening)'}
+
+def mir_corpus(R):
+    rows, TB, HB = [], [], []
+    for x in tqdm(R, desc='MIR'):
+        m = mir_song(R[x]['dir']); TB.append(m.pop('_timbre')); HB.append(m.pop('_harmony')); m.pop('_key'); rows.append(dict(file_name=x, **m))
+    return pd.DataFrame(rows), np.array(TB), np.array(HB)
+
+MK, TBk, HBk = mir_corpus({x: K[x] for x in names})
+
+# song-to-song AUDIO standardization index (same balanced logic as the visual index), on z-scored descriptors
+mu_t, sd_t = TBk.mean(0), TBk.std(0) + 1e-9; mu_h, sd_h = HBk.mean(0), HBk.std(0) + 1e-9
+mu_m, sd_m = MK[MIR_COLS].mean(), MK[MIR_COLS].std() + 1e-9
+def audio_vec(TB, HB, MM): return l2n(np.hstack([(TB - mu_t) / sd_t, (HB - mu_h) / sd_h, ((MM[MIR_COLS] - mu_m) / sd_m).fillna(0).to_numpy()]))
+def part_sim(X): S_ = l2n(X) @ l2n(X).T; np.fill_diagonal(S_, np.nan); return S_
+AV = audio_vec(TBk, HBk, MK); SA = AV @ AV.T; np.fill_diagonal(SA, np.nan)
+MK['audio_index_balanced_z'] = zs(balanced(SA, fem))
+MK['timbre_index_z'] = zs(balanced(part_sim((TBk - mu_t) / sd_t), fem))          # surface / sound
+HF = ['chord_vocabulary', 'chord_entropy', 'progression_entropy', 'sections_per_min', 'section_length_regularity', 'audio_repetition']
+MK['harmony_form_index_z'] = zs(balanced(part_sim(np.hstack([(HBk - mu_h) / sd_h, ((MK[HF] - mu_m[HF]) / sd_m[HF]).fillna(0).to_numpy()])), fem))  # skeleton
+# pseudo-individualization (exploratory): standard skeleton (harmony + form) with a distinctive surface (sound)
+MK['pseudo_individualization_z'] = zs(MK['harmony_form_index_z'] - MK['timbre_index_z'])
+TM = T[['file_name', 'artist', 'gender', 'index_balanced_z', 'visual_repetition']].merge(MK, on='file_name')
+
+mres = []
+for c in ['audio_index_balanced_z', 'harmony_form_index_z', 'timbre_index_z', 'pseudo_individualization_z']:
+    r, p = spearmanr(TM[c], TM['index_balanced_z']); mres.append((f'rho({c}, VISUAL index)', f'{r:+.3f} (p={p:.3f})'))
+r, p = spearmanr(TM['audio_repetition'], TM['audio_index_balanced_z']); mres.append(('rho(audio_repetition, AUDIO index)', f'{r:+.3f} (p={p:.3f})'))
+r, p = spearmanr(TM['audio_repetition'], TM['visual_repetition']); mres.append(('rho(audio_repetition, visual_repetition)', f'{r:+.3f} (p={p:.3f})'))
+MSUM = pd.DataFrame(mres, columns=['quantity', 'value'])
+MDESC = pd.DataFrame([dict(feature=c, construct=CONSTRUCT[c], kpop_mean=TM[c].mean(), kpop_sd=TM[c].std(),
+                           rho_with_audio_index=spearmanr(TM[c], TM['audio_index_balanced_z'], nan_policy='omit')[0],
+                           rho_with_visual_index=spearmanr(TM[c], TM['index_balanced_z'], nan_policy='omit')[0]) for c in MIR_COLS])
+
+# TYPICALITY: standardization = being close to the corpus centre, not having a high value
+FCOLS = list(GT['feature']); FZ = (T[FCOLS] - T[FCOLS].mean()) / T[FCOLS].std()
+TYP = []
+for c in FCOLS:
+    r, p = spearmanr(-FZ[c].abs(), T['index_balanced_z'], nan_policy='omit'); TYP.append(dict(feature=c, rho_typicality_with_index=r, p=p))
+TYP = pd.DataFrame(TYP)
+o = np.argsort(TYP['p'].to_numpy()); ph = np.empty(len(o)); run = 0
+for i_, j_ in enumerate(o): run = max(run, (len(o) - i_) * TYP['p'].iloc[j_]); ph[j_] = min(1, run)
+TYP['p_holm'] = ph                                                                # corrected for 13 tests
+X_ = FZ.fillna(0).to_numpy(); maha = np.sqrt(np.einsum('ij,jk,ik->i', X_, np.linalg.pinv(np.cov(X_, rowvar=False)), X_))
+r_t, p_t = spearmanr(-maha, T['index_balanced_z'])
+TYP = pd.concat([TYP, pd.DataFrame([dict(feature='ALL FEATURES (Mahalanobis typicality)', rho_typicality_with_index=r_t, p=p_t)])], ignore_index=True)
+
+# exploratory dimensions of K-pop form (PCA + varimax on the formal and MIR features)
+def varimax(L, it=100, tol=1e-6):
+    p_, k_ = L.shape; Rm = np.eye(k_); dd = 0
+    for _ in range(it):
+        Lr = L @ Rm; u, s, vh = np.linalg.svd(L.T @ (Lr ** 3 - Lr @ np.diag((Lr ** 2).sum(0)) / p_)); Rm = u @ vh
+        if s.sum() < dd * (1 + tol): break
+        dd = s.sum()
+    return L @ Rm
+DIMC = FCOLS + [c for c in MIR_COLS if c not in FCOLS and c != 'mode_major']
+DZ = TM.merge(T[['file_name'] + [c for c in FCOLS if c not in TM]], on='file_name')[DIMC]
+DZ = DZ.loc[:, DZ.std() > 0]; DIMC = list(DZ.columns); DZ = ((DZ - DZ.mean()) / DZ.std()).fillna(0)
+ev, evec = np.linalg.eigh(np.corrcoef(DZ.to_numpy(), rowvar=False)); ev, evec = ev[::-1], evec[:, ::-1]
+nf = int(max(2, min(6, (ev > 1).sum())))
+LOAD = pd.DataFrame(varimax(evec[:, :nf] * np.sqrt(ev[:nf])), index=DIMC, columns=[f'D{i+1}' for i in range(nf)])
+SCORES = DZ.to_numpy() @ np.linalg.pinv(LOAD.to_numpy().T)
+DIMR = pd.DataFrame([dict(dimension=f'D{i+1}', variance_share=ev[i] / ev.sum(),
+                          top_loadings=', '.join(f'{k}({LOAD.loc[k, f"D{i+1}"]:+.2f})' for k in LOAD[f'D{i+1}'].abs().sort_values(ascending=False).index[:4]),
+                          rho_level_with_index=spearmanr(SCORES[:, i], TM['index_balanced_z'])[0],
+                          rho_typicality_with_index=spearmanr(-np.abs(zs(SCORES[:, i])), TM['index_balanced_z'])[0]) for i in range(nf)])
+
+# K-pop vs indie (only if cell 11 has processed the indie corpus)
+CMPM = None
+if (OUT / 'per_video' / 'kindie').exists():
+    Ii = load_corpus('kindie')
+    if len(Ii):
+        MI, TBi, HBi = mir_corpus(Ii)
+        # pooled standardization (K-pop + indie together), then coherence inside each corpus
+        TBp, HBp, MMp = np.vstack([TBk, TBi]), np.vstack([HBk, HBi]), pd.concat([MK[MIR_COLS], MI[MIR_COLS]])
+        Zp = l2n(np.hstack([(TBp - TBp.mean(0)) / (TBp.std(0) + 1e-9), (HBp - HBp.mean(0)) / (HBp.std(0) + 1e-9),
+                            ((MMp - MMp.mean()) / (MMp.std() + 1e-9)).fillna(0).to_numpy()]))
+        Zk, Zi = Zp[:len(MK)], Zp[len(MK):]; coh_ = lambda X: (X @ X.T)[np.triu_indices(len(X), 1)].mean()
+        rg = np.random.default_rng(12); kk_ = np.array([coh_(Zk[rg.choice(len(Zk), len(Zi), replace=False)]) for _ in range(2000)])
+        CMPM = pd.DataFrame([dict(feature=c, construct=CONSTRUCT[c], kpop_mean=MK[c].mean(), indie_mean=MI[c].mean(),
+                                  d_kpop_minus_indie=(MK[c].mean() - MI[c].mean()) / np.sqrt((MK[c].var() + MI[c].var()) / 2),
+                                  p_mannwhitney=mannwhitneyu(MK[c].dropna(), MI[c].dropna())[1]) for c in MIR_COLS])
+        CMPM = pd.concat([CMPM, pd.DataFrame([dict(feature='song-to-song audio similarity', construct='standardization (between songs)',
+                                                   kpop_mean=np.median(kk_), indie_mean=coh_(Zi),
+                                                   d_kpop_minus_indie=np.nan, p_mannwhitney=np.mean(kk_ <= coh_(Zi)))])], ignore_index=True)
+        # last row: p = share of random K-pop subsets (same size as indie) that are NOT more coherent than indie
+
+with pd.ExcelWriter(OUT / 'tables' / 'mir_and_typicality.xlsx', engine='xlsxwriter') as xw:
+    MSUM.to_excel(xw, sheet_name='mir_summary', index=False); MDESC.to_excel(xw, sheet_name='mir_constructs', index=False)
+    TM.to_excel(xw, sheet_name='mir_per_song', index=False); TYP.to_excel(xw, sheet_name='typicality', index=False)
+    LOAD.round(3).to_excel(xw, sheet_name='dimensions_loadings'); DIMR.to_excel(xw, sheet_name='dimensions_vs_index', index=False)
+    if CMPM is not None: CMPM.to_excel(xw, sheet_name='kpop_vs_indie_MIR', index=False)
+display(MSUM); display(MDESC.round(3)); display(TYP.round(3)); display(DIMR.round(3))
+if CMPM is not None: display(CMPM.round(3))
+print('saved: tables/mir_and_typicality.xlsx', '' if CMPM is not None else '(indie part will be added when you re-run this cell after cell 11)')
+""")
+
 md(r"""
 ### بعد از سلول ۹: کارهای انسانی (گام ۲)
 - `tables/coding_sheet_BLIND.xlsx` را به کدگذارها بدهید. شاخص در آن نیست و ویدئوها با کد V01 تا V30 آمده‌اند. نام فایل هر کد در برگه `videos` هست تا ویدئو را پیدا کنند. برگه‌های تماس با همان کد در `tables/contact_sheets_for_coding/` هستند. فایل `coding_sample_KEY` را به کدگذارها ندهید.
