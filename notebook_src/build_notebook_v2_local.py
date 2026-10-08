@@ -445,6 +445,12 @@ def load_corpus(corpus):
 
 K = load_corpus('kpop')
 meta = pd.read_excel(METADATA, sheet_name='Metadata_105')
+import unicodedata
+def _key(x): return re.sub(r'[^0-9a-z\uac00-\ud7a3]+', '', unicodedata.normalize('NFC', str(x)).lower())
+_kmap = {_key(k): k for k in K}
+meta['file_name'] = [ _kmap.get(_key(x), x) for x in meta['file_name'] ]     # match names robustly (unicode / quotes / spaces)
+unmatched_meta = [x for x in meta['file_name'] if x not in K]
+print('metadata rows not matched to a processed video:', unmatched_meta)
 meta = meta[meta['file_name'].isin(K)].reset_index(drop=True)
 missing = sorted(set(K) - set(meta['file_name']))
 print('videos analysed:', len(meta), '| in Drive but not in metadata:', missing)
