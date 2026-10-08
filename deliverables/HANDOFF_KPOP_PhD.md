@@ -109,3 +109,16 @@ For the epistemological chapter: complex realism, metaphor, interdisciplinarity.
   - Cilliers 1998, 2001, 2010; Morin 2006, 2008; Prigogine & Stengers 1984; Castellani & Hafferty 2009.
   - Lakoff & Johnson 2003; Cohen & Stewart 1995; Crutchfield 1992; Hayles 1999.
   - Wallerstein et al. 1996; Longino 1990; Abbott 1998; Ragin 2000; Raymond Williams 1980.
+
+## Chapter versions (latest)
+- Chapter1_Introduction_v3.docx: section 1.10 expanded (epistemology: metaphor, complexity, interdisciplinarity, inference, validity).
+- Chapter2_Theory_v3.docx:
+  - 2.5 expanded with K-pop literature: culture-industry readings and critiques, production system, platform, MV form, gender types.
+  - New 2.5.4 on the state and nation branding; Iranian audiences moved to 2.5.5.
+  - 2.6.4 and 2.7 expanded from Seeing into Screens, Hessels et al. (2025), Duchowski and the Neuromethods volume.
+- Chapter3_Method_v3.docx:
+  - 3-4 rewritten for MIR: Adorno constructs mapped to indicators, audio standardization index, pseudo-individualization, typicality, PCA dimensions, indie comparison.
+  - 3-9 revised from the eye-tracking literature: raw-sample analysis, 2° kernel sensitivity, 4 data-quality components, drift check, cuts sensitivity, recruit about 12, jackknife, ceiling adequacy check.
+  - McLevey (2022) added in 3-1-3, 3-3-1, 3-6-1, 3-10 and 3-12.
+- Sources live as editable text in docs_src/ch*_new.txt; build with `python3 build_docx.py ch2_new.txt out.docx`.
+- Dal Yong Jin (2016), *New Korean Wave*: the archive was corrupted and needs to be resent.
