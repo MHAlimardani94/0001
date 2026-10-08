@@ -67,3 +67,45 @@
 - **Ch. 27 Dzhimova (pp. 509–526), arts and creative industries:** recommender logic of "statistical similarities" (p. 516); "technologically managed form of homology" (Wright 2015, p. 517); "computational mannerism" (Arielli 2021).
 - **Ch. 12 Shin:** correlation is not causality; report subgroups separately (pp. 221–222).
 - **Note:** page numbers come from the running headers of the PDF; check them against the printed book before submission.
+
+### Byrne, D., & Callaghan, G. (2023). *Complexity Theory and the Social Sciences: The State of the Art* (2nd ed.). Routledge.
+For the epistemological chapter: complex realism, metaphor, interdisciplinarity. Quotes were verified verbatim; page numbers come from the PDF running headers.
+- **Metaphor:**
+  - "metaphors are what we live by" (pp. 12–13).
+  - "A model is a metaphor. Any description of reality is metaphorical." (p. 13)
+  - "Structure is of course a metaphor ... but that there is something real which we are describing." (p. 25)
+  - On phase space and attractors: "It is a metaphor ... We make no apologies" (p. 29).
+  - "Scientism always seeks to render its abstractions, its metaphors as real." (p. 32)
+  - Crutchfield's two values of a model: the engineering mode (prediction) vs the mode of science (isomorphism with reality) (p. 13).
+- **Ontology:**
+  - Complex realism (Reed & Harvey 1992) = Bhaskar's critical realism + complexity (p. 14).
+  - Science is "both constructed and real" (p. 7).
+  - Cilliers: "we have to reduce the complexity in order to be able to say something about the system at all" (p. 30), and must take responsibility for the distortions.
+  - "To deploy real data constructed from the world is to allow reality a voice." (p. 31)
+- **Interdisciplinarity:**
+  - Manifesto based on the Gulbenkian Report (Wallerstein et al. 1996).
+  - "no single discipline is equal to the task of understanding" (p. 8).
+  - Reconciles "warring practitioners of quantitative and qualitative methods" (p. 18).
+  - Transcends quantity vs quality and the 'hard' vs the 'human' sciences (p. 29).
+- **Measurement:**
+  - "Numbers measuring complex systems are attributes of the systems, not things with causal powers" (p. 129).
+  - The purpose of measurement is to describe "the whole character of our cases" (p. 129).
+  - Learning algorithms are for "sorting things out" (p. 129).
+  - Sets of cases are "ensembles of systems. The sets represent attractors" (p. 129).
+  - An effect = "the position of the system within an attractor" (p. 24).
+  - "variable-based analysis undermines any understanding of complex social processes" (p. 121).
+  - Sequence: quantitative typology → qualitative work within clusters → quantitative again (p. 132).
+  - "Any model is a metaphor"; data-based models can be calibrated (p. 134).
+- **Mixed methods:** quantitative and qualitative data are both "traces of the state of the system"; "interpretation is everything" (p. 146).
+- **Determination:** in Raymond Williams's sense, as the setting of limits to a possibility space. This matches Adorno's account of the culture industry.
+- **Warnings to acknowledge:**
+  - Do not treat indices as causal variables.
+  - Do not reify embeddings.
+  - The aim is description and retroduction, not prediction.
+  - A cross-section cannot show trajectories (use the release-date trend cautiously).
+  - Data volume is not understanding (Crutchfield).
+- **Cite:**
+  - Reed & Harvey 1992; Bhaskar 1979; Byrne 1998, 2002, 2011; Byrne & Ragin 2009.
+  - Cilliers 1998, 2001, 2010; Morin 2006, 2008; Prigogine & Stengers 1984; Castellani & Hafferty 2009.
+  - Lakoff & Johnson 2003; Cohen & Stewart 1995; Crutchfield 1992; Hayles 1999.
+  - Wallerstein et al. 1996; Longino 1990; Abbott 1998; Ragin 2000; Raymond Williams 1980.
