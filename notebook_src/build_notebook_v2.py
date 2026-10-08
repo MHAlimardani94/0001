@@ -532,13 +532,13 @@ chorus_path = OUT / 'tables' / 'chorus_check.xlsx'
 if not chorus_path.exists(): CHORUS.to_excel(chorus_path, index=False)
 
 with pd.ExcelWriter(OUT / 'tables' / 'kpop_product_analysis.xlsx', engine='xlsxwriter') as xw:
-    SUM.to_excel(xw, 'summary', index=False); T.drop(columns=['tertile']).to_excel(xw, 'per_video', index=False)
-    GT.to_excel(xw, 'gender_types', index=False); PATH.to_excel(xw, 'index_vs_features', index=False)
-    TREND.to_excel(xw, 'time_trend', index=False)
-    SAMPLE[['file_name', 'artist', 'gender', 'tertile', 'index_balanced_z']].to_excel(xw, 'coding_sample_KEY', index=False)
+    SUM.to_excel(xw, sheet_name='summary', index=False); T.drop(columns=['tertile']).to_excel(xw, sheet_name='per_video', index=False)
+    GT.to_excel(xw, sheet_name='gender_types', index=False); PATH.to_excel(xw, sheet_name='index_vs_features', index=False)
+    TREND.to_excel(xw, sheet_name='time_trend', index=False)
+    SAMPLE[['file_name', 'artist', 'gender', 'tertile', 'index_balanced_z']].to_excel(xw, sheet_name='coding_sample_KEY', index=False)
 with pd.ExcelWriter(OUT / 'tables' / 'coding_sheet_BLIND.xlsx', engine='xlsxwriter') as xw:
-    BLIND.to_excel(xw, 'videos', index=False); pd.DataFrame(seg_rows).drop(columns=['file_name']).to_excel(xw, 'Segment_coding', index=False)
-    pd.DataFrame({'code_id': BLIND['code_id'], 'coder': '', 'outfits': '', 'sets': '', 'concept': '', 'gender_display': '', 'memo': ''}).to_excel(xw, 'Video_level', index=False)
+    BLIND.to_excel(xw, sheet_name='videos', index=False); pd.DataFrame(seg_rows).drop(columns=['file_name']).to_excel(xw, sheet_name='Segment_coding', index=False)
+    pd.DataFrame({'code_id': BLIND['code_id'], 'coder': '', 'outfits': '', 'sets': '', 'concept': '', 'gender_display': '', 'memo': ''}).to_excel(xw, sheet_name='Video_level', index=False)
 pd.DataFrame(S, index=names, columns=names).to_csv(OUT / 'tables' / 'similarity_matrix_kpop.csv', encoding='utf-8-sig')
 
 # figures
@@ -586,8 +586,8 @@ P['template_conformity_z'] = zs(balanced(Sp, (P['gender'].str.lower() == 'female
 rho, p = spearmanr(P['template_conformity_z'], P['index_balanced_z'])
 print(REL.round(3)); print(f'\nV1 validity: rho(template conformity, balanced index) = {rho:+.2f} (p={p:.3f}); pre-registered: positive and >= .30')
 with pd.ExcelWriter(OUT / 'tables' / 'coding_validity.xlsx', engine='xlsxwriter') as xw:
-    REL.to_excel(xw, 'reliability', index=False); P.to_excel(xw, 'profiles', index=False)
-    pd.DataFrame({'rho': [rho], 'p': [p], 'rule': ['V1 supported if rho >= .30']}).to_excel(xw, 'V1', index=False)
+    REL.to_excel(xw, sheet_name='reliability', index=False); P.to_excel(xw, sheet_name='profiles', index=False)
+    pd.DataFrame({'rho': [rho], 'p': [p], 'rule': ['V1 supported if rho >= .30']}).to_excel(xw, sheet_name='V1', index=False)
 """)
 
 code(r"""
@@ -658,7 +658,7 @@ if best:
     gap = (SEL[SEL.level == 'high']['excerpt_index_z'].mean() - SEL[SEL.level == 'low']['excerpt_index_z'].mean()) / EX['excerpt_index_z'].std()
     print(f'selection rule: {best[2]} | matching cost {best[0]:.3f} | index gap high-low = {gap:.2f} SD (needs >= 1)')
     with pd.ExcelWriter(OUT / 'tables' / 'eyetracking_selection.xlsx', engine='xlsxwriter') as xw:
-        SEL.to_excel(xw, 'selected_8', index=False); EX.to_excel(xw, 'all_excerpts', index=False)
+        SEL.to_excel(xw, sheet_name='selected_8', index=False); EX.to_excel(xw, sheet_name='all_excerpts', index=False)
     display(SEL[['file_name', 'gender', 'level', 'excerpt_index_z', 'chorus_start'] + MATCH].round(3))
     # cut the 8 clips (original quality) for the eye-tracker
     clip_dir = OUT / 'eyetracking_clips'; clip_dir.mkdir(exist_ok=True)
