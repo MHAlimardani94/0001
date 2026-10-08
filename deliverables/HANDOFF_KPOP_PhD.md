@@ -122,3 +122,8 @@ For the epistemological chapter: complex realism, metaphor, interdisciplinarity.
   - McLevey (2022) added in 3-1-3, 3-3-1, 3-6-1, 3-10 and 3-12.
 - Sources live as editable text in docs_src/ch*_new.txt; build with `python3 build_docx.py ch2_new.txt out.docx`.
 - Dal Yong Jin (2016), *New Korean Wave*: the archive was corrupted and needs to be resent.
+
+## Decisions (human coding, latest)
+- The first coder's 4 videos (V01–V04) were discarded: the codes look rule-derived from contact sheets or AI (song-map boundaries all multiples of 8 s; memos asking for "human listening review"). The plan is still 2 coders and 30 videos: training on T1–T3 first, then the main coding.
+- **Must do in chapter 4 / the qualitative part:** a descriptive comparison of the two ends of the index (top vs bottom tertile) for pseudo-individualization, in addition to the near-pair matrix.
+- Chorus verification only for a 12-video shortlist (`chorus_shortlist.xlsx`: 3 high + 3 low per gender, one per act). Cell 12 reads this file if it is in `tables/`. The eye-tracking selection is 8 excerpts × 20 s.

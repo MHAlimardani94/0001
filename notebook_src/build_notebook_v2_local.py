@@ -1031,7 +1031,9 @@ print('saved: tables/FINAL_product_results.xlsx, figures/map_kpop_indie.png  -> 
 code(r"""
 # 12) Step 4 prep: chorus-excerpt index + selection of 8 excerpts for the eye-tracking study
 EXC = 20.0
-chk = pd.read_excel(OUT / 'tables' / 'chorus_check.xlsx'); chk = chk[chk['chorus_start_verified'].notna()]
+_src = OUT / 'tables' / ('chorus_shortlist.xlsx' if (OUT / 'tables' / 'chorus_shortlist.xlsx').exists() else 'chorus_check.xlsx')
+chk = pd.read_excel(_src); chk = chk[chk['chorus_start_verified'].notna()]; print('verified choruses from', _src.name, ':', len(chk))
+if 'exclude_for_eyetracking' in chk: chk = chk[chk['exclude_for_eyetracking'].isna() | (chk['exclude_for_eyetracking'].astype(str).str.strip() == '')]
 exc_v, exc_feat = {}, {}
 for _, r in chk.iterrows():
     x, c = r['file_name'], float(r['chorus_start_verified'])
