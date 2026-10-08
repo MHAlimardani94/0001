@@ -891,16 +891,80 @@ if CMPM is not None:
 else:
     verdict('MIR K-pop vs indie', 'n/a', '', 'run cell 11b after cell 11, then this cell again')
 verdict('V1: index agrees with human template-conformity coding', 'pending', 'rho >= .30', 'PENDING (cell 10 after human coding)')
+# ---- additional chapter-3 requirements (3-3-2, 3-3-3, 3-3-4, 3-4-4, 3-4-5, 3-8) ----
+q = T['index_balanced'].quantile([.25, .5, .75]); iqr_z = T['index_balanced_z'].quantile(.75) - T['index_balanced_z'].quantile(.25)
+verdict('Distribution of the index (RQ2)', f'Q1={q[.25]:.4f}, median={q[.5]:.4f}, Q3={q[.75]:.4f}, IQR(z)={iqr_z:.2f}', 'range not compressed',
+        'OK' if iqr_z > .8 else 'COMPRESSED: use tertiles for excerpt selection')
+r, p = rho_p(T['resultant_R'], T['index_balanced_z'])
+verdict('Index not driven by window diversity (resultant length)', fmt(r, p), '|rho| < .30', 'PASS' if abs(r) < .30 else 'CHECK')
+# gender: within-group coherence F vs M (permutation) and separability of the two types
+cohF, cohM = np.nanmean(S[np.ix_(fem, fem)]), np.nanmean(S[np.ix_(~fem, ~fem)]); diffs = []
+prng = np.random.default_rng(5)
+for _ in range(2000):
+    f_ = prng.permutation(fem); diffs.append(np.nanmean(S[np.ix_(f_, f_)]) - np.nanmean(S[np.ix_(~f_, ~f_)]))
+p_perm = np.mean(np.abs(diffs) >= abs(cohF - cohM))
+verdict('Female and male videos equally coherent inside their type', f'F={cohF:.3f}, M={cohM:.3f}, permutation p={p_perm:.3f}', 'p >= .05 equal',
+        'EQUAL' if p_perm >= .05 else ('FEMALE MORE COHERENT' if cohF > cohM else 'MALE MORE COHERENT'))
+gh = []
+for j in range(n):
+    m_ = np.ones(n, bool); m_[j] = False
+    cF = l2n(V[m_ & fem].mean(0)); cM = l2n(V[m_ & ~fem].mean(0)); gh.append((V[j] @ cF > V[j] @ cM) == fem[j])
+gh = np.array(gh)
+verdict('Gender types separable in the model space', f'LOO accuracy female={gh[fem].mean():.2f}, male={gh[~fem].mean():.2f}', 'both > .75',
+        'SEPARABLE' if min(gh[fem].mean(), gh[~fem].mean()) > .75 else 'WEAKLY SEPARABLE')
+# time: cluster bootstrap of the slope (resampling acts) + generations
+TT2 = T.copy(); TT2['yr'] = pd.to_datetime(TT2['mv_release_date']).dt.year + pd.to_datetime(TT2['mv_release_date']).dt.dayofyear / 365.25
+acts2 = TT2['artist'].unique(); brng = np.random.default_rng(9); slopes = []
+for _ in range(2000):
+    smp = pd.concat([TT2[TT2.artist == a_] for a_ in brng.choice(acts2, len(acts2))])
+    X_ = np.c_[np.ones(len(smp)), smp['yr'], (smp['gender'].str.lower() == 'female')]
+    slopes.append(np.linalg.lstsq(X_, smp['index_balanced_z'].to_numpy(), rcond=None)[0][1])
+lo, hi = np.percentile(slopes, [2.5, 97.5])
+verdict('Time trend, act-level cluster bootstrap (per year, z units)', f'95% CI {lo:+.3f} to {hi:+.3f}', 'CI above 0', 'INCREASING' if lo > 0 else ('DECREASING' if hi < 0 else 'NO RELIABLE TREND'))
+from scipy.stats import kruskal
+gens = [g_['index_balanced_z'].to_numpy() for _, g_ in T.groupby('generation_by_debut_rule') if len(g_) >= 3]
+GEN = T.groupby('generation_by_debut_rule')['index_balanced_z'].agg(['count', 'mean', 'median']).reset_index()
+if len(gens) >= 2:
+    hk = kruskal(*gens); verdict('Index differs between idol generations', ', '.join(f'{r_.generation_by_debut_rule}: {r_["mean"]:+.2f} (n={r_["count"]})' for _, r_ in GEN.iterrows()) + f'; Kruskal p={hk.pvalue:.3f}',
+                                'p < .05', 'DIFFERS' if hk.pvalue < .05 else 'NO RELIABLE DIFFERENCE')
+# audio side: gender split of sound, raw-reference sensitivity, chorus candidate agreement
+SAf, SAm, SAx = np.nanmean(SA[np.ix_(fem, fem)]), np.nanmean(SA[np.ix_(~fem, ~fem)]), np.nanmean(SA[np.ix_(fem, ~fem)])
+verdict('Does sound also split by group gender? (3-4-5)', f'within F={SAf:.3f}, within M={SAm:.3f}, between={SAx:.3f}', 'both within > between',
+        'YES: sound also splits' if min(SAf, SAm) > SAx else 'NO: the gender axis of the visual index is about bodies/performers, not form of sound')
+r, p = rho_p(zs(np.nanmean(SA, 1)), TM['audio_index_balanced_z'])
+verdict('Audio index robust to reference choice (raw vs balanced)', fmt(r, p), 'rho >= .60', 'ROBUST' if r >= .60 else 'CHECK')
+r, p = rho_p(TM['pseudo_individualization_z'], TM['index_balanced_z'])
+verdict('Pseudo-individualization (sound) vs visual standardization (exploratory)', fmt(r, p), 'descriptive', 'see chapter 4 discussion')
+try:
+    chk2 = pd.read_excel(OUT / 'tables' / 'chorus_check.xlsx'); chk2 = chk2[chk2['chorus_start_verified'].notna()]
+    if len(chk2):
+        best = chk2[['chorus_cand_1', 'chorus_cand_2', 'chorus_cand_3']].sub(chk2['chorus_start_verified'], axis=0).abs().min(1)
+        verdict('Chorus candidates vs verified chorus start (validity check)', f'n={len(chk2)}, within 5 s: {np.mean(best <= 5):.2f}, median error {best.median():.1f} s',
+                'descriptive', 'reported')
+    else:
+        verdict('Chorus candidates vs verified chorus start', 'pending', '', 'fill chorus_check.xlsx, then re-run')
+except Exception as e:
+    verdict('Chorus candidates vs verified chorus start', 'pending', '', f'not available: {e}')
+# ranking and 2-D map (3-8)
+RANK = T[['file_name', 'artist', 'gender', 'release_year', 'index_balanced_z', 'index_raw_z', 'index_within_gender_z']].sort_values('index_balanced_z', ascending=False)
+Ue, se, _ = np.linalg.svd(V - V.mean(0), full_matrices=False); P2 = Ue[:, :2] * se[:2]
+PI2 = (VI - V.mean(0)) @ _[:2].T
+plt.figure(figsize=(7, 6))
+plt.scatter(P2[fem, 0], P2[fem, 1], s=14, c='tab:red', label='K-pop female'); plt.scatter(P2[~fem, 0], P2[~fem, 1], s=14, c='tab:blue', label='K-pop male')
+plt.scatter(PI2[:, 0], PI2[:, 1], s=14, c='tab:green', marker='^', label='Korean indie'); plt.legend(); plt.title('2-D map of the model space (PCA of video vectors)')
+plt.tight_layout(); plt.savefig(OUT / 'figures' / 'map_kpop_indie.png', dpi=150); plt.show()
 VERD = pd.DataFrame(V_)
 with pd.ExcelWriter(OUT / 'tables' / 'FINAL_product_results.xlsx', engine='xlsxwriter') as xw:
-    VERD.to_excel(xw, sheet_name='verdicts', index=False); SUM.to_excel(xw, sheet_name='kpop_summary', index=False)
-    GT.to_excel(xw, sheet_name='gender_types', index=False); TREND.to_excel(xw, sheet_name='time_trend', index=False)
+    VERD.to_excel(xw, sheet_name='verdicts', index=False); RANK.to_excel(xw, sheet_name='ranking', index=False)
+    SUM.to_excel(xw, sheet_name='kpop_summary', index=False); GT.to_excel(xw, sheet_name='gender_types', index=False)
+    TREND.to_excel(xw, sheet_name='time_trend', index=False); GEN.to_excel(xw, sheet_name='generations', index=False)
     REF.to_excel(xw, sheet_name='indie_visual', index=False); CMP.to_excel(xw, sheet_name='indie_features', index=False)
     MSUM.to_excel(xw, sheet_name='mir_summary', index=False); MDESC.to_excel(xw, sheet_name='mir_constructs', index=False)
-    TYP.to_excel(xw, sheet_name='typicality', index=False); DIMR.to_excel(xw, sheet_name='dimensions', index=False)
+    TM.to_excel(xw, sheet_name='mir_per_song', index=False); TYP.to_excel(xw, sheet_name='typicality', index=False)
+    DIMR.to_excel(xw, sheet_name='dimensions', index=False); LOAD.round(3).to_excel(xw, sheet_name='dimension_loadings')
     if CMPM is not None: CMPM.to_excel(xw, sheet_name='indie_mir', index=False)
-pd.set_option('display.max_colwidth', 120); display(VERD)
-print('saved: tables/FINAL_product_results.xlsx  -> send this file')
+display(VERD)
+print('saved: tables/FINAL_product_results.xlsx, figures/map_kpop_indie.png  -> send the Excel file')
 """)
 
 code(r"""
