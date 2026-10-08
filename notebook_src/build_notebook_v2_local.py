@@ -604,7 +604,7 @@ print('saved: tables/kpop_product_analysis.xlsx, tables/coding_sheet_BLIND.xlsx,
 md(r"""
 ### بعد از سلول ۹: کارهای انسانی (گام ۲)
 - `tables/coding_sheet_BLIND.xlsx` را به کدگذارها بدهید. شاخص در آن نیست و ویدئوها با کد V01 تا V30 آمده‌اند. نام فایل هر کد در برگه `videos` هست تا ویدئو را پیدا کنند. برگه‌های تماس با همان کد در `tables/contact_sheets_for_coding/` هستند. فایل `coding_sample_KEY` را به کدگذارها ندهید.
-- هر کدگذار فایل خودش را با نام `coding_coder1.xlsx` و `coding_coder2.xlsx` در پوشه `tables` بگذارد (شش ویدئوی مشترک را هر دو کد کنند).
+- از فایل‌های آماده `coding_coder1.xlsx` و `coding_coder2.xlsx` (راهنمای کدگذاری نسخه ۲) استفاده کنید و پس از تکمیل در پوشه `tables` بگذارید.
 - در `tables/chorus_check.xlsx` برای هر ویدئو زمان شروع نخستین کورس را (به ثانیه) در ستون `chorus_start_verified` بنویسید. سه ستون `chorus_cand` پیشنهاد ماشین است.
 """)
 
@@ -612,7 +612,7 @@ code(r"""
 # 10) After human coding: reliability (Krippendorff alpha) + validity of the index (V1)
 %pip install -q krippendorff
 import krippendorff
-CODES = ['shot', 'performance', 'setting', 'n_performers', 'camera_gaze', 'point_move']
+CODES = ['shot', 'performance', 'setting', 'n_performers', 'camera_gaze', 'song_section', 'point_move']   # coding manual v2.0
 c1 = pd.read_excel(OUT / 'tables' / 'coding_coder1.xlsx', sheet_name='Segment_coding')
 c2 = pd.read_excel(OUT / 'tables' / 'coding_coder2.xlsx', sheet_name='Segment_coding')
 key = ['code_id', 'segment_no']
@@ -637,6 +637,19 @@ print(REL.round(3)); print(f'\nV1 validity: rho(template conformity, balanced in
 with pd.ExcelWriter(OUT / 'tables' / 'coding_validity.xlsx', engine='xlsxwriter') as xw:
     REL.to_excel(xw, sheet_name='reliability', index=False); P.to_excel(xw, sheet_name='profiles', index=False)
     pd.DataFrame({'rho': [rho], 'p': [p], 'rule': ['V1 supported if rho >= .30']}).to_excel(xw, sheet_name='V1', index=False)
+# video level: agreement on the 6 shared videos + template-element count as a second convergent check (exploratory)
+v1 = pd.read_excel(OUT / 'tables' / 'coding_coder1.xlsx', sheet_name='Video_level'); v2 = pd.read_excel(OUT / 'tables' / 'coding_coder2.xlsx', sheet_name='Video_level')
+EL = [c for c in v1.columns if c.startswith('el_')]; VC = ['outfits', 'sets'] + EL + ['body_display', 'address_mode']
+vb = v1.merge(v2, on='code_id', suffixes=('_1', '_2'))
+VAGREE = pd.DataFrame([dict(code=c, n_videos=int(vb[[f'{c}_1', f'{c}_2']].notna().all(1).sum()),
+                            exact_agreement=float((vb[f'{c}_1'] == vb[f'{c}_2'])[vb[[f'{c}_1', f'{c}_2']].notna().all(1)].mean())) for c in VC])
+vall = pd.concat([v1, v2]).drop_duplicates('code_id').merge(blind, on='code_id').merge(T[['file_name', 'gender', 'index_balanced_z']], on='file_name')
+vall['template_elements'] = vall[EL].sum(1, min_count=1)
+r_el, p_el = spearmanr(vall['template_elements'], vall['index_balanced_z'], nan_policy='omit')
+print(VAGREE.round(2)); print(f'template elements vs index (exploratory): rho={r_el:+.2f}, p={p_el:.3f}')
+with pd.ExcelWriter(OUT / 'tables' / 'coding_validity_video_level.xlsx', engine='xlsxwriter') as xw:
+    VAGREE.to_excel(xw, sheet_name='agreement_6_videos', index=False); vall.to_excel(xw, sheet_name='video_level_all', index=False)
+    pd.DataFrame({'rho': [r_el], 'p': [p_el]}).to_excel(xw, sheet_name='template_elements_vs_index', index=False)
 """)
 
 md(r"""
