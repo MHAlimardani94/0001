@@ -1047,18 +1047,30 @@ for _, r in chk.iterrows():
     exc_feat[x] = dict(chorus_start=c, ex_luminance=v['luminance'][inf].mean(), ex_contrast=v['contrast'][inf].mean(),
                        ex_motion=v['motion'][inm].mean(), ex_cuts_per_min=60 * sum(1 for s, e in sh if c < s < c + EXC) / EXC,
                        ex_closeup_share=float((v['max_face_area'][inf] >= 0.05).mean()))
-EN = [x for x in names if x in exc_v]; VE = np.stack([exc_v[x] for x in EN]); SE = VE @ VE.T; np.fill_diagonal(SE, np.nan)
-fe = np.array([fem[names.index(x)] for x in EN])
-EX = pd.DataFrame({'file_name': EN, 'excerpt_index_z': zs(balanced(SE, fe))})
+EN = [x for x in names if x in exc_v]; VE = np.stack([exc_v[x] for x in EN])
+# excerpt index = balanced similarity of the chorus excerpt to all 105 full videos (own video excluded),
+# expressed in the z units of the video-level index so the two are directly comparable
+SE = VE @ V.T
+for i, x in enumerate(EN): SE[i, names.index(x)] = np.nan
+_mu, _sd = T['index_balanced'].mean(), T['index_balanced'].std()
+EX = pd.DataFrame({'file_name': EN, 'excerpt_index_z': (balanced(SE, fem) - _mu) / _sd})
 EX = EX.merge(pd.DataFrame([dict(file_name=x, **exc_feat[x]) for x in EN]), on='file_name').merge(T[['file_name', 'artist', 'gender', 'index_balanced_z']], on='file_name')
 EX = EX.merge(chk[['file_name', 'exclude_for_eyetracking']], on='file_name')
+from scipy.stats import spearmanr
+_r = spearmanr(EX['excerpt_index_z'], EX['index_balanced_z'])
+print(f'chorus representativeness: rho(excerpt index, whole-video index) = {_r[0]:+.2f} (p={_r[1]:.3f}, n={len(EX)})')
+display(EX[['file_name', 'gender', 'index_balanced_z', 'excerpt_index_z']].round(2))
+if 'level' in chk: EX = EX.merge(chk[['file_name', 'level']], on='file_name')
 EX = EX[EX['exclude_for_eyetracking'].fillna('').astype(str).str.strip() == ''].reset_index(drop=True)
 from itertools import combinations
 MATCH = ['ex_luminance', 'ex_contrast', 'ex_motion', 'ex_cuts_per_min']; sdv = EX[MATCH].std()
 def pools(q):
     out = {}
     for g in ['female', 'male']:
-        s_ = EX[EX.gender.str.lower() == g]; lo, hi = s_['excerpt_index_z'].quantile([q, 1 - q])
+        s_ = EX[EX.gender.str.lower() == g]
+        if 'level' in EX:   # shortlist: high/low cells were fixed when the shortlist was built
+            out[g] = (s_[s_['level'] == 'high'], s_[s_['level'] == 'low']); continue
+        lo, hi = s_['excerpt_index_z'].quantile([q, 1 - q])
         out[g] = (s_[s_['excerpt_index_z'] >= hi], s_[s_['excerpt_index_z'] <= lo])
     return out
 def pairs(pool): return [c for c in combinations(pool.index, 2) if pool.loc[list(c), 'artist'].nunique() == 2]
