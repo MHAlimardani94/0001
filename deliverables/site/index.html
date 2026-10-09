@@ -4,32 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>پژوهش تماشای موزیک‌ویدئو</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
-:root{--bg:#f4f6f8;--panel:#fff;--text:#18212b;--muted:#5b6673;--accent:#0f766e;--line:#d9e0e7;--red:#be123c}
+:root{--bg:#f3f5f7;--panel:#fff;--text:#16202a;--muted:#55616e;--accent:#0f766e;--line:#d8dfe6;--red:#be123c}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,'Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.9}
-.wrap{max-width:760px;margin:auto;padding:28px 16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
-h1{font-size:22px;margin:0 0 10px}h2{font-size:18px;margin:0 0 10px}
-label{display:block;margin:10px 0 4px;font-weight:600}
-input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fbfcfd}
-.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400}.chk input{width:auto;margin-top:7px}
-button{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}button.sec{background:#e5e9ee;color:var(--text)}
-.muted{color:var(--muted);font-size:13px}.err{color:var(--red);font-weight:600}.hidden{display:none!important}
-.bar{height:8px;background:#e5e9ee;border-radius:9px;overflow:hidden}.bar>div{height:100%;width:0;background:var(--accent);transition:width .2s}
-#stage{position:fixed;inset:0;background:#000;z-index:50;display:none;align-items:center;justify-content:center}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;font-size:17px;line-height:2;font-feature-settings:"ss01"}
+.wrap{max-width:780px;margin:auto;padding:30px 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:18px}
+h1{font-size:25px;font-weight:800;margin:0 0 12px;line-height:1.6}h2{font-size:20px;font-weight:700;margin:0 0 10px}
+p,li{margin:6px 0}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fbfcfd}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input{width:auto;margin-top:9px}
+button{border:0;background:var(--accent);color:#fff;border-radius:11px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;color:var(--text)}
+.muted{color:var(--muted);font-size:15px}.err{color:var(--red);font-weight:600}.hidden{display:none!important}
+.bar{height:9px;background:#e3e8ed;border-radius:9px;overflow:hidden}.bar>div{height:100%;width:0;background:var(--accent);transition:width .2s}
+.likert{display:flex;justify-content:space-between;gap:6px}.likert label{font-weight:400;text-align:center;flex:1;margin:4px 0}
+#card{width:300px;height:189px;border-radius:12px;background:linear-gradient(135deg,#94a3b8,#475569);margin:12px auto;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#bs{position:relative;height:120px;background:#fff;border:1px dashed var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+#bsSq{position:absolute;width:30px;height:30px;background:#111;top:45px}
+#bsDot{position:absolute;width:30px;height:30px;border-radius:50%;background:#dc2626;top:45px}
+#stage{position:fixed;inset:0;background:#000;z-index:50;display:none;align-items:center;justify-content:center;font-family:Vazirmatn,Tahoma,sans-serif}
 #stim{width:100vw;height:100vh;object-fit:contain;background:#000;display:none}
-#cross{position:absolute;color:#fff;font-size:44px;font-weight:300;display:none;transform:translate(-50%,-50%);left:50%;top:50%}
-#dot{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#22d3ee;box-shadow:0 0 0 6px rgba(34,211,238,.2),0 0 26px rgba(34,211,238,.8);display:none}
-#stageMsg{position:absolute;top:24px;left:0;right:0;text-align:center;color:#cbd5e1;font-size:15px}
-#rate{position:absolute;inset:0;background:#0b0f14;color:#e5e7eb;display:none;align-items:center;justify-content:center}
-#rate .box{background:#151b23;border:1px solid #2b3440;border-radius:14px;padding:24px;max-width:520px;width:92%}
-#rate .opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
-#rate .opts button{background:#263241;color:#e5e7eb;padding:8px 14px}#rate .opts button.on{background:var(--accent)}
-#rate input{background:#0f141b;color:#e5e7eb;border-color:#2b3440}
-#cam{position:fixed;left:10px;bottom:10px;width:200px;border-radius:9px;transform:scaleX(-1);display:none;z-index:10}
-.likert{display:flex;justify-content:space-between;gap:6px}.likert label{font-weight:400;text-align:center;flex:1}
+#cross{position:absolute;color:#fff;font-size:48px;font-weight:300;display:none;transform:translate(-50%,-50%);left:50%;top:50%;line-height:1}
+#dot{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;display:none}
+#stageMsg{position:absolute;top:26px;left:8%;right:8%;text-align:center;color:#e2e8f0;font-size:19px;line-height:1.9}
+#rate{position:absolute;inset:0;background:#0b0f14;color:#e5e7eb;display:none;align-items:center;justify-content:center;overflow:auto}
+#rate .box{background:#151b23;border:1px solid #2b3440;border-radius:16px;padding:24px;max-width:600px;width:94%;font-size:17px}
+#rate .q{margin-top:12px}
+#rate .opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+#rate .opts button{background:#263241;color:#e5e7eb;padding:8px 14px;font-weight:600}#rate .opts button.on{background:var(--accent)}
+#rate textarea{background:#0f141b;color:#e5e7eb;border-color:#2b3440;min-height:70px}
+#cam{position:fixed;left:12px;bottom:12px;width:210px;border-radius:10px;transform:scaleX(-1);display:none;z-index:10}
 </style>
 </head>
 <body>
@@ -37,71 +44,91 @@ button:disabled{opacity:.45;cursor:not-allowed}button.sec{background:#e5e9ee;col
 
 <div class="card" id="pConsent">
 <h1>پژوهش «تماشای موزیک‌ویدئوهای کی‌پاپ»</h1>
-<p>این پژوهش بخشی از رساله‌ی دکتری جامعه‌شناسی است و بررسی می‌کند بینندگان هنگام تماشای موزیک‌ویدئو به کجای تصویر نگاه می‌کنند. شرکت شما حدود <b>۱۰ دقیقه</b> طول می‌کشد.</p>
+<p>این پژوهش بخشی از یک رساله‌ی دکتری جامعه‌شناسی است و بررسی می‌کند بینندگان هنگام تماشای موزیک‌ویدئو به کجای تصویر نگاه می‌کنند. شرکت شما حدود <b>۱۲ دقیقه</b> طول می‌کشد.</p>
 <ul>
-<li>شما <b>۸ قطعه‌ی ۲۰ ثانیه‌ای</b> از موزیک‌ویدئوهای کی‌پاپ را با صدا می‌بینید و پس از هر قطعه به دو سؤال کوتاه پاسخ می‌دهید.</li>
-<li>جهت نگاه شما با <b>وبکم</b> تخمین زده می‌شود. <b>تصویر دوربین روی همین مرورگر پردازش می‌شود و هیچ تصویر یا ویدئویی از شما ارسال یا ذخیره نمی‌شود.</b> فقط مختصات نگاه روی صفحه و پاسخ‌های شما، بدون نام، ذخیره می‌شود.</li>
+<li>شما <b>۸ قطعه‌ی ۲۰ ثانیه‌ای</b> از موزیک‌ویدئوهای کی‌پاپ را با صدا می‌بینید و پس از هر قطعه یک جمله‌ی کوتاه می‌نویسید و به چند پرسش کوتاه پاسخ می‌دهید.</li>
+<li>جهت نگاه شما با <b>وبکم</b> تخمین زده می‌شود. <b>تصویر دوربین فقط روی همین مرورگر پردازش می‌شود؛ هیچ عکس یا ویدئویی از شما ارسال یا ذخیره نمی‌شود.</b> تنها مختصات نگاه روی صفحه و پاسخ‌های شما، بدون نام، ذخیره می‌شود و فقط برای پژوهش به کار می‌رود.</li>
 <li>برخی قطعه‌ها نور و تدوین سریع دارند. اگر سابقه‌ی صرع یا حساسیت به نور چشمک‌زن دارید، لطفاً شرکت نکنید.</li>
-<li>شرکت داوطلبانه است و هر زمان می‌توانید صفحه را ببندید.</li>
+<li>شرکت داوطلبانه است و هر زمان می‌توانید بدون هیچ پیامدی صفحه را ببندید.</li>
 </ul>
-<p class="muted">برای اجرای درست: <b>لپ‌تاپ یا رایانه‌ی رومیزی</b> (نه موبایل)، مرورگر <b>Chrome یا Edge</b>، اتاق روشن با نور از روبه‌رو (نه پشت سر)، فاصله‌ی حدود یک دست از صفحه، و هدفون یا بلندگو. اگر عینک دارید مشکلی نیست، ولی بازتاب نور روی شیشه را کم کنید.</p>
+<p class="muted">برای اجرای درست: <b>لپ‌تاپ یا رایانه‌ی رومیزی</b> (نه موبایل)، مرورگر <b>Chrome یا Edge</b>، اتاقی روشن با نور از روبه‌رو (نه پشت سر)، و <b>هدفون</b>. اگر عینک دارید مشکلی نیست، ولی بازتاب نور روی شیشه را کم کنید.</p>
 <label class="chk"><input type="checkbox" id="c1"> ۱۸ سال یا بیشتر دارم.</label>
 <label class="chk"><input type="checkbox" id="c2"> توضیحات بالا را خواندم و با شرکت در پژوهش موافقم.</label>
 <div style="margin-top:14px"><button id="bConsent" disabled>ادامه</button></div>
 </div>
 
 <div class="card hidden" id="pInfo">
-<h2>چند سؤال کوتاه</h2>
+<h2>چند پرسش کوتاه</h2>
 <label>سن</label><input id="age" type="number" min="18" max="90">
 <label>جنسیت</label><select id="gender"><option value="">—</option><option>زن</option><option>مرد</option><option>ترجیح می‌دهم نگویم</option></select>
+<label>بینایی</label><select id="vision"><option value="">—</option><option value="normal">طبیعی، بدون عینک</option><option value="glasses">با عینک</option><option value="lens">با لنز</option><option value="impaired">مشکل بینایی اصلاح‌نشده</option></select>
 <label>چقدر کی‌پاپ گوش می‌دهید یا تماشا می‌کنید؟</label>
 <select id="kfreq"><option value="">—</option><option value="0">هرگز</option><option value="1">به‌ندرت</option><option value="2">گاهی (چند بار در ماه)</option><option value="3">زیاد (چند بار در هفته)</option><option value="4">تقریباً هر روز</option></select>
-<label>خودتان را هوادار کی‌پاپ می‌دانید؟</label>
+<label>تا چه اندازه خودتان را هوادار کی‌پاپ می‌دانید؟</label>
 <div class="likert">
 <label><input type="radio" name="fan" value="1"><br>اصلاً</label><label><input type="radio" name="fan" value="2"><br>کم</label><label><input type="radio" name="fan" value="3"><br>تا حدی</label><label><input type="radio" name="fan" value="4"><br>زیاد</label><label><input type="radio" name="fan" value="5"><br>کاملاً</label>
 </div>
-<label>اندازه‌ی تقریبی صفحه‌نمایش (اینچ) <span class="muted">— اگر نمی‌دانید خالی بگذارید</span></label><input id="inch" type="number" step="0.1" min="10" max="40">
-<label>کد معرف <span class="muted">(اختیاری؛ اگر کسی کدی به شما داده)</span></label><input id="ref">
+<label>کد معرف <span class="muted">(اختیاری)</span></label><input id="ref">
 <p class="err" id="infoErr"></p>
 <button id="bInfo">ادامه</button>
+</div>
+
+<div class="card hidden" id="pCard">
+<h2>اندازه‌ی صفحه (۳۰ ثانیه)</h2>
+<p>یک کارت بانکی (یا هر کارت هم‌اندازه) را روی صفحه بگذارید و با لغزنده، اندازه‌ی مستطیل خاکستری را دقیقاً هم‌اندازه‌ی کارت کنید.</p>
+<div id="card"></div>
+<input type="range" id="cardR" min="150" max="700" value="300">
+<p class="muted">اگر کارت در دسترس ندارید، تقریبی تنظیم کنید.</p>
+<button id="bCard">تأیید اندازه</button>
+</div>
+
+<div class="card hidden" id="pBS">
+<h2>فاصله از صفحه (۳۰ ثانیه)</h2>
+<p>در جای همیشگی بنشینید. <b>چشم راست</b> را با دست بپوشانید و با چشم چپ فقط به <b>مربع سیاه</b> نگاه کنید. نقطه‌ی قرمز به چپ حرکت می‌کند؛ <b>لحظه‌ای که نقطه ناپدید شد</b>، کلید فاصله (Space) را بزنید. این کار ۵ بار تکرار می‌شود.</p>
+<div id="bs"><div id="bsSq"></div><div id="bsDot"></div></div>
+<p id="bsTxt" class="muted"></p>
+<button id="bBS">شروع</button>
+<p class="muted">از این‌جا به بعد، فاصله‌ی خود از صفحه را تا پایان تغییر ندهید.</p>
 </div>
 
 <div class="card hidden" id="pSetup">
 <h2>آماده‌سازی</h2>
 <p>۱. ویدئوها بارگیری می‌شوند تا هنگام پخش قطع نشوند.</p>
 <div class="bar"><div id="dlBar"></div></div><p class="muted" id="dlTxt">در حال بارگیری…</p>
-<p>۲. اجازه‌ی دسترسی به دوربین را بدهید. صورت شما باید کامل و روشن در تصویر کوچک پایین صفحه دیده شود.</p>
+<p>۲. هدفون را بگذارید و صدا را تنظیم کنید.</p>
+<button id="bTone" class="sec">پخش صدای آزمایشی</button> <span class="muted">صدا را در سطحی راحت تنظیم کنید و تا پایان تغییر ندهید.</span>
+<p>۳. اجازه‌ی دسترسی به دوربین را بدهید. صورت شما باید کامل و روشن در تصویر کوچک پایین صفحه دیده شود.</p>
 <button id="bCam" class="sec">روشن کردن دوربین</button> <span id="camTxt" class="muted"></span>
-<p>۳. در مرحله‌ی بعد صفحه تمام‌صفحه می‌شود. ابتدا به چند نقطه‌ی آبی نگاه می‌کنید (حدود یک دقیقه). <b>در طول کار سر خود را تا حد ممکن ثابت نگه دارید</b> و فاصله‌تان را با صفحه تغییر ندهید.</p>
+<p>۴. صفحه تمام‌صفحه می‌شود و ابتدا به چند نقطه‌ی آبی و زرد نگاه می‌کنید (حدود یک دقیقه). <b>سر خود را تا حد ممکن ثابت نگه دارید.</b></p>
+<p>۵. قبل از هر قطعه یک علامت <b>+</b> وسط صفحه می‌آید: به آن نگاه کنید. بعد قطعه را <b>همان‌طور که معمولاً موزیک‌ویدئو تماشا می‌کنید</b> ببینید. بعد از هر قطعه از شما خواسته می‌شود <b>در یک جمله‌ی کوتاه</b> بنویسید این قطعه درباره‌ی چه بود یا چه چیزی در آن به چشمتان آمد.</p>
 <p class="err" id="setupErr"></p>
 <button id="bStart" disabled>شروع</button>
 </div>
 
 <div class="card hidden" id="pEnd">
 <h2>پرسش پایانی (اختیاری)</h2>
-<label>در یک یا دو جمله: به نظرتان این قطعه‌ها چه چیز مشترکی داشتند یا چه تفاوتی؟</label>
+<label>به نظرتان این قطعه‌ها چه چیز مشترکی داشتند، یا چه تفاوتی؟</label>
 <textarea id="open1" rows="3"></textarea>
 <label class="chk"><input type="checkbox" id="intv"> حاضرم برای یک گفت‌وگوی کوتاه (مصاحبه) با پژوهشگر تماس گرفته شود.</label>
-<input id="contact" class="hidden" placeholder="ایمیل یا شماره‌ی تماس">
+<input id="contact" class="hidden" placeholder="ایمیل یا شماره‌ی تماس (جدا از داده‌های نگاه نگه‌داری می‌شود)">
 <div style="margin-top:12px"><button id="bSend">ارسال و پایان</button></div>
 <p id="sendTxt"></p>
 </div>
 
-<div class="card hidden" id="pThanks">
-<h2>سپاس از شرکت شما 🌷</h2>
-<p id="thanksTxt"></p>
-</div>
+<div class="card hidden" id="pThanks"><h2>سپاس از شرکت شما 🌷</h2><p id="thanksTxt"></p></div>
 </div>
 
 <div id="stage"><div id="stageMsg"></div><video id="stim" playsinline preload="auto"></video><div id="cross">+</div><div id="dot"></div>
 <div id="rate"><div class="box">
-<div>این موزیک‌ویدئو را قبلاً دیده بودید؟</div>
-<div class="opts" data-q="seen"><button data-v="1">بله</button><button data-v="0">نه</button><button data-v="9">مطمئن نیستم</button></div>
-<div>چقدر از این قطعه خوشتان آمد؟</div>
-<div class="opts" data-q="liking"><button data-v="1">۱</button><button data-v="2">۲</button><button data-v="3">۳</button><button data-v="4">۴</button><button data-v="5">۵</button></div>
-<div>اولین کلمه‌ای که با دیدن این قطعه به ذهنتان می‌رسد:</div>
-<input id="word" maxlength="40">
-<div style="margin-top:14px;text-align:left"><button id="bNext" disabled>قطعه‌ی بعد</button></div>
+<div>در یک جمله‌ی کوتاه: این قطعه درباره‌ی چه بود، یا چه چیزی در آن به چشمتان آمد؟</div>
+<textarea id="sent" maxlength="300"></textarea>
+<div class="q">این <b>آهنگ</b> را می‌شناختید؟</div>
+<div class="opts" data-q="fam_song"><button data-v="0">نمی‌شناسم</button><button data-v="1">شنیده‌ام</button><button data-v="2">بارها دیده یا شنیده‌ام</button></div>
+<div class="q">این <b>گروه</b> و اعضایش را می‌شناسید؟</div>
+<div class="opts" data-q="fam_group"><button data-v="0">نمی‌شناسم</button><button data-v="1">کمی</button><button data-v="2">اعضا را خوب می‌شناسم</button></div>
+<div class="q">چقدر از این قطعه خوشتان آمد؟</div>
+<div class="opts" data-q="liking"><button data-v="1">۱ اصلاً</button><button data-v="2">۲</button><button data-v="3">۳</button><button data-v="4">۴</button><button data-v="5">۵ خیلی</button></div>
+<div style="margin-top:16px;text-align:left"><button id="bNext" disabled>ادامه</button></div>
 </div></div>
 </div>
 <video id="cam" autoplay muted playsinline></video>
@@ -110,27 +137,56 @@ button:disabled{opacity:.45;cursor:not-allowed}button.sec{background:#e5e9ee;col
 import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from 'https://esm.sh/@realeye-io/webcam-eyetracker-light-open@1.1.0?bundle';
 
 // ===== settings =====
-const SAVE_URL = 'https://REPLACE-WITH-SAVE-WORKER.workers.dev/save';   // set after creating the save worker
-const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8'];                 // files: clips/C1.mp4 ... (levels kept in private key file)
-const CROSS_MS = 1500, PRED_MS = 33, VERSION = 'kpop-video-et-1.0';
+const API = 'https://REPLACE-WITH-SAVE-WORKER.workers.dev';   // address of the save worker (no trailing slash)
+const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8'];        // clips/C1.mp4 ...; levels are in the private key file only
+const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.1';
+// Williams-design balanced Latin square for 8 conditions (first-order carry-over balanced)
+const WILLIAMS = [0, 1, 7, 2, 6, 3, 5, 4];
+const LATIN = Array.from({length: 8}, (_, r) => WILLIAMS.map(c => (c + r) % 8));
 
 const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
 const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
 const med = a => { if (!a.length) return null; const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
-const shuffle = a => { a = [...a]; for (let i = a.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pid = 'P' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const D = {version: VERSION, participant_id: pid, started: new Date().toISOString(), info: {}, env: {}, calibration: {}, validations: [], trials: [], open: {}, errors: []};
+const D = {version: VERSION, participant_id: pid, started: new Date().toISOString(), info: {}, env: {}, geometry: {}, calibration: [], validations: [], trials: [], events: [], open: {}, errors: []};
 const blobs = {}; let tracker = null;
+const now = () => Math.round(performance.now());
+const show = (hide, showId) => { $(hide).classList.add('hidden'); $(showId).classList.remove('hidden'); window.scrollTo(0, 0); };
 
 // ===== consent / info =====
 const upd = () => $('bConsent').disabled = !($('c1').checked && $('c2').checked);
 $('c1').onchange = upd; $('c2').onchange = upd;
-$('bConsent').onclick = () => { $('pConsent').classList.add('hidden'); $('pInfo').classList.remove('hidden'); };
+$('bConsent').onclick = () => show('pConsent', 'pInfo');
 $('bInfo').onclick = () => {
   const fan = document.querySelector('input[name=fan]:checked');
-  if (!$('age').value || +$('age').value < 18 || !$('gender').value || $('kfreq').value === '' || !fan) { $('infoErr').textContent = 'لطفاً همه‌ی موارد (به‌جز اندازه‌ی صفحه و کد معرف) را پر کنید.'; return; }
-  D.info = {age: +$('age').value, gender: $('gender').value, kpop_freq: +$('kfreq').value, fan: +fan.value, screen_inch: $('inch').value ? +$('inch').value : null, ref: $('ref').value.trim()};
-  $('pInfo').classList.add('hidden'); $('pSetup').classList.remove('hidden'); preload();
+  if (!$('age').value || +$('age').value < 18 || !$('gender').value || !$('vision').value || $('kfreq').value === '' || !fan) { $('infoErr').textContent = 'لطفاً همه‌ی موارد (به‌جز کد معرف) را پر کنید.'; return; }
+  D.info = {age: +$('age').value, gender: $('gender').value, vision: $('vision').value, kpop_freq: +$('kfreq').value, fan: +fan.value, ref: $('ref').value.trim()};
+  show('pInfo', 'pCard'); preload();
+};
+
+// ===== virtual chinrest (Li et al., 2020): card -> px/mm ; blind spot -> viewing distance =====
+$('cardR').oninput = () => { const w = +$('cardR').value; $('card').style.width = w + 'px'; $('card').style.height = (w * 53.98 / 85.6) + 'px'; };
+$('bCard').onclick = () => { D.geometry.px_per_mm = +$('cardR').value / 85.6; show('pCard', 'pBS'); };
+$('bBS').onclick = async () => {
+  $('bBS').disabled = true;
+  const box = $('bs'), W = box.clientWidth, sqX = W - 60; $('bsSq').style.left = sqX + 'px';
+  const dists = [];
+  for (let k = 0; k < 5; k++) {
+    let x = sqX - 40, stop = false; $('bsTxt').textContent = `تکرار ${k + 1} از ۵`;
+    const onKey = e => { if (e.code === 'Space') { e.preventDefault(); stop = true; } };
+    addEventListener('keydown', onKey);
+    while (!stop && x > 0) { $('bsDot').style.left = x + 'px'; x -= 2.2; await sleep(16); }
+    removeEventListener('keydown', onKey);
+    if (stop) dists.push((sqX - x) + 15); // centre-to-centre distance in px
+    await sleep(500);
+  }
+  if (dists.length >= 3) {
+    const pxmm = D.geometry.px_per_mm, dmm = med(dists) / pxmm;
+    D.geometry.blindspot_px = dists; D.geometry.view_dist_mm = dmm / Math.tan(13.5 * Math.PI / 180);
+    D.geometry.px_per_deg = pxmm * D.geometry.view_dist_mm * Math.tan(Math.PI / 180);
+  }
+  D.geometry.blindspot_ok = dists.length >= 3;
+  show('pBS', 'pSetup');
 };
 
 // ===== preload clips as blobs (no buffering during playback) =====
@@ -145,6 +201,7 @@ async function preload() {
     $('dlTxt').textContent = '✓ همه‌ی قطعه‌ها آماده‌اند'; ready();
   } catch (e) { $('setupErr').textContent = 'بارگیری ویدئوها ناموفق بود. اتصال اینترنت را بررسی و صفحه را دوباره باز کنید.'; D.errors.push(String(e)); }
 }
+$('bTone').onclick = () => { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 440; g.gain.value = .15; o.connect(g).connect(a.destination); o.start(); setTimeout(() => { o.stop(); a.close(); }, 1200); D.env.tone_played = true; };
 let camOK = false;
 function ready() { $('bStart').disabled = !(camOK && Object.keys(blobs).length === CLIPS.length); }
 $('bCam').onclick = async () => {
@@ -157,95 +214,112 @@ $('bCam').onclick = async () => {
       catch (e) { D.errors.push('init ' + dlg + ': ' + e); }
     }
     if (!tracker) throw new Error('tracker');
+    const s = st.getVideoTracks()[0].getSettings(); D.env.webcam = {w: s.width, h: s.height, fps: s.frameRate};
     camOK = true; $('camTxt').textContent = '✓ دوربین و موتور ردیابی آماده‌اند'; ready();
   } catch (e) { $('setupErr').textContent = 'دوربین یا موتور ردیابی راه‌اندازی نشد. اجازه‌ی دوربین را بدهید و از Chrome یا Edge استفاده کنید.'; D.errors.push(String(e)); }
 };
 
-// ===== helpers on the stage =====
+// ===== session events (leaving fullscreen / switching tab invalidates the running trial) =====
+let curTrial = null;
+document.addEventListener('fullscreenchange', () => { const fs = !!document.fullscreenElement; D.events.push({t: now(), ev: fs ? 'fs_on' : 'fs_off'}); if (!fs && curTrial) curTrial.left_fullscreen = true; });
+document.addEventListener('visibilitychange', () => { D.events.push({t: now(), ev: 'vis_' + document.visibilityState}); if (document.hidden && curTrial) curTrial.tab_hidden = true; });
+addEventListener('resize', () => D.events.push({t: now(), ev: 'resize', w: innerWidth, h: innerHeight}));
+
+// ===== stage helpers =====
 function snap() { const v = $('cam'); if (!v.videoWidth) return null; const c = snap.c || (snap.c = document.createElement('canvas')); c.width = v.videoWidth; c.height = v.videoHeight; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(v, 0, 0); return x.getImageData(0, 0, c.width, c.height); }
 function predict() { try { const g = tracker.predict($('cam')); return g && Number.isFinite(g.x) && Number.isFinite(g.y) ? g : null; } catch (e) { return null; } }
-function showDot(p, color) { const d = $('dot'); d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; d.style.background = color || '#22d3ee'; d.style.display = 'block'; }
+function showDot(p, color) { const d = $('dot'); d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; d.style.background = color; d.style.boxShadow = `0 0 0 6px ${color}33,0 0 26px ${color}`; d.style.display = 'block'; }
 const hideDot = () => $('dot').style.display = 'none';
 
 async function calibrate(pass) {
   const pts = getCalibrationPointsInPixels(getRecommendedPattern(), innerWidth, innerHeight), samples = [];
   for (let i = 0; i < pts.length; i++) {
-    $('stageMsg').textContent = `به نقطه‌ی آبی نگاه کنید (${i + 1} از ${pts.length})`; showDot(pts[i]); await sleep(1050);
+    $('stageMsg').textContent = `به نقطه‌ی آبی نگاه کنید (${i + 1} از ${pts.length})`; showDot(pts[i], '#22d3ee'); await sleep(1050);
     for (let k = 0; k < 5; k++) { const im = snap(); if (im) samples.push({image: im, gazeX: pts[i].x, gazeY: pts[i].y}); await sleep(70); }
   }
   hideDot(); $('stageMsg').textContent = 'لحظه‌ای صبر کنید…'; await sleep(50);
-  tracker.calibrate(samples); return {pts, n: samples.length, pass};
+  tracker.calibrate(samples); D.calibration.push({pass, t: now(), n_samples: samples.length, n_points: pts.length}); return pts;
 }
 async function validate(label, pts) {
   const out = [];
   for (let i = 0; i < pts.length; i++) {
     $('stageMsg').textContent = `به نقطه‌ی زرد نگاه کنید (${i + 1} از ${pts.length})`; showDot(pts[i], '#fbbf24'); await sleep(800);
     const g = []; for (let k = 0; k < 6; k++) { const p = predict(); if (p) g.push(p); await sleep(60); }
-    if (g.length) { const gx = med(g.map(p => p.x)), gy = med(g.map(p => p.y)); out.push({tx: pts[i].x, ty: pts[i].y, gx, gy, err: Math.hypot(gx - pts[i].x, gy - pts[i].y), n: g.length}); }
+    if (g.length) { const gx = med(g.map(p => p.x)), gy = med(g.map(p => p.y)); out.push({tx: pts[i].x, ty: pts[i].y, gx, gy, err: Math.hypot(gx - pts[i].x, gy - pts[i].y), sd: Math.hypot(Math.sqrt(avg(g.map(p => (p.x - gx) ** 2))), Math.sqrt(avg(g.map(p => (p.y - gy) ** 2)))), n: g.length}); }
   }
   hideDot();
-  const e = out.map(o => o.err), v = {label, t: performance.now(), points: out, mean_err_px: avg(e), median_err_px: med(e), offset_x: avg(out.map(o => o.gx - o.tx)), offset_y: avg(out.map(o => o.gy - o.ty))};
+  const e = out.map(o => o.err), ppd = D.geometry.px_per_deg;
+  const v = {label, t: now(), points: out, mean_err_px: avg(e), median_err_px: med(e), max_err_px: e.length ? Math.max(...e) : null,
+             mean_err_x_px: avg(out.map(o => Math.abs(o.gx - o.tx))), mean_err_y_px: avg(out.map(o => Math.abs(o.gy - o.ty))),
+             offset_x: avg(out.map(o => o.gx - o.tx)), offset_y: avg(out.map(o => o.gy - o.ty)), precision_px: avg(out.map(o => o.sd))};
+  if (ppd) v.mean_err_deg = v.mean_err_px / ppd;
   D.validations.push(v); return v;
 }
 const pick = (pts, idx) => idx.map(i => pts[i]).filter(Boolean);
-
-// video content rectangle inside the letterboxed element (object-fit: contain)
-function contentRect(v) {
-  const W = innerWidth, H = innerHeight, ar = v.videoWidth / v.videoHeight; let w = W, h = W / ar; if (h > H) { h = H; w = H * ar; }
-  return {left: (W - w) / 2, top: (H - h) / 2, width: w, height: h};
-}
+function contentRect(v) { const W = innerWidth, H = innerHeight, ar = v.videoWidth / v.videoHeight; let w = W, h = W / ar; if (h > H) { h = H; w = H * ar; } return {left: (W - w) / 2, top: (H - h) / 2, width: w, height: h}; }
 
 async function trial(clip, i) {
-  const T = {order: i + 1, clip, cross: [], gaze: [], rating: {}};
-  // fixation cross: drift check / offset estimate
+  const T = {order: i + 1, clip, t_start: now(), cross: [], gaze: [], rating: {}};
+  curTrial = T;
+  // fixation cross: drift check / per-trial offset estimate
   $('stageMsg').textContent = ''; $('cross').style.display = 'block';
   const t0 = performance.now();
   while (performance.now() - t0 < CROSS_MS) { const p = predict(); if (p) T.cross.push({t: Math.round(performance.now() - t0), x: p.x, y: p.y}); await sleep(PRED_MS); }
   $('cross').style.display = 'none';
-  const late = T.cross.filter(s => s.t >= 500);
+  const late = T.cross.filter(s => s.t >= 800);
   T.drift = late.length ? {dx: med(late.map(s => s.x)) - innerWidth / 2, dy: med(late.map(s => s.y)) - innerHeight / 2, n: late.length} : null;
   // video
   const v = $('stim'); v.src = blobs[clip]; v.currentTime = 0; v.muted = false; v.volume = 1;
   await new Promise(r => { if (v.readyState >= 3) r(); else v.oncanplaythrough = () => r(); });
   v.style.display = 'block';
   try { await v.play(); } catch (e) { v.muted = true; await v.play(); T.muted_fallback = true; }
-  const R = contentRect(v); T.rect = R; T.viewport = {w: innerWidth, h: innerHeight};
+  const R = contentRect(v); T.rect = R; T.viewport = {w: innerWidth, h: innerHeight}; const tv0 = performance.now();
   let stalls = 0; v.onwaiting = () => stalls++;
   while (!v.ended && !v.paused) {
-    const p = predict(), ct = v.currentTime;
-    if (p) T.gaze.push({vt: +ct.toFixed(3), x: Math.round(p.x), y: Math.round(p.y), nx: +((p.x - R.left) / R.width).toFixed(4), ny: +((p.y - R.top) / R.height).toFixed(4)});
-    else T.gaze.push({vt: +ct.toFixed(3), x: null, y: null});
+    const p = predict(), ct = v.currentTime, tw = Math.round(performance.now() - tv0);
+    if (p) T.gaze.push({tw, vt: +ct.toFixed(3), x: Math.round(p.x), y: Math.round(p.y), nx: +((p.x - R.left) / R.width).toFixed(4), ny: +((p.y - R.top) / R.height).toFixed(4)});
+    else T.gaze.push({tw, vt: +ct.toFixed(3), x: null, y: null});
     await sleep(PRED_MS);
   }
+  const q = v.getVideoPlaybackQuality?.(); T.frames = q ? {total: q.totalVideoFrames, dropped: q.droppedVideoFrames} : null;
   T.stalls = stalls; T.duration = v.duration; v.style.display = 'none'; v.removeAttribute('src'); v.load();
-  T.valid_share = T.gaze.length ? T.gaze.filter(g => g.x != null).length / T.gaze.length : 0;
-  // ratings
+  T.n_samples = T.gaze.length; T.valid_share = T.gaze.length ? T.gaze.filter(g => g.x != null).length / T.gaze.length : 0;
+  T.rate_hz = T.gaze.length / (T.duration || 20);
+  curTrial = null;
+  // post-clip report and ratings
   await new Promise(res => {
-    const box = $('rate'); box.style.display = 'flex'; $('word').value = ''; $('bNext').disabled = true;
+    const box = $('rate'); box.style.display = 'flex'; $('sent').value = ''; $('bNext').disabled = true;
+    const check = () => $('bNext').disabled = !($('sent').value.trim().length >= 3 && ['fam_song', 'fam_group', 'liking'].every(k => k in T.rating));
+    $('sent').oninput = check;
     box.querySelectorAll('.opts button').forEach(b => b.classList.remove('on'));
     box.querySelectorAll('.opts').forEach(o => o.querySelectorAll('button').forEach(b => b.onclick = () => {
-      o.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); T.rating[o.dataset.q] = +b.dataset.v;
-      $('bNext').disabled = !(('seen' in T.rating) && ('liking' in T.rating));
+      o.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); T.rating[o.dataset.q] = +b.dataset.v; check();
     }));
-    $('bNext').onclick = () => { T.rating.word = $('word').value.trim(); box.style.display = 'none'; res(); };
+    $('bNext').onclick = () => { T.rating.sentence = $('sent').value.trim(); box.style.display = 'none'; res(); };
   });
   D.trials.push(T);
 }
 
+async function getRow() {
+  try { const r = await fetch(API + '/row'); if (r.ok) { const j = await r.json(); if (Number.isInteger(j.row)) return {row: j.row % 8, source: 'server'}; } } catch (e) {}
+  return {row: Math.floor(Math.random() * 8), source: 'random'};
+}
+
 $('bStart').onclick = async () => {
   try {
+    const lr = await getRow(); D.latin_row = lr.row; D.latin_source = lr.source; const order = LATIN[lr.row].map(k => CLIPS[k]); D.order = order;
     await document.documentElement.requestFullscreen?.(); await sleep(400);
     $('page').style.display = 'none'; $('stage').style.display = 'flex'; document.body.style.overflow = 'hidden';
     D.env = {...D.env, screen_w: screen.width, screen_h: screen.height, inner_w: innerWidth, inner_h: innerHeight, dpr: devicePixelRatio, ua: navigator.userAgent};
-    // calibration (+ one automatic retry if poor)
-    let cal = await calibrate(1); const vp = pick(cal.pts, [0, 2, 4, 6, 8, 10, 12, 14, 16]);
+    let pts = await calibrate(1); const vp = pick(pts, [0, 2, 4, 6, 8, 10, 12, 14, 16]);
     let v1 = await validate('post_calibration', vp);
-    if (v1.mean_err_px > 200) { $('stageMsg').textContent = 'یک بار دیگر نقاط را دنبال کنید تا دقت بهتر شود.'; await sleep(1500); cal = await calibrate(2); v1 = await validate('post_calibration_2', vp); }
-    D.calibration = {pass: cal.pass, samples: cal.n, points: cal.pts.length};
-    const order = shuffle(CLIPS); D.order = order;
-    $('stageMsg').textContent = 'قبل از هر قطعه یک علامت + وسط صفحه می‌آید: به آن نگاه کنید. سپس قطعه را به‌طور طبیعی تماشا کنید.'; await sleep(3500);
+    if (v1.mean_err_px > 200) { $('stageMsg').textContent = 'یک بار دیگر نقاط را دنبال کنید تا دقت بهتر شود.'; await sleep(1500); pts = await calibrate(2); v1 = await validate('post_calibration_2', vp); }
+    $('stageMsg').textContent = 'حالا قطعه‌ها شروع می‌شوند. قبل از هر قطعه به علامت + نگاه کنید.'; await sleep(3000);
     for (let i = 0; i < order.length; i++) {
-      if (i === 4) await validate('mid_session', pick(cal.pts, [0, 4, 8, 12, 16]));
+      if (i === 4) {
+        const vm = await validate('mid_session', pick(pts, [0, 4, 8, 12, 16]));
+        if (vm.mean_err_px > Math.max(200, 1.5 * v1.mean_err_px)) { $('stageMsg').textContent = 'برای حفظ دقت، یک بار دیگر نقاط را دنبال کنید.'; await sleep(1500); pts = await calibrate(3); v1 = await validate('post_recalibration', vp); }
+      }
       await trial(order[i], i);
     }
     await validate('end_session', vp);
@@ -256,20 +330,21 @@ $('bStart').onclick = async () => {
 };
 $('intv').onchange = () => $('contact').classList.toggle('hidden', !$('intv').checked);
 
-// ===== send =====
-async function send() {
-  D.open = {text: $('open1').value.trim(), interview: $('intv').checked, contact: $('intv').checked ? $('contact').value.trim() : ''};
-  D.finished = new Date().toISOString();
-  const body = JSON.stringify(D);
+// ===== send (gaze data and contact details are stored separately) =====
+async function post(path, obj) {
+  const body = JSON.stringify(obj);
   for (let k = 0; k < 3; k++) {
-    try { const r = await fetch(SAVE_URL, {method: 'POST', headers: {'content-type': 'application/json'}, body}); if (r.ok) return true; } catch (e) {}
+    try { const r = await fetch(API + path, {method: 'POST', headers: {'content-type': 'application/json'}, body}); if (r.ok) return true; } catch (e) {}
     await sleep(1500 * (k + 1));
   }
   return false;
 }
 $('bSend').onclick = async () => {
   $('bSend').disabled = true; $('sendTxt').textContent = 'در حال ارسال…';
-  if (await send()) { $('pEnd').classList.add('hidden'); $('pThanks').classList.remove('hidden'); $('thanksTxt').textContent = `داده‌های شما با موفقیت ثبت شد. کد شرکت‌کننده‌ی شما: ${pid}`; }
+  D.open = {text: $('open1').value.trim(), interview_consent: $('intv').checked}; D.finished = new Date().toISOString();
+  const ok = await post('/save', D);
+  if (ok && $('intv').checked && $('contact').value.trim()) await post('/contact', {participant_id: pid, contact: $('contact').value.trim()});
+  if (ok) { $('pEnd').classList.add('hidden'); $('pThanks').classList.remove('hidden'); $('thanksTxt').textContent = `داده‌های شما با موفقیت ثبت شد. کد شرکت‌کننده: ${pid}`; }
   else {
     $('sendTxt').innerHTML = '<span class="err">ارسال ناموفق بود.</span> لطفاً فایل زیر را ذخیره کنید و برای پژوهشگر بفرستید.';
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(D)], {type: 'application/json'})); a.download = `kpop_et_${pid}.json`; a.textContent = 'دانلود فایل داده'; a.style.display = 'block'; $('sendTxt').after(a);
