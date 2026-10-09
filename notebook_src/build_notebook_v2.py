@@ -66,7 +66,8 @@ OUT         = Path('/content/drive/MyDrive/KPOP/analysis_v2_0')                 
 
 VIDEO_EXT = ('.mp4', '.mkv', '.webm', '.mov')
 def list_videos(d):
-    return sorted(p for p in Path(d).rglob('*') if p.suffix.lower() in VIDEO_EXT and not p.name.startswith('.'))
+    # the high-resolution copies for the eye-tracker (sub-folder '1080') are not part of the corpus
+    return sorted(p for p in Path(d).rglob('*') if p.suffix.lower() in VIDEO_EXT and not p.name.startswith('.') and '1080' not in p.parent.name)
 for d in ['per_video', 'tables', 'figures', 'smoke_test']:
     (OUT / d).mkdir(parents=True, exist_ok=True)
 print('K-pop folder exists:', KPOP_DIR.exists(), '| videos:', len(list_videos(KPOP_DIR)) if KPOP_DIR.exists() else 0)
@@ -1076,17 +1077,30 @@ import random
 SELX = pd.read_excel(OUT / 'tables' / 'eyetracking_selection.xlsx', sheet_name='selected_8')
 web = OUT / 'web_clips'; (web / 'clips').mkdir(parents=True, exist_ok=True)
 src = {p.name: p for p in list_videos(KPOP_DIR)}
+# prefer the 1080p copies in 'kpop Corpus/1080' (same YouTube video, higher resolution), matched by title
+HI = KPOP_DIR / '1080'
+def _k(name): return re.sub(r'[^0-9a-z]', '', unicodedata.normalize('NFC', name).lower().rsplit('_', 1)[0])
+hi = {_k(p.stem): p for p in sorted(HI.glob('*')) if p.suffix.lower() in VIDEO_EXT} if HI.exists() else {}
+def dur(p):
+    c = cv2.VideoCapture(str(p)); n, f = c.get(cv2.CAP_PROP_FRAME_COUNT), c.get(cv2.CAP_PROP_FPS); c.release(); return n / f if f else float('nan')
 ids = [f'C{i}' for i in range(1, len(SELX) + 1)]; random.Random(2026).shuffle(ids)
 key = []
 for cid, (_, r) in zip(ids, SELX.iterrows()):
     out = web / 'clips' / f'{cid}.mp4'
-    subprocess.run([FFMPEG, '-loglevel', 'error', '-y', '-ss', str(r['chorus_start']), '-i', str(src[r['file_name']]), '-t', '20',
-                    '-vf', 'scale=-2:720', '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '3500k', '-bufsize', '7000k',
-                    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', str(out)], check=True)
-    key.append(dict(clip_id=cid, file_name=r['file_name'], gender=r['gender'], level=r['level'],
+    lo = src[r['file_name']]; hp = hi.get(_k(Path(r['file_name']).stem))
+    # use the 1080p copy only if it is the same video (durations within 1 s), otherwise the corpus file
+    use = hp if hp is not None and abs(dur(hp) - dur(lo)) < 1.0 else lo
+    if hp is None: print('no 1080p copy found for', r['file_name'])
+    elif use is lo: print('1080p copy has a different length, using 720p for', r['file_name'])
+    # H.264 (plays in every browser); CRF 18 = visually near-lossless; cap keeps each clip under Cloudflare's 25 MB file limit
+    subprocess.run([FFMPEG, '-loglevel', 'error', '-y', '-ss', str(r['chorus_start']), '-i', str(use), '-t', '20',
+                    '-vf', 'scale=-2:min(ih\\,1080)', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+                    '-maxrate', '8000k', '-bufsize', '16000k',
+                    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(out)], check=True)
+    key.append(dict(clip_id=cid, file_name=r['file_name'], source=use.name, gender=r['gender'], level=r['level'],
                     excerpt_index_z=r['excerpt_index_z'], chorus_start=r['chorus_start'], size_mb=round(out.stat().st_size / 1e6, 1)))
 KEY = pd.DataFrame(key).sort_values('clip_id'); KEY.to_excel(web / 'clip_key.xlsx', index=False)
-display(KEY[['clip_id', 'gender', 'level', 'size_mb']])
+display(KEY[['clip_id', 'source', 'gender', 'level', 'size_mb']])
 print('total MB:', KEY.size_mb.sum(), '| upload folder:', web / 'clips', '| keep private:', web / 'clip_key.xlsx')
 """)
 
