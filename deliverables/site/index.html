@@ -84,7 +84,7 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 
 <div class="card hidden" id="pBS">
 <h2>فاصله از صفحه (۳۰ ثانیه)</h2>
-<p>در جای همیشگی بنشینید. <b>چشم راست</b> را با دست بپوشانید و با چشم چپ فقط به <b>مربع سیاه</b> نگاه کنید. نقطه‌ی قرمز به چپ حرکت می‌کند؛ <b>لحظه‌ای که نقطه ناپدید شد</b>، کلید فاصله (Space) را بزنید. این کار ۵ بار تکرار می‌شود.</p>
+<p>در جای همیشگی بنشینید. <b>چشم راست</b> را با دست بپوشانید و با چشم چپ <b>فقط به مربع سیاه</b> نگاه کنید (به نقطه نگاه نکنید). نقطه‌ی قرمز آرام به سمت چپ می‌رود و در جایی <b>ناگهان ناپدید می‌شود</b>؛ همان لحظه کلید فاصله (Space) را بزنید. اگر جا ماندید اشکالی ندارد؛ نقطه از اول برمی‌گردد. این کار ۵ بار تکرار می‌شود.</p>
 <div id="bs"><div id="bsSq"></div><div id="bsDot"></div></div>
 <p id="bsTxt" class="muted"></p>
 <button id="bBS">شروع</button>
@@ -175,7 +175,7 @@ $('bBS').onclick = async () => {
     let x = sqX - 40, stop = false; $('bsTxt').textContent = `تکرار ${k + 1} از ۵`;
     const onKey = e => { if (e.code === 'Space') { e.preventDefault(); stop = true; } };
     addEventListener('keydown', onKey);
-    while (!stop && x > 0) { $('bsDot').style.left = x + 'px'; x -= 2.2; await sleep(16); }
+    while (!stop && x > 0) { $('bsDot').style.left = x + 'px'; x -= 1.6; await sleep(16); }
     removeEventListener('keydown', onKey);
     if (stop) dists.push((sqX - x) + 15); // centre-to-centre distance in px
     await sleep(500);
@@ -184,6 +184,15 @@ $('bBS').onclick = async () => {
     const pxmm = D.geometry.px_per_mm, dmm = med(dists) / pxmm;
     D.geometry.blindspot_px = dists; D.geometry.view_dist_mm = dmm / Math.tan(13.5 * Math.PI / 180);
     D.geometry.px_per_deg = pxmm * D.geometry.view_dist_mm * Math.tan(Math.PI / 180);
+  }
+  // plausibility: screen width 250-700 mm and viewing distance 350-1000 mm; otherwise fall back to nominal values
+  const scrW = screen.width / D.geometry.px_per_mm;
+  D.geometry.card_plausible = scrW >= 250 && scrW <= 700;
+  D.geometry.dist_plausible = !!D.geometry.view_dist_mm && D.geometry.view_dist_mm >= 350 && D.geometry.view_dist_mm <= 1000;
+  if (!D.geometry.card_plausible || !D.geometry.dist_plausible) {
+    const pxmm = D.geometry.card_plausible ? D.geometry.px_per_mm : 96 / 25.4 / devicePixelRatio * devicePixelRatio;
+    const dist = D.geometry.dist_plausible ? D.geometry.view_dist_mm : 600;
+    D.geometry.px_per_deg_fallback = pxmm * dist * Math.tan(Math.PI / 180);
   }
   D.geometry.blindspot_ok = dists.length >= 3;
   show('pBS', 'pSetup');
