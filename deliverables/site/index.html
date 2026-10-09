@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پژوهش تماشای موزیک‌ویدئو</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--text:#18212b;--muted:#5b6673;--accent:#0f766e;--line:#d9e0e7;--red:#be123c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,'Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.9}
+.wrap{max-width:760px;margin:auto;padding:28px 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+h1{font-size:22px;margin:0 0 10px}h2{font-size:18px;margin:0 0 10px}
+label{display:block;margin:10px 0 4px;font-weight:600}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fbfcfd}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400}.chk input{width:auto;margin-top:7px}
+button{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}button.sec{background:#e5e9ee;color:var(--text)}
+.muted{color:var(--muted);font-size:13px}.err{color:var(--red);font-weight:600}.hidden{display:none!important}
+.bar{height:8px;background:#e5e9ee;border-radius:9px;overflow:hidden}.bar>div{height:100%;width:0;background:var(--accent);transition:width .2s}
+#stage{position:fixed;inset:0;background:#000;z-index:50;display:none;align-items:center;justify-content:center}
+#stim{width:100vw;height:100vh;object-fit:contain;background:#000;display:none}
+#cross{position:absolute;color:#fff;font-size:44px;font-weight:300;display:none;transform:translate(-50%,-50%);left:50%;top:50%}
+#dot{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#22d3ee;box-shadow:0 0 0 6px rgba(34,211,238,.2),0 0 26px rgba(34,211,238,.8);display:none}
+#stageMsg{position:absolute;top:24px;left:0;right:0;text-align:center;color:#cbd5e1;font-size:15px}
+#rate{position:absolute;inset:0;background:#0b0f14;color:#e5e7eb;display:none;align-items:center;justify-content:center}
+#rate .box{background:#151b23;border:1px solid #2b3440;border-radius:14px;padding:24px;max-width:520px;width:92%}
+#rate .opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+#rate .opts button{background:#263241;color:#e5e7eb;padding:8px 14px}#rate .opts button.on{background:var(--accent)}
+#rate input{background:#0f141b;color:#e5e7eb;border-color:#2b3440}
+#cam{position:fixed;left:10px;bottom:10px;width:200px;border-radius:9px;transform:scaleX(-1);display:none;z-index:10}
+.likert{display:flex;justify-content:space-between;gap:6px}.likert label{font-weight:400;text-align:center;flex:1}
+</style>
+</head>
+<body>
+<div class="wrap" id="page">
+
+<div class="card" id="pConsent">
+<h1>پژوهش «تماشای موزیک‌ویدئوهای کی‌پاپ»</h1>
+<p>این پژوهش بخشی از رساله‌ی دکتری جامعه‌شناسی است و بررسی می‌کند بینندگان هنگام تماشای موزیک‌ویدئو به کجای تصویر نگاه می‌کنند. شرکت شما حدود <b>۱۰ دقیقه</b> طول می‌کشد.</p>
+<ul>
+<li>شما <b>۸ قطعه‌ی ۲۰ ثانیه‌ای</b> از موزیک‌ویدئوهای کی‌پاپ را با صدا می‌بینید و پس از هر قطعه به دو سؤال کوتاه پاسخ می‌دهید.</li>
+<li>جهت نگاه شما با <b>وبکم</b> تخمین زده می‌شود. <b>تصویر دوربین روی همین مرورگر پردازش می‌شود و هیچ تصویر یا ویدئویی از شما ارسال یا ذخیره نمی‌شود.</b> فقط مختصات نگاه روی صفحه و پاسخ‌های شما، بدون نام، ذخیره می‌شود.</li>
+<li>برخی قطعه‌ها نور و تدوین سریع دارند. اگر سابقه‌ی صرع یا حساسیت به نور چشمک‌زن دارید، لطفاً شرکت نکنید.</li>
+<li>شرکت داوطلبانه است و هر زمان می‌توانید صفحه را ببندید.</li>
+</ul>
+<p class="muted">برای اجرای درست: <b>لپ‌تاپ یا رایانه‌ی رومیزی</b> (نه موبایل)، مرورگر <b>Chrome یا Edge</b>، اتاق روشن با نور از روبه‌رو (نه پشت سر)، فاصله‌ی حدود یک دست از صفحه، و هدفون یا بلندگو. اگر عینک دارید مشکلی نیست، ولی بازتاب نور روی شیشه را کم کنید.</p>
+<label class="chk"><input type="checkbox" id="c1"> ۱۸ سال یا بیشتر دارم.</label>
+<label class="chk"><input type="checkbox" id="c2"> توضیحات بالا را خواندم و با شرکت در پژوهش موافقم.</label>
+<div style="margin-top:14px"><button id="bConsent" disabled>ادامه</button></div>
+</div>
+
+<div class="card hidden" id="pInfo">
+<h2>چند سؤال کوتاه</h2>
+<label>سن</label><input id="age" type="number" min="18" max="90">
+<label>جنسیت</label><select id="gender"><option value="">—</option><option>زن</option><option>مرد</option><option>ترجیح می‌دهم نگویم</option></select>
+<label>چقدر کی‌پاپ گوش می‌دهید یا تماشا می‌کنید؟</label>
+<select id="kfreq"><option value="">—</option><option value="0">هرگز</option><option value="1">به‌ندرت</option><option value="2">گاهی (چند بار در ماه)</option><option value="3">زیاد (چند بار در هفته)</option><option value="4">تقریباً هر روز</option></select>
+<label>خودتان را هوادار کی‌پاپ می‌دانید؟</label>
+<div class="likert">
+<label><input type="radio" name="fan" value="1"><br>اصلاً</label><label><input type="radio" name="fan" value="2"><br>کم</label><label><input type="radio" name="fan" value="3"><br>تا حدی</label><label><input type="radio" name="fan" value="4"><br>زیاد</label><label><input type="radio" name="fan" value="5"><br>کاملاً</label>
+</div>
+<label>اندازه‌ی تقریبی صفحه‌نمایش (اینچ) <span class="muted">— اگر نمی‌دانید خالی بگذارید</span></label><input id="inch" type="number" step="0.1" min="10" max="40">
+<label>کد معرف <span class="muted">(اختیاری؛ اگر کسی کدی به شما داده)</span></label><input id="ref">
+<p class="err" id="infoErr"></p>
+<button id="bInfo">ادامه</button>
+</div>
+
+<div class="card hidden" id="pSetup">
+<h2>آماده‌سازی</h2>
+<p>۱. ویدئوها بارگیری می‌شوند تا هنگام پخش قطع نشوند.</p>
+<div class="bar"><div id="dlBar"></div></div><p class="muted" id="dlTxt">در حال بارگیری…</p>
+<p>۲. اجازه‌ی دسترسی به دوربین را بدهید. صورت شما باید کامل و روشن در تصویر کوچک پایین صفحه دیده شود.</p>
+<button id="bCam" class="sec">روشن کردن دوربین</button> <span id="camTxt" class="muted"></span>
+<p>۳. در مرحله‌ی بعد صفحه تمام‌صفحه می‌شود. ابتدا به چند نقطه‌ی آبی نگاه می‌کنید (حدود یک دقیقه). <b>در طول کار سر خود را تا حد ممکن ثابت نگه دارید</b> و فاصله‌تان را با صفحه تغییر ندهید.</p>
+<p class="err" id="setupErr"></p>
+<button id="bStart" disabled>شروع</button>
+</div>
+
+<div class="card hidden" id="pEnd">
+<h2>پرسش پایانی (اختیاری)</h2>
+<label>در یک یا دو جمله: به نظرتان این قطعه‌ها چه چیز مشترکی داشتند یا چه تفاوتی؟</label>
+<textarea id="open1" rows="3"></textarea>
+<label class="chk"><input type="checkbox" id="intv"> حاضرم برای یک گفت‌وگوی کوتاه (مصاحبه) با پژوهشگر تماس گرفته شود.</label>
+<input id="contact" class="hidden" placeholder="ایمیل یا شماره‌ی تماس">
+<div style="margin-top:12px"><button id="bSend">ارسال و پایان</button></div>
+<p id="sendTxt"></p>
+</div>
+
+<div class="card hidden" id="pThanks">
+<h2>سپاس از شرکت شما 🌷</h2>
+<p id="thanksTxt"></p>
+</div>
+</div>
+
+<div id="stage"><div id="stageMsg"></div><video id="stim" playsinline preload="auto"></video><div id="cross">+</div><div id="dot"></div>
+<div id="rate"><div class="box">
+<div>این موزیک‌ویدئو را قبلاً دیده بودید؟</div>
+<div class="opts" data-q="seen"><button data-v="1">بله</button><button data-v="0">نه</button><button data-v="9">مطمئن نیستم</button></div>
+<div>چقدر از این قطعه خوشتان آمد؟</div>
+<div class="opts" data-q="liking"><button data-v="1">۱</button><button data-v="2">۲</button><button data-v="3">۳</button><button data-v="4">۴</button><button data-v="5">۵</button></div>
+<div>اولین کلمه‌ای که با دیدن این قطعه به ذهنتان می‌رسد:</div>
+<input id="word" maxlength="40">
+<div style="margin-top:14px;text-align:left"><button id="bNext" disabled>قطعه‌ی بعد</button></div>
+</div></div>
+</div>
+<video id="cam" autoplay muted playsinline></video>
+
+<script type="module">
+import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from 'https://esm.sh/@realeye-io/webcam-eyetracker-light-open@1.1.0?bundle';
+
+// ===== settings =====
+const SAVE_URL = 'https://REPLACE-WITH-SAVE-WORKER.workers.dev/save';   // set after creating the save worker
+const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8'];                 // files: clips/C1.mp4 ... (levels kept in private key file)
+const CROSS_MS = 1500, PRED_MS = 33, VERSION = 'kpop-video-et-1.0';
+
+const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
+const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+const med = a => { if (!a.length) return null; const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pid = 'P' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const D = {version: VERSION, participant_id: pid, started: new Date().toISOString(), info: {}, env: {}, calibration: {}, validations: [], trials: [], open: {}, errors: []};
+const blobs = {}; let tracker = null;
+
+// ===== consent / info =====
+const upd = () => $('bConsent').disabled = !($('c1').checked && $('c2').checked);
+$('c1').onchange = upd; $('c2').onchange = upd;
+$('bConsent').onclick = () => { $('pConsent').classList.add('hidden'); $('pInfo').classList.remove('hidden'); };
+$('bInfo').onclick = () => {
+  const fan = document.querySelector('input[name=fan]:checked');
+  if (!$('age').value || +$('age').value < 18 || !$('gender').value || $('kfreq').value === '' || !fan) { $('infoErr').textContent = 'لطفاً همه‌ی موارد (به‌جز اندازه‌ی صفحه و کد معرف) را پر کنید.'; return; }
+  D.info = {age: +$('age').value, gender: $('gender').value, kpop_freq: +$('kfreq').value, fan: +fan.value, screen_inch: $('inch').value ? +$('inch').value : null, ref: $('ref').value.trim()};
+  $('pInfo').classList.add('hidden'); $('pSetup').classList.remove('hidden'); preload();
+};
+
+// ===== preload clips as blobs (no buffering during playback) =====
+async function preload() {
+  let done = 0;
+  try {
+    for (const c of CLIPS) {
+      const r = await fetch(`clips/${c}.mp4`); if (!r.ok) throw new Error(c + ' ' + r.status);
+      blobs[c] = URL.createObjectURL(await r.blob()); done++;
+      $('dlBar').style.width = (100 * done / CLIPS.length) + '%'; $('dlTxt').textContent = `${done} از ${CLIPS.length} قطعه بارگیری شد`;
+    }
+    $('dlTxt').textContent = '✓ همه‌ی قطعه‌ها آماده‌اند'; ready();
+  } catch (e) { $('setupErr').textContent = 'بارگیری ویدئوها ناموفق بود. اتصال اینترنت را بررسی و صفحه را دوباره باز کنید.'; D.errors.push(String(e)); }
+}
+let camOK = false;
+function ready() { $('bStart').disabled = !(camOK && Object.keys(blobs).length === CLIPS.length); }
+$('bCam').onclick = async () => {
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({video: {width: {ideal: 1280}, height: {ideal: 720}, facingMode: 'user'}, audio: false});
+    $('cam').srcObject = st; await $('cam').play(); $('cam').style.display = 'block';
+    $('camTxt').textContent = 'در حال بارگذاری موتور ردیابی…';
+    for (const dlg of ['GPU', 'CPU']) {
+      try { const t = new WebcamETLight({delegate: dlg, faceDetectorMode: 'landmarker', useLandmarks: true, runningMode: 'VIDEO', minDetectionConfidence: 0.5}); await t.initialize(); tracker = t; D.env.delegate = dlg; break; }
+      catch (e) { D.errors.push('init ' + dlg + ': ' + e); }
+    }
+    if (!tracker) throw new Error('tracker');
+    camOK = true; $('camTxt').textContent = '✓ دوربین و موتور ردیابی آماده‌اند'; ready();
+  } catch (e) { $('setupErr').textContent = 'دوربین یا موتور ردیابی راه‌اندازی نشد. اجازه‌ی دوربین را بدهید و از Chrome یا Edge استفاده کنید.'; D.errors.push(String(e)); }
+};
+
+// ===== helpers on the stage =====
+function snap() { const v = $('cam'); if (!v.videoWidth) return null; const c = snap.c || (snap.c = document.createElement('canvas')); c.width = v.videoWidth; c.height = v.videoHeight; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(v, 0, 0); return x.getImageData(0, 0, c.width, c.height); }
+function predict() { try { const g = tracker.predict($('cam')); return g && Number.isFinite(g.x) && Number.isFinite(g.y) ? g : null; } catch (e) { return null; } }
+function showDot(p, color) { const d = $('dot'); d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; d.style.background = color || '#22d3ee'; d.style.display = 'block'; }
+const hideDot = () => $('dot').style.display = 'none';
+
+async function calibrate(pass) {
+  const pts = getCalibrationPointsInPixels(getRecommendedPattern(), innerWidth, innerHeight), samples = [];
+  for (let i = 0; i < pts.length; i++) {
+    $('stageMsg').textContent = `به نقطه‌ی آبی نگاه کنید (${i + 1} از ${pts.length})`; showDot(pts[i]); await sleep(1050);
+    for (let k = 0; k < 5; k++) { const im = snap(); if (im) samples.push({image: im, gazeX: pts[i].x, gazeY: pts[i].y}); await sleep(70); }
+  }
+  hideDot(); $('stageMsg').textContent = 'لحظه‌ای صبر کنید…'; await sleep(50);
+  tracker.calibrate(samples); return {pts, n: samples.length, pass};
+}
+async function validate(label, pts) {
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    $('stageMsg').textContent = `به نقطه‌ی زرد نگاه کنید (${i + 1} از ${pts.length})`; showDot(pts[i], '#fbbf24'); await sleep(800);
+    const g = []; for (let k = 0; k < 6; k++) { const p = predict(); if (p) g.push(p); await sleep(60); }
+    if (g.length) { const gx = med(g.map(p => p.x)), gy = med(g.map(p => p.y)); out.push({tx: pts[i].x, ty: pts[i].y, gx, gy, err: Math.hypot(gx - pts[i].x, gy - pts[i].y), n: g.length}); }
+  }
+  hideDot();
+  const e = out.map(o => o.err), v = {label, t: performance.now(), points: out, mean_err_px: avg(e), median_err_px: med(e), offset_x: avg(out.map(o => o.gx - o.tx)), offset_y: avg(out.map(o => o.gy - o.ty))};
+  D.validations.push(v); return v;
+}
+const pick = (pts, idx) => idx.map(i => pts[i]).filter(Boolean);
+
+// video content rectangle inside the letterboxed element (object-fit: contain)
+function contentRect(v) {
+  const W = innerWidth, H = innerHeight, ar = v.videoWidth / v.videoHeight; let w = W, h = W / ar; if (h > H) { h = H; w = H * ar; }
+  return {left: (W - w) / 2, top: (H - h) / 2, width: w, height: h};
+}
+
+async function trial(clip, i) {
+  const T = {order: i + 1, clip, cross: [], gaze: [], rating: {}};
+  // fixation cross: drift check / offset estimate
+  $('stageMsg').textContent = ''; $('cross').style.display = 'block';
+  const t0 = performance.now();
+  while (performance.now() - t0 < CROSS_MS) { const p = predict(); if (p) T.cross.push({t: Math.round(performance.now() - t0), x: p.x, y: p.y}); await sleep(PRED_MS); }
+  $('cross').style.display = 'none';
+  const late = T.cross.filter(s => s.t >= 500);
+  T.drift = late.length ? {dx: med(late.map(s => s.x)) - innerWidth / 2, dy: med(late.map(s => s.y)) - innerHeight / 2, n: late.length} : null;
+  // video
+  const v = $('stim'); v.src = blobs[clip]; v.currentTime = 0; v.muted = false; v.volume = 1;
+  await new Promise(r => { if (v.readyState >= 3) r(); else v.oncanplaythrough = () => r(); });
+  v.style.display = 'block';
+  try { await v.play(); } catch (e) { v.muted = true; await v.play(); T.muted_fallback = true; }
+  const R = contentRect(v); T.rect = R; T.viewport = {w: innerWidth, h: innerHeight};
+  let stalls = 0; v.onwaiting = () => stalls++;
+  while (!v.ended && !v.paused) {
+    const p = predict(), ct = v.currentTime;
+    if (p) T.gaze.push({vt: +ct.toFixed(3), x: Math.round(p.x), y: Math.round(p.y), nx: +((p.x - R.left) / R.width).toFixed(4), ny: +((p.y - R.top) / R.height).toFixed(4)});
+    else T.gaze.push({vt: +ct.toFixed(3), x: null, y: null});
+    await sleep(PRED_MS);
+  }
+  T.stalls = stalls; T.duration = v.duration; v.style.display = 'none'; v.removeAttribute('src'); v.load();
+  T.valid_share = T.gaze.length ? T.gaze.filter(g => g.x != null).length / T.gaze.length : 0;
+  // ratings
+  await new Promise(res => {
+    const box = $('rate'); box.style.display = 'flex'; $('word').value = ''; $('bNext').disabled = true;
+    box.querySelectorAll('.opts button').forEach(b => b.classList.remove('on'));
+    box.querySelectorAll('.opts').forEach(o => o.querySelectorAll('button').forEach(b => b.onclick = () => {
+      o.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); T.rating[o.dataset.q] = +b.dataset.v;
+      $('bNext').disabled = !(('seen' in T.rating) && ('liking' in T.rating));
+    }));
+    $('bNext').onclick = () => { T.rating.word = $('word').value.trim(); box.style.display = 'none'; res(); };
+  });
+  D.trials.push(T);
+}
+
+$('bStart').onclick = async () => {
+  try {
+    await document.documentElement.requestFullscreen?.(); await sleep(400);
+    $('page').style.display = 'none'; $('stage').style.display = 'flex'; document.body.style.overflow = 'hidden';
+    D.env = {...D.env, screen_w: screen.width, screen_h: screen.height, inner_w: innerWidth, inner_h: innerHeight, dpr: devicePixelRatio, ua: navigator.userAgent};
+    // calibration (+ one automatic retry if poor)
+    let cal = await calibrate(1); const vp = pick(cal.pts, [0, 2, 4, 6, 8, 10, 12, 14, 16]);
+    let v1 = await validate('post_calibration', vp);
+    if (v1.mean_err_px > 200) { $('stageMsg').textContent = 'یک بار دیگر نقاط را دنبال کنید تا دقت بهتر شود.'; await sleep(1500); cal = await calibrate(2); v1 = await validate('post_calibration_2', vp); }
+    D.calibration = {pass: cal.pass, samples: cal.n, points: cal.pts.length};
+    const order = shuffle(CLIPS); D.order = order;
+    $('stageMsg').textContent = 'قبل از هر قطعه یک علامت + وسط صفحه می‌آید: به آن نگاه کنید. سپس قطعه را به‌طور طبیعی تماشا کنید.'; await sleep(3500);
+    for (let i = 0; i < order.length; i++) {
+      if (i === 4) await validate('mid_session', pick(cal.pts, [0, 4, 8, 12, 16]));
+      await trial(order[i], i);
+    }
+    await validate('end_session', vp);
+  } catch (e) { D.errors.push('run: ' + e); }
+  document.exitFullscreen?.().catch(() => {}); $('stage').style.display = 'none'; $('page').style.display = 'block'; document.body.style.overflow = '';
+  $('pSetup').classList.add('hidden'); $('pEnd').classList.remove('hidden');
+  const st = $('cam').srcObject; st && st.getTracks().forEach(t => t.stop()); $('cam').style.display = 'none';
+};
+$('intv').onchange = () => $('contact').classList.toggle('hidden', !$('intv').checked);
+
+// ===== send =====
+async function send() {
+  D.open = {text: $('open1').value.trim(), interview: $('intv').checked, contact: $('intv').checked ? $('contact').value.trim() : ''};
+  D.finished = new Date().toISOString();
+  const body = JSON.stringify(D);
+  for (let k = 0; k < 3; k++) {
+    try { const r = await fetch(SAVE_URL, {method: 'POST', headers: {'content-type': 'application/json'}, body}); if (r.ok) return true; } catch (e) {}
+    await sleep(1500 * (k + 1));
+  }
+  return false;
+}
+$('bSend').onclick = async () => {
+  $('bSend').disabled = true; $('sendTxt').textContent = 'در حال ارسال…';
+  if (await send()) { $('pEnd').classList.add('hidden'); $('pThanks').classList.remove('hidden'); $('thanksTxt').textContent = `داده‌های شما با موفقیت ثبت شد. کد شرکت‌کننده‌ی شما: ${pid}`; }
+  else {
+    $('sendTxt').innerHTML = '<span class="err">ارسال ناموفق بود.</span> لطفاً فایل زیر را ذخیره کنید و برای پژوهشگر بفرستید.';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(D)], {type: 'application/json'})); a.download = `kpop_et_${pid}.json`; a.textContent = 'دانلود فایل داده'; a.style.display = 'block'; $('sendTxt').after(a);
+    $('bSend').disabled = false;
+  }
+};
+</script>
+</body>
+</html>

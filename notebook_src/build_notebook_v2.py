@@ -1065,6 +1065,31 @@ else:
     print('No admissible set even with tertiles. Send me this message.')
 """)
 
+md("""
+### ۱۲b) آماده‌سازی کلیپ‌ها برای سایت
+هشت کلیپ را برای پخش اینترنتی آماده می‌کند: وضوح ۷۲۰، بلندی صدای یکسان، و نام بی‌نشان `C1` تا `C8` تا از نام فایل معلوم نشود کدام پراستاندارد است.
+خروجی در `analysis_v2_0\\web_clips` است. فقط پوشه‌ی `clips` را آپلود کنید؛ فایل `clip_key.xlsx` **کلید محرمانه** است و نباید آپلود شود.
+""")
+code("""
+# 12b) web-ready, blind-named clips for the online eye-tracker
+import random
+SELX = pd.read_excel(OUT / 'tables' / 'eyetracking_selection.xlsx', sheet_name='selected_8')
+web = OUT / 'web_clips'; (web / 'clips').mkdir(parents=True, exist_ok=True)
+src = {p.name: p for p in list_videos(KPOP_DIR)}
+ids = [f'C{i}' for i in range(1, len(SELX) + 1)]; random.Random(2026).shuffle(ids)
+key = []
+for cid, (_, r) in zip(ids, SELX.iterrows()):
+    out = web / 'clips' / f'{cid}.mp4'
+    subprocess.run([FFMPEG, '-loglevel', 'error', '-y', '-ss', str(r['chorus_start']), '-i', str(src[r['file_name']]), '-t', '20',
+                    '-vf', 'scale=-2:720', '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '3500k', '-bufsize', '7000k',
+                    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', str(out)], check=True)
+    key.append(dict(clip_id=cid, file_name=r['file_name'], gender=r['gender'], level=r['level'],
+                    excerpt_index_z=r['excerpt_index_z'], chorus_start=r['chorus_start'], size_mb=round(out.stat().st_size / 1e6, 1)))
+KEY = pd.DataFrame(key).sort_values('clip_id'); KEY.to_excel(web / 'clip_key.xlsx', index=False)
+display(KEY[['clip_id', 'gender', 'level', 'size_mb']])
+print('total MB:', KEY.size_mb.sum(), '| upload folder:', web / 'clips', '| keep private:', web / 'clip_key.xlsx')
+""")
+
 nb = nbf.v4.new_notebook(); nb['cells'] = cells
 nb['metadata'] = {'accelerator': 'GPU', 'colab': {'provenance': [], 'gpuType': 'T4'}, 'kernelspec': {'name': 'python3', 'display_name': 'Python 3'}}
 nbf.write(nb, sys.argv[1]); print('written', len(cells), 'cells')
