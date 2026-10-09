@@ -1136,7 +1136,7 @@ for cid, (_, r) in zip(ids, SELX.iterrows()):
     elif use is lo: print('1080p copy has a different length, using 720p for', r['file_name'])
     # H.264 (plays in every browser); CRF 18 = visually near-lossless; cap keeps each clip under Cloudflare's 25 MB file limit
     subprocess.run([FFMPEG, '-loglevel', 'error', '-y', '-ss', str(r['chorus_start']), '-i', str(use), '-t', '20',
-                    '-vf', 'scale=-2:min(ih\\,1080)', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+                    '-vf', r'scale=-2:min(ih\\,1080)', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
                     '-maxrate', '8000k', '-bufsize', '16000k',
                     '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(out)], check=True)
     key.append(dict(clip_id=cid, file_name=r['file_name'], source=use.name, gender=r['gender'], level=r['level'],
