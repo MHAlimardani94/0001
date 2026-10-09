@@ -124,6 +124,10 @@ def build(src, out):
             add_par(doc, b[4:], size=14, bold=True, before=14, after=6, keep=True); continue
         if b.startswith('H3: '):
             add_par(doc, b[4:], size=12.5, bold=True, before=10, after=4, keep=True); continue
+        if b.startswith('IMG: '):
+            path, cap = [t.strip() for t in b[5:].split('|', 1)]
+            doc.add_picture(path, width=Cm(15)); doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+            add_par(doc, cap, size=10.5, align=WD_ALIGN_PARAGRAPH.CENTER, after=10); continue
         if b.startswith('SUB: '):
             add_par(doc, b[5:], size=13, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER, after=10); continue
         if b.startswith('- '):
