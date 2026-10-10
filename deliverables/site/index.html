@@ -139,7 +139,7 @@ import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from '
 // ===== settings =====
 const API = 'https://REPLACE-WITH-SAVE-WORKER.workers.dev';   // address of the save worker (no trailing slash)
 const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8'];        // clips/C1.mp4 ...; levels are in the private key file only
-const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.1';
+const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.2';
 // Williams-design balanced Latin square for 8 conditions (first-order carry-over balanced)
 const WILLIAMS = [0, 1, 7, 2, 6, 3, 5, 4];
 const LATIN = Array.from({length: 8}, (_, r) => WILLIAMS.map(c => (c + r) % 8));
@@ -148,7 +148,7 @@ const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setT
 const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
 const med = a => { if (!a.length) return null; const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 const pid = 'P' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const D = {version: VERSION, participant_id: pid, started: new Date().toISOString(), info: {}, env: {}, geometry: {}, calibration: [], validations: [], trials: [], events: [], open: {}, errors: []};
+const D = {version: VERSION, participant_id: pid, pilot: new URLSearchParams(location.search).has('pilot'), started: new Date().toISOString(), info: {}, env: {}, geometry: {}, calibration: [], validations: [], trials: [], events: [], open: {}, errors: []};
 const blobs = {}; let tracker = null;
 const now = () => Math.round(performance.now());
 const show = (hide, showId) => { $(hide).classList.add('hidden'); $(showId).classList.remove('hidden'); window.scrollTo(0, 0); };
@@ -261,7 +261,7 @@ async function validate(label, pts) {
   const v = {label, t: now(), points: out, mean_err_px: avg(e), median_err_px: med(e), max_err_px: e.length ? Math.max(...e) : null,
              mean_err_x_px: avg(out.map(o => Math.abs(o.gx - o.tx))), mean_err_y_px: avg(out.map(o => Math.abs(o.gy - o.ty))),
              offset_x: avg(out.map(o => o.gx - o.tx)), offset_y: avg(out.map(o => o.gy - o.ty)), precision_px: avg(out.map(o => o.sd))};
-  if (ppd) v.mean_err_deg = v.mean_err_px / ppd;
+  if (ppd) { v.mean_err_deg = v.mean_err_px / ppd; v.precision_deg = v.precision_px / ppd; }
   D.validations.push(v); return v;
 }
 const pick = (pts, idx) => idx.map(i => pts[i]).filter(Boolean);
@@ -284,6 +284,9 @@ async function trial(clip, i) {
   try { await v.play(); } catch (e) { v.muted = true; await v.play(); T.muted_fallback = true; }
   const R = contentRect(v); T.rect = R; T.viewport = {w: innerWidth, h: innerHeight}; const tv0 = performance.now();
   let stalls = 0; v.onwaiting = () => stalls++;
+  // frame log: when each video frame was actually presented (for aligning gaze time with the displayed frame)
+  T.frame_log = [];
+  if (v.requestVideoFrameCallback) { const fcb = (nowT, md) => { T.frame_log.push({tw: Math.round(md.expectedDisplayTime - tv0), mt: +md.mediaTime.toFixed(3), n: md.presentedFrames}); if (!v.ended && !v.paused) v.requestVideoFrameCallback(fcb); }; v.requestVideoFrameCallback(fcb); }
   while (!v.ended && !v.paused) {
     const p = predict(), ct = v.currentTime, tw = Math.round(performance.now() - tv0);
     if (p) T.gaze.push({tw, vt: +ct.toFixed(3), x: Math.round(p.x), y: Math.round(p.y), nx: +((p.x - R.left) / R.width).toFixed(4), ny: +((p.y - R.top) / R.height).toFixed(4)});

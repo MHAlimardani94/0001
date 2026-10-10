@@ -14,15 +14,15 @@ H3: 1.2 Author
 
 H3: 1.3 Description
 
-The dissertation reconstructs one testable link in Adorno's critique of the culture industry: that the standardization of a cultural product's form organizes how audiences attend to it. Standardization is operationalized as a relational property of products: the similarity of each K-pop music video to the rest of a corpus of 105 official K-pop music videos (2018 to 2026) in the representation space of a pretrained video model (InternVideo2-CLIP-S; 8-second windows, 4-second stride). The visual standardization index is the gender-balanced mean cosine similarity of a video to all other videos (self excluded), z-scored. The behavioral outcome is gaze convergence among viewers, measured with webcam eye tracking in an online study. The study is a proof of concept: it estimates the direction and size of the relation with confidence intervals; it does not claim statistical generalization to an audience population.
+The dissertation reconstructs one testable link in Adorno's critique of the culture industry: that the standardization of a cultural product's form organizes how audiences attend to it. Standardization is operationalized as a relational property of products: the similarity of each K-pop music video to the rest of a corpus of 105 official K-pop music videos (2018 to 2026) in the representation space of a pretrained video model (InternVideo2-CLIP-S; 8-second windows, 4-second stride). The visual standardization index is the gender-balanced mean cosine similarity of a video to all other videos (self excluded), z-scored. The behavioral outcome is gaze convergence among viewers during ordinary audiovisual viewing (excerpts are shown with sound), measured with webcam eye tracking in an online study. The index is an operational label: until it passes the human-coding validity check (section 6), it is read as relative centrality in the representation space of the model, and its interpretation as standardization is conditional on that check (section 5.8). The study is a proof of concept: it estimates the direction and size of the relation with confidence intervals; it does not claim statistical generalization to an audience population.
 
 H3: 1.4 Hypotheses
 
-H1a (primary). Chorus excerpts with higher visual standardization produce a larger gaze-convergence surplus among viewers than chorus excerpts with lower standardization. Direction: high greater than low.
+H1a (primary). In ordinary viewing with sound, chorus excerpts with higher visual standardization produce a larger gaze-convergence surplus among viewers than chorus excerpts with lower standardization. Direction: high greater than low. Because the excerpts were selected from the two ends of the index, H1a is a contrast between two sets of eight specific stimuli, not a test of a continuous relation across the corpus.
 
 H1b (secondary). The relation in H1a remains after statistical control of luminance, contrast, motion energy and cuts at the level of 1-second bins, with the 0.5 s after every cut excluded. Because cuts and motion may themselves be components of the standardized form, a weakening of the relation under control does not falsify H1a.
 
-Registered rival explanation. Two of the four low-standardization excerpts (both female groups: BABYMONSTER "I LIKE IT" and KISS OF LIFE "Sticky") have body-focused, sexualized framing. Eye-tracking research shows that sexualized body parts attract gaze (Gervais, Holland, & Dodd, 2013). These two excerpts may therefore show high convergence for a reason unrelated to standardization. This possibility is registered before data collection and handled as described in 5.4.
+Registered rival explanation. Two of the four low-standardization excerpts (both female groups: BABYMONSTER "I LIKE IT" and KISS OF LIFE "Sticky") have body-focused, sexualized framing. Eye-tracking research shows that sexualized body parts attract gaze (Gervais, Holland, & Dodd, 2013). These two excerpts may therefore show high convergence for a reason unrelated to standardization. This possibility is registered before data collection and handled as described in 5.4. With two excerpts per cell, the contributions of sexualized framing and standardization cannot be separated; the analysis is descriptive.
 
 H2: 2. Design plan
 
@@ -62,7 +62,7 @@ All product-side data (video representations, indices, automatic features, music
 
 H3: 3.2 Data collection procedure
 
-Online study hosted on Cloudflare (accessible in Iran without VPN). Participants use a laptop or desktop computer with Chrome or Edge and headphones. Procedure: informed consent (age 18 or older; warning about flashing light); demographics (age, gender, vision status, K-pop consumption frequency, self-rated fandom 1 to 5); virtual chinrest (credit-card size match for pixels per millimeter; blind-spot task, five repetitions, median, for viewing distance; Li et al., 2020); sound check; webcam calibration (RealEye Webcam EyeTracker Light Open 1.1.0, 17 points x 5 frames) and 9-point validation, with one automatic repeat if mean error exceeds 200 px; eight excerpts; a 5-point validation after the fourth excerpt (recalibration if error exceeds 1.5 times the initial error and 200 px); a 9-point validation at the end. After each excerpt, participants write one short sentence on what the excerpt was about or what caught their eye (announced in advance), rate familiarity with the song (3 levels) and with the group (3 levels), and rate liking (1 to 5). Webcam images are processed in the participant's browser only; only gaze coordinates, timestamps and responses are transmitted. Interview contact details, if volunteered, are stored separately from gaze data.
+Online study hosted on Cloudflare (accessible in Iran without VPN). Before recruitment, a technical pilot with 3 to 5 people (URL flag pilot=1; their data are flagged and never analyzed) checks the effective sampling rate, the alignment of gaze timestamps with presented video frames (frame log from requestVideoFrameCallback), dropped frames, and the exclusion rules. Only technical settings may change after the pilot; any change is dated and reported. Participants use a laptop or desktop computer with Chrome or Edge and headphones. Procedure: informed consent (age 18 or older; warning about flashing light); demographics (age, gender, vision status, K-pop consumption frequency, self-rated fandom 1 to 5); virtual chinrest (credit-card size match for pixels per millimeter; blind-spot task, five repetitions, median, for viewing distance; Li et al., 2020); sound check; webcam calibration (RealEye Webcam EyeTracker Light Open 1.1.0, 17 points x 5 frames) and 9-point validation, with one automatic repeat if mean error exceeds 200 px; eight excerpts; a 5-point validation after the fourth excerpt (recalibration if error exceeds 1.5 times the initial error and 200 px); a 9-point validation at the end. After each excerpt, participants write one short sentence on what the excerpt was about or what caught their eye (announced in advance), rate familiarity with the song (3 levels) and with the group (3 levels), and rate liking (1 to 5). Webcam images are processed in the participant's browser only; only gaze coordinates, timestamps and responses are transmitted. Interview contact details, if volunteered, are stored separately from gaze data.
 
 H3: 3.3 Sample size and stopping rule
 
@@ -72,21 +72,21 @@ H2: 4. Variables
 
 H3: 4.1 Measured variables
 
-Gaze samples (x, y in screen pixels; video time; wall-clock time) at the webcam's effective rate (typically 15 to 30 Hz); fixation-cross samples for each trial; calibration and validation errors; dropped frames, playback stalls, fullscreen exits and tab switches; questionnaire responses listed in 3.2.
+Gaze samples (x, y in screen pixels; video time; wall-clock time) at the webcam's effective rate (typically 15 to 30 Hz); a log of presented video frames (media time and expected display time); fixation-cross samples for each trial; validation accuracy (mean distance of the estimated gaze from the target) and precision (dispersion of samples around their own median on each target), in pixels and degrees; dropped frames, playback stalls, fullscreen exits and tab switches; questionnaire responses listed in 3.2.
 
 H3: 4.2 Outcome: convergence surplus
 
-Gaze samples are corrected for drift by subtracting, per trial, the median gaze offset from screen center during the last 1,200 ms of the fixation cross. Each excerpt is split into 1-second bins. In each bin, a gaze density map is built per participant with Gaussian smoothing (sigma = 3 degrees of visual angle; sensitivity 2 and 4 degrees). The consensus map for a participant is built from all other participants (leave-one-out). Primary metric: normalized scanpath saliency (NSS) of the participant's gaze on the standardized consensus map. Person-based baseline: the same participant's gaze in the same relative time bin of the other excerpts, scored against the target excerpt's consensus. Convergence surplus = observed NSS minus baseline NSS, averaged over bins. Sensitivity metric: linear correlation coefficient of the two maps; sensitivity version expressed in proportions of video width instead of degrees.
+Gaze samples are corrected for drift by subtracting, per trial, the median gaze offset from screen center during the last 1,200 ms of the fixation cross. Each excerpt is split into 1-second bins; the first second (influenced by the preceding central fixation cross) is excluded from the primary analysis and included in a sensitivity analysis. In each bin, a gaze density map is built per participant with Gaussian smoothing (sigma = 4 degrees of visual angle, matching the accepted validation error of up to 4 degrees, so that the smoothing is not narrower than the measurement error; sensitivity: sigma = 3 degrees restricted to participants with validation error up to 3 degrees). Each participant contributes equally to a consensus map regardless of the number of samples (individual maps are normalized to sum to 1 before averaging). The consensus map for a participant is built from all other participants (leave-one-out). Primary metric: normalized scanpath saliency (NSS) of the participant's gaze on the standardized consensus map. Person-based shuffled baseline (primary): the same participant's gaze from randomly drawn 1-second bins of the other seven excerpts (500 draws, any time position), scored against the target bin's consensus map and averaged; this estimates the convergence expected from the participant's general viewing habits, including the central bias, without any response to the target frames (Tatler et al., 2005; Tatler, 2007; Dorr et al., 2010). Sensitivity baseline: the same participant's gaze in the same relative time bin of the other excerpts. Convergence surplus = observed NSS minus baseline NSS, averaged over bins. Central bias is reported per excerpt as the mean distance of gaze from the screen center. Sensitivity metric: linear correlation coefficient of the two maps (Bylinskii et al., 2019); sensitivity version expressed in proportions of video width instead of degrees.
 
 H2: 5. Analysis plan
 
 H3: 5.1 Primary analysis (H1a)
 
-For each participant: mean surplus on the four high excerpts minus mean surplus on the four low excerpts. Reported: the mean of these differences, a 95% bootstrap confidence interval (resampling participants and excerpts), and the number of participants with a positive difference. Decision rule: positive mean with a CI above zero = consistent with H1a; estimate at or below zero = inconsistent; positive mean with a CI including zero = indeterminate. The estimate is recomputed leaving out each participant in turn.
+For each participant: mean surplus on the four high excerpts minus mean surplus on the four low excerpts. Reported: the mean of these differences, a 95% bootstrap confidence interval (resampling participants and excerpts), and the number of participants with a positive difference. Decision rule: positive mean with a CI above zero = consistent with H1a; estimate at or below zero = inconsistent; positive mean with a CI including zero = indeterminate. The estimate is recomputed leaving out each participant in turn and leaving out each excerpt in turn. With eight stimuli, uncertainty at the stimulus level remains large and the result is not generalized beyond these excerpts (Westfall et al., 2014).
 
 H3: 5.2 Secondary analysis (H1b)
 
-Linear mixed model of bin-level surplus on excerpt level (high/low), group gender, luminance, contrast, motion energy and number of cuts, with random intercepts for participant and excerpt; 0.5 s after each cut excluded. Consistent with H1b if the level coefficient is positive with a CI above zero. Collinearity between level and cuts is reported (variance inflation factor); if high, H1b is labeled indeterminate rather than inconsistent.
+Linear mixed model of bin-level surplus on excerpt level (high/low), group gender, luminance, contrast, motion energy and number of cuts, with random intercepts for participant and excerpt; 0.5 s after each cut excluded. Consistent with H1b if the level coefficient is positive with a CI above zero. Collinearity between level and cuts is reported (variance inflation factor); if high, H1b is labeled indeterminate rather than inconsistent. H1b estimates what remains of the relation after adjustment for these features; it does not identify a causal share of standardization. Exploratory extension: the same model with the audio onset strength of each bin added, to describe how much of the relation is shared with sound.
 
 H3: 5.3 Supplementary model
 
@@ -98,25 +98,39 @@ H3: 5.4 Handling of the registered rival explanation
 
 H3: 5.5 Inference criteria
 
-Estimation with 95% confidence intervals; no p-value threshold is used for the decision. Adequacy conditions checked before any judgment on H1a: at least 25 valid participants; validation error within the accepted range; split-half (odd/even bins) reliability of the surplus of at least 0.50; a level gap of at least 1 SD in the excerpt index (met: about 2.4 SD); observed similarity clearly above baseline in both levels without ceiling. If any condition fails, results are reported with that label and no judgment on H1a.
+Estimation with 95% confidence intervals; no p-value threshold is used for the decision. Adequacy conditions checked before any judgment on H1a: at least 25 valid participants; validation error within the accepted range; split-half reliability of the surplus of at least 0.50 (odd/even bins; also reported for first versus second half of each excerpt, since neighbouring bins are not independent); a level gap of at least 1 SD in the excerpt index (met: about 2.4 SD); observed similarity clearly above baseline in both levels without ceiling. If any condition fails, results are reported with that label and no judgment on H1a.
 
 H3: 5.6 Data exclusion
 
-Trial level: fewer than 70% valid samples, a fullscreen exit or tab switch during the excerpt, or playback stalls. Participant level: mean post-calibration validation error above 4 degrees (sensitivity analysis: above 3 degrees), or more than half of the trials excluded. If the virtual-chinrest estimates are implausible (screen width outside 250 to 700 mm or viewing distance outside 350 to 1,000 mm), nominal values (96 CSS px per inch; 600 mm) are used and flagged. No exclusion is based on the direction of results. The data flow (recruited, excluded with reasons, analyzed) is reported.
+Trial level: fewer than 70% valid samples, a fullscreen exit or tab switch during the excerpt, or playback stalls. Participant level: mean post-calibration validation error above 4 degrees (sensitivity analysis on participants with error up to 3 degrees, with sigma = 3 degrees), or more than half of the trials excluded. If the virtual-chinrest estimates are implausible (screen width outside 250 to 700 mm or viewing distance outside 350 to 1,000 mm), nominal values (96 CSS px per inch; 600 mm) are used and flagged. No exclusion is based on the direction of results. The data flow (recruited, excluded with reasons, analyzed) is reported.
 
 H3: 5.7 Missing data
 
 Missing gaze samples are not imputed. Bins with fewer than three valid samples for a participant are dropped for that participant.
 
-H3: 5.8 Exploratory analyses (labeled as such)
+H3: 5.8 Interpretation of possible outcomes (fixed in advance)
+
+| Outcome | Permitted interpretation |
+| Index passes V1 and H1a is consistent | Support for the limited reconstruction (form and organization of viewing) for these stimuli; not for Adorno's theory as a whole, and not for passivity or shared meaning. |
+| Index fails V1 | The gaze result is read only as a relation between similarity in the model space and gaze convergence; the operationalization of standardization is revised before any theoretical judgment. |
+| Index passes V1, H1a inconsistent | The predicted behavioral consequence is not supported in this design; data quality and the small stimulus set are examined before any conclusion about the reconstruction. |
+| Observed convergence does not exceed the shuffled baseline | Convergence is not separated from general viewing habits (central bias); no judgment on H1a. |
+| Gaze converges but post-excerpt sentences differ | Visual convergence and interpretive difference coexist; gaze convergence is not read as shared meaning. |
+| H1a holds for male pair, reversed for female pair with body-region gaze | Separate mechanism (gaze capture by sexualized bodies); see 5.4. |
+
+H3: 5.9 Exploratory analyses (labeled as such)
 
 Window-by-window relation between the 4-second window index and convergence within excerpts; time course of convergence around cuts and musical beats; semantic convergence of post-excerpt sentences (multilingual sentence embeddings, leave-one-out similarity) and its relation to gaze convergence (RQ6); liking as a function of level and familiarity (processing fluency); fan versus non-fan descriptives; gaze-density heatmaps over the excerpts.
 
 H2: 6. Other
 
-The human content analysis of a 30-video stratified sample (validity check V1: rho of the index with a template-conformity profile of at least 0.30; Krippendorff's alpha at least 0.67) and a qualitative comparison of the two ends of the index are conducted separately and do not change the stimuli or this plan. Any deviation from this plan will be reported with its date and reason.
+The human content analysis of a 30-video stratified sample (validity check V1: rho of the index with a template-conformity profile of at least 0.30, with a 95% CI; Krippendorff's alpha at least 0.67 per category, low-reliability categories reported and not silently merged) and a qualitative comparison of the two ends of the index, including deviant cases, are conducted separately and do not change the stimuli or this plan. Because the coding sample is drawn from the ends and middle of the index, the V1 correlation is larger than it would be in the full corpus; this is reported. The outcome of V1 decides the interpretation in 5.8. Coding may run in parallel with gaze data collection; coders do not see gaze data. Any deviation from this plan will be reported with its date and reason.
 
 H2: References
+
+Bylinskii, Z., Judd, T., Oliva, A., Torralba, A., & Durand, F. (2019). What do different evaluation metrics tell us about saliency models? IEEE Transactions on Pattern Analysis and Machine Intelligence, 41(3), 740-757. https://doi.org/10.1109/TPAMI.2018.2815601
+
+Dorr, M., Martinetz, T., Gegenfurtner, K. R., & Barth, E. (2010). Variability of eye movements when viewing dynamic natural scenes. Journal of Vision, 10(10), 28. https://doi.org/10.1167/10.10.28
 
 Gervais, S. J., Holland, A. M., & Dodd, M. D. (2013). My eyes are up here: The nature of the objectifying gaze toward women. Sex Roles, 69(11-12), 557-570.
 
@@ -127,5 +141,17 @@ Lakens, D. (2022). Sample size justification. Collabra: Psychology, 8(1), 33267.
 Li, Q., Joo, S. J., Yeatman, J. D., & Reinecke, K. (2020). Controlling for participants' viewing distance in large-scale, psychophysical online experiments using a virtual chinrest. Scientific Reports, 10, 904.
 
 Madsen, J., Júlio, S. U., Gucik, P. J., Steinberg, R., & Parra, L. C. (2021). Synchronized eye movements predict test scores in online video education. PNAS, 118(5), e2016980118.
+
+Peters, R. J., Iyer, A., Itti, L., & Koch, C. (2005). Components of bottom-up gaze allocation in natural images. Vision Research, 45, 2397-2416.
+
+Slim, M. S., Kandel, M., Yacovone, A., & Snedeker, J. (2024). Webcams as windows to the mind? A direct comparison between in-lab and web-based eye-tracking methods. Open Mind, 8, 1369-1424. https://doi.org/10.1162/opmi_a_00171
+
+Tatler, B. W. (2007). The central fixation bias in scene viewing: Selecting an optimal viewing position independently of motor biases and image feature distributions. Journal of Vision, 7(14), 4. https://doi.org/10.1167/7.14.4
+
+Tatler, B. W., Baddeley, R. J., & Gilchrist, I. D. (2005). Visual correlates of fixation selection: Effects of scale and time. Vision Research, 45, 643-659.
+
+Van der Cruyssen, I., Ben-Shakhar, G., Pertzov, Y., Guy, N., Cabooter, Q., Gunschera, L. J., & Verschuere, B. (2024). The validation of online webcam-based eye-tracking: The replication of the cascade effect, the novelty preference, and the visual world paradigm. Behavior Research Methods, 56(5), 4836-4849. https://doi.org/10.3758/s13428-023-02221-2
+
+Westfall, J., Kenny, D. A., & Judd, C. M. (2014). Statistical power and optimal design in experiments in which samples of participants respond to samples of stimuli. Journal of Experimental Psychology: General, 143(5), 2020-2045. https://doi.org/10.1037/xge0000014
 
 Williams, E. J. (1949). Experimental designs balanced for the estimation of residual effects of treatments. Australian Journal of Scientific Research, Series A, 2(2), 149-168.

@@ -855,6 +855,74 @@ print('saved: tables/mir_and_typicality.xlsx', '' if CMPM is not None else '(ind
 
 
 code(r"""
+# 11c) Reviewer checks (Oct 2026) -> OUT/tables/reviewer_checks.xlsx. Run after cells 9, 11 and 11b.
+#   (a) gender separability with leave-one-ACT-out: all videos of the held-out act are removed from both class means
+#   (b) K-pop vs indie visual coherence with K-pop restricted to 2021+ (the indie corpus covers 2021-2026)
+#   (c) tempo distribution and octave errors (half/double tempo folded into 80-160 BPM)
+def sep_acc_group(X, lab, grp):
+    G = X @ X.T; np.fill_diagonal(G, np.nan); hit = np.zeros(len(X), bool); cls = np.unique(lab)
+    for j in range(len(X)):
+        sc = []
+        for c in cls:
+            m = (lab == c) & (grp != grp[j])
+            W_ = G[np.ix_(m, m)]; mu, sd = np.nanmean(W_), np.nanstd(W_) + 1e-9
+            sc.append((np.nanmean(G[j, m]) - mu) / sd)
+        hit[j] = cls[int(np.argmax(sc))] == lab[j]
+    return np.array([hit[lab == c].mean() for c in cls])
+acts_ = T['artist'].to_numpy()
+acc_g = sep_acc_group(V, fem.astype(int), acts_); bal_gg = acc_g.mean()
+act_gender = T.groupby('artist')['gender'].first(); r_ = np.random.default_rng(21); null_gg = []
+for _ in range(200):                                   # labels permuted between ACTS, not videos
+    perm = pd.Series(r_.permutation(act_gender.to_numpy()), index=act_gender.index)
+    null_gg.append(sep_acc_group(V, (T['artist'].map(perm).str.lower() == 'female').to_numpy().astype(int), acts_).mean())
+null_gg = np.array(null_gg)
+CHK = [('gender separability, leave-one-video-out (as in chapter 4)', f'balanced {bal_g:.3f}'),
+       ('gender separability, leave-one-ACT-out', f'female {acc_g[1]:.3f}, male {acc_g[0]:.3f}; balanced {bal_gg:.3f} '
+        f'vs act-level permutation null {null_gg.mean():.3f}, p={np.mean(null_gg >= bal_gg):.3f}')]
+
+recent = pd.to_numeric(T['release_year'], errors='coerce').to_numpy() >= 2021
+by_act_r = T[recent].groupby('artist')['file_name'].apply(list); k_r = min(len(by_iart), len(by_act_r))
+kk_r = np.array([coh(one_per([by_act_r[a_] for a_ in rng.choice(by_act_r.index, k_r, replace=False)], K)) for _ in range(2000)])
+ii_r = np.array([coh(one_per([by_iart[a_] for a_ in rng.choice(by_iart.index, k_r, replace=False)], I)) for _ in range(2000)])
+CHK += [('K-pop 2021+ only: videos / acts', f'{recent.sum()} / {len(by_act_r)}'),
+        (f'K-pop 2021+ coherence, {k_r} videos one per act (median)', f'{np.median(kk_r):.4f}'),
+        (f'indie coherence, {k_r} videos one per artist (median)', f'{np.median(ii_r):.4f}'),
+        ('P(K-pop 2021+ subset more coherent than indie subset)', f'{np.mean(kk_r[:, None] > ii_r[None, :1000]):.3f}')]
+
+def fold(t):
+    t = np.asarray(t, float).copy()
+    for _ in range(4):
+        t[t < 80] *= 2; t[t >= 160] /= 2
+    return t
+from scipy.stats import mannwhitneyu
+TEMPO = {'K-pop': MK['tempo_bpm'].dropna().to_numpy()}
+if 'MI' in globals():
+    TEMPO['indie'] = MI['tempo_bpm'].dropna().to_numpy()
+for name, t in TEMPO.items():
+    f = fold(t)
+    CHK.append((f'tempo {name}: mean, SD, median (IQR)', f'{t.mean():.1f}, {t.std(ddof=1):.1f}, {np.median(t):.1f} ({np.percentile(t, 25):.1f} to {np.percentile(t, 75):.1f})'))
+    CHK.append((f'tempo {name} folded into 80-160 BPM: mean, SD; share changed by folding', f'{f.mean():.1f}, {f.std(ddof=1):.1f}; {np.mean(f != t):.2f}'))
+if 'indie' in TEMPO:
+    CHK.append(('tempo K-pop vs indie: Mann-Whitney p, raw / folded',
+                f'{mannwhitneyu(TEMPO["K-pop"], TEMPO["indie"]).pvalue:.3f} / {mannwhitneyu(fold(TEMPO["K-pop"]), fold(TEMPO["indie"])).pvalue:.3f}'))
+# (d) reproducibility record: exact model revision and library versions (for the appendix)
+try:
+    from huggingface_hub import HfApi; CHK.append(('model checkpoint (Hugging Face) and commit', f'{MODEL_ID} @ {HfApi().model_info(MODEL_ID).sha}'))
+except Exception as e:
+    CHK.append(('model checkpoint (Hugging Face) and commit', f'{MODEL_ID} (commit not available offline: {e})'))
+import importlib.metadata as im
+def ver_(m_):
+    try: return im.version(m_)
+    except Exception: return 'n/a'
+CHK.append(('library versions', ', '.join(f'{m_} {ver_(m_)}' for m_ in ['torch', 'transformers', 'decord', 'librosa', 'scenedetect', 'numpy', 'scipy', 'pandas'])))
+CHK = pd.DataFrame(CHK, columns=['check', 'result'])
+pd.set_option('display.max_colwidth', None); display(CHK)
+CHK.to_excel(OUT / 'tables' / 'reviewer_checks.xlsx', index=False)
+print('saved: tables/reviewer_checks.xlsx  -> send this table')
+""")
+
+
+code(r"""
 # 13) FINAL SYNTHESIS of the product side -> OUT/tables/FINAL_product_results.xlsx
 #     Run after cells 9, 11 and 11b. Collects every result, applies the rules fixed in chapter 3, writes one verdict table.
 def rho_p(a, b):

@@ -45,9 +45,9 @@ def is_rtl(text):
     return len(PERSIAN.findall(text)) >= len(LATIN.findall(text)) * 0.3
 
 
-def add_par(doc, text, size=12, bold=False, align=None, before=0, after=6, line=1.5, keep=False, indent_right=None):
+def add_par(doc, text, size=12, bold=False, align=None, before=0, after=6, line=1.5, keep=False, indent_right=None, style=None):
     text = text.replace('*', '')
-    p = doc.add_paragraph()
+    p = doc.add_paragraph(style=style) if style else doc.add_paragraph()
     rtl = is_rtl(text)
     set_bidi(p, rtl)
     pf = p.paragraph_format
@@ -59,7 +59,7 @@ def add_par(doc, text, size=12, bold=False, align=None, before=0, after=6, line=
         if not rtl:
             pf.left_indent = Cm(indent_right)
     p.alignment = align if align is not None else (WD_ALIGN_PARAGRAPH.JUSTIFY if rtl else WD_ALIGN_PARAGRAPH.LEFT)
-    style_run(p.add_run(text), size=size, bold=bold, rtl=rtl)
+    style_run(p.add_run(text), size=size, bold=bold, rtl=rtl, color='000000' if style else None)
     return p
 
 
@@ -118,12 +118,12 @@ def build(src, out):
         if all(l.startswith('|') for l in lines):
             add_table(doc, [[c.strip() for c in l.strip().strip('|').split('|')] for l in lines]); continue
         if b.startswith('H1: '):
-            add_par(doc, b[4:], size=18 if first else 16, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, before=12, after=10, keep=True)
+            add_par(doc, b[4:], size=18 if first else 16, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, before=12, after=10, keep=True, style='Heading 1')
             first = False; continue
         if b.startswith('H2: '):
-            add_par(doc, b[4:], size=14, bold=True, before=14, after=6, keep=True); continue
+            add_par(doc, b[4:], size=14, bold=True, before=14, after=6, keep=True, style='Heading 2'); continue
         if b.startswith('H3: '):
-            add_par(doc, b[4:], size=12.5, bold=True, before=10, after=4, keep=True); continue
+            add_par(doc, b[4:], size=12.5, bold=True, before=10, after=4, keep=True, style='Heading 3'); continue
         if b.startswith('IMG: '):
             path, cap = [t.strip() for t in b[5:].split('|', 1)]
             doc.add_picture(path, width=Cm(15)); doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
