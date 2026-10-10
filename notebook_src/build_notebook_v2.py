@@ -1018,7 +1018,10 @@ EX = EX.merge(chk[['file_name', 'exclude_for_eyetracking']], on='file_name')
 from scipy.stats import spearmanr
 _r = spearmanr(EX['excerpt_index_z'], EX['index_balanced_z'])
 print(f'chorus representativeness: rho(excerpt index, whole-video index) = {_r[0]:+.2f} (p={_r[1]:.3f}, n={len(EX)})')
-display(EX[['file_name', 'gender', 'index_balanced_z', 'excerpt_index_z']].round(2))
+# excerpt_index_z is on the whole-video scale: a 20-s excerpt averages ~4 windows, so it is always less similar to the
+# corpus than a whole video (~50 windows) and every value comes out negative. excerpt_z_within re-standardises among excerpts.
+EX['excerpt_z_within'] = zs(EX['excerpt_index_z'])
+display(EX[['file_name', 'gender', 'index_balanced_z', 'excerpt_index_z', 'excerpt_z_within']].sort_values('excerpt_z_within', ascending=False).round(2))
 if 'level' in chk: EX = EX.merge(chk[['file_name', 'level']], on='file_name')
 EX = EX[EX['exclude_for_eyetracking'].fillna('').astype(str).str.strip() == ''].reset_index(drop=True)
 from itertools import combinations
@@ -1102,6 +1105,32 @@ for cid, (_, r) in zip(ids, SELX.iterrows()):
 KEY = pd.DataFrame(key).sort_values('clip_id'); KEY.to_excel(web / 'clip_key.xlsx', index=False)
 display(KEY[['clip_id', 'source', 'gender', 'level', 'size_mb']])
 print('total MB:', KEY.size_mb.sum(), '| upload folder:', web / 'clips', '| keep private:', web / 'clip_key.xlsx')
+""")
+
+md("""
+### ۱۲c) کلیپ‌های داوری انسانی (همه‌ی کورس‌های تأییدشده)
+همه‌ی کورس‌های تأییدشده‌ی شورت‌لیست را با نام بی‌نشان `R01`، `R02`، … برای صفحه‌ی داوری (`rate.html`) می‌سازد. کلید در `rate_key.xlsx` است و نباید آپلود شود.
+""")
+code("""
+# 12c) blind-named excerpts of every verified shortlist chorus, for the human rating page
+import random
+_sl = pd.read_excel(OUT / 'tables' / 'chorus_shortlist.xlsx'); _sl = _sl[_sl['chorus_start_verified'].notna()]
+_sl = _sl[_sl['exclude_for_eyetracking'].isna() | (_sl['exclude_for_eyetracking'].astype(str).str.strip() == '')].reset_index(drop=True)
+rdir = OUT / 'web_clips' / 'rate'; rdir.mkdir(parents=True, exist_ok=True)
+src = {p.name: p for p in list_videos(KPOP_DIR)}
+HI = KPOP_DIR / '1080'
+def _k(name): return re.sub(r'[^0-9a-z]', '', unicodedata.normalize('NFC', name).lower().rsplit('_', 1)[0])
+hi = {_k(p.stem): p for p in sorted(HI.glob('*')) if p.suffix.lower() in VIDEO_EXT} if HI.exists() else {}
+rids = [f'R{i:02d}' for i in range(1, len(_sl) + 1)]; random.Random(7).shuffle(rids)
+rk = []
+for rid, (_, r) in zip(rids, _sl.iterrows()):
+    use = hi.get(_k(Path(r['file_name']).stem), src[r['file_name']])
+    subprocess.run([FFMPEG, '-loglevel', 'error', '-y', '-ss', str(r['chorus_start_verified']), '-i', str(use), '-t', '20',
+                    '-vf', r'scale=-2:min(ih\\,720)', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-pix_fmt', 'yuv420p',
+                    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', str(rdir / f'{rid}.mp4')], check=True)
+    rk.append(dict(rate_id=rid, file_name=r['file_name'], gender=r['gender'], level=r['level'], chorus_start=r['chorus_start_verified']))
+RK = pd.DataFrame(rk).sort_values('rate_id'); RK.to_excel(OUT / 'web_clips' / 'rate_key.xlsx', index=False)
+print(len(RK), 'rating clips in', rdir, '| ids:', ', '.join(RK.rate_id))
 """)
 
 nb = nbf.v4.new_notebook(); nb['cells'] = cells

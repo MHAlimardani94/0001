@@ -18,7 +18,7 @@ input,textarea{width:100%;padding:9px;border:1px solid #d8dfe6;border-radius:10p
 <body><div class="wrap">
 <div class="card" id="intro">
 <h1>داوری قطعه‌های موزیک‌ویدئو</h1>
-<p>این فرم برای داورانی است که با موزیک‌ویدئوهای کی‌پاپ آشنا هستند. چند قطعه‌ی ۲۰ ثانیه‌ای را با ترتیب تصادفی می‌بینید و هر کدام را با چهار پرسش ارزیابی می‌کنید. می‌توانید هر قطعه را چند بار ببینید. حدود ۱۵ دقیقه طول می‌کشد.</p>
+<p>این فرم برای داورانی است که با موزیک‌ویدئوهای کی‌پاپ آشنا هستند. چند قطعه‌ی ۲۰ ثانیه‌ای را با ترتیب تصادفی می‌بینید و هر کدام را با چهار پرسش ارزیابی می‌کنید. می‌توانید هر قطعه را چند بار ببینید. حدود ۲۵ دقیقه طول می‌کشد.</p>
 <p class="muted">منظور از «قالب» یا «فرمول»: الگوهای تکرارشونده‌ای که در بسیاری از موزیک‌ویدئوهای کی‌پاپ دیده می‌شود (رقص گروهی هم‌زمان رو به دوربین، حرکت امضا، چیدمان اعضا، نماهای نزدیک چهره در خط‌های تکی، تدوین هم‌گام با ضرب و…). منظور از «سطح»: مفهوم، رنگ، لباس، صحنه و نشانه‌های ظاهری.</p>
 <label>نام یا کد شما</label><input id="rater">
 <label>آشنایی شما با موزیک‌ویدئوهای کی‌پاپ</label>
@@ -36,7 +36,7 @@ input,textarea{width:100%;padding:9px;border:1px solid #d8dfe6;border-radius:10p
 </div>
 <script>
 const API = 'https://REPLACE-WITH-SAVE-WORKER.workers.dev';
-const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8'];
+const CLIPS = Array.from({length: 15}, (_, i) => 'R' + String(i + 1).padStart(2, '0'));   // rate/R01.mp4 ... (all verified shortlist choruses)
 const ITEMS = [
  ['typical', 'این قطعه چقدر شبیه «یک موزیک‌ویدئوی معمولی کی‌پاپ» است؟', 'اصلاً شبیه نیست', 'کاملاً معمولی و آشنا'],
  ['scheme_perf', 'اجرا و کُرئوگرافی (رقص، چیدمان اعضا، رو به دوربین بودن) چقدر قالبی و آشناست؟', 'کاملاً متفاوت', 'کاملاً قالبی'],
@@ -54,7 +54,7 @@ $('rater').oninput = () => $('go').disabled = !($('rater').value.trim() && R.fam
 let i = 0, cur;
 function show() {
   const c = R.order[i]; cur = {clip: c, plays: 0}; $('hdr').textContent = `قطعه ${i + 1} از ${R.order.length}`;
-  $('v').src = `clips/${c}.mp4`; $('v').onplay = () => cur.plays++; $('note').value = ''; $('next').disabled = true;
+  $('v').src = `rate/${c}.mp4`; $('v').onplay = () => cur.plays++; $('note').value = ''; $('next').disabled = true;
   $('items').innerHTML = ITEMS.map(([k, q, lo, hi]) => `<div class="item"><div>${q}</div><div class="scale" data-k="${k}">${[1,2,3,4,5,6,7].map(v => `<button data-v="${v}">${v}</button>`).join('')}</div><div class="ends"><span>${lo}</span><span>${hi}</span></div></div>`).join('');
   const check = () => $('next').disabled = !(ITEMS.every(([k]) => k in cur) && cur.plays > 0);
   $('items').querySelectorAll('.scale').forEach(el => scale(el, el.dataset.k, cur, check)); $('v').addEventListener('play', check);
