@@ -1,47 +1,80 @@
-# Handoff: K-pop / Adorno PhD thesis (to paste into a new chat)
+# Handoff: K-pop / Adorno PhD thesis (paste into a new chat), updated 2026-10-10
 
-## Who / what
-- Persian-speaking PhD student in sociology; **not a programmer**: give exact click-by-click steps, and paste-ready cells.
-- Thesis: a limited test of Adorno's standardization (culture-industry critique) with K-pop MVs: **visual standardization (InternVideo2 similarity) → gaze convergence (eye tracking)**.
-- Persian writing style guide applies to all thesis text (no kasra, no dashes, minimal guillemets, ZWNJ rules, etc.).
+## Who / how to work
+- Persian-speaking sociology PhD student; **not a programmer**. Give exact click-by-click steps and paste-ready cells. Answer in Persian, **concise**; the user hates wasted tokens and errors and checks everything. Do not pre-test all code just to save tokens, but never claim something works without saying it was untested.
+- Persian thesis style (see `Style_Glossary.docx`): موزیک‌ویدئو (not نماهنگ / ویدیو), ویدئو, شبه‌فردیت‌سازی, section numbers with hyphens (۱-۲-۳), findings numbered یافته ۱ to ۷; no kasra, no dashes, minimal guillemets, ZWNJ rules.
+- **Security:** `clip_key.xlsx` and `rate_key.xlsx` (which clip is high/low) stay private: never uploaded to Cloudflare, never sent to Claude. Interview contact data stay separate from gaze data.
+- Git push to `MHAlimardani94/0001` fails with 403; commits are local only. Always send files directly in the chat.
 
-## Documents (latest versions, made in the previous chat)
-- `Plan_16_PhD_Adorno_Kpop.docx`: overall plan v16 (replaces 15.5; opens with a table of changes).
-- `Chapter1_Introduction_v2.docx`, `Chapter2_Theory_v2.docx`, `Chapter3_Method_v2.docx`.
-- `MV_metadata_105_verified_v2.xlsx`: metadata of the 105 MVs (35 acts, 77 female / 28 male, 2018–2026; web-verified dates).
-- `KIndie_30_reference_corpus.xlsx`: 30 Korean indie MVs (reference corpus, **not yet downloaded**; "low" rows must be checked on YouTube).
-- `Codebook_ContentAnalysis_30MV.xlsx`: codebook for the human coding.
-- Notebooks: `KPOP_Product_Analysis_v2_0_LOCAL.ipynb` (laptop, the one in use) and `KPOP_Product_Analysis_v2_0.ipynb` (Colab).
+## The thesis in one paragraph
+A limited test of Adorno's standardization on **105 official K-pop MVs** (35 acts, 77 female / 28 male, 2018–2026): (1) a **visual standardization index**, InternVideo2-CLIP-S (`OpenGVLab/InternVideo2_CLIP_S`), 8 s windows with a 4 s stride, mean pooling, gender-balanced reference (½ mean similarity to female + ½ to male videos, self excluded, z); "standardization" is an **operational label** (relative centrality in model space) until validated by human coding (V1); (2) **MIR** audio side (librosa); (3) a **Korean indie reference corpus** (33 collected / 30 used, descriptive reference, not a control group); (4) **human content analysis** (validation V1 plus qualitative work); (5) an **online webcam eye-tracking proof of concept** (H1a/H1b).
 
-## Locked design decisions (v16)
-- **Primary index:** InternVideo2-CLIP-S, 8 s windows, 4 s stride (window starts every 4 s up to the end of the video, `ceil(dur/4)` windows), 8 frames, official preprocessing (224, ImageNet mean/std). **Balanced reference**: ½·(mean similarity to female videos) + ½·(mean similarity to male videos), self excluded, then z. Sensitivity versions: raw, within-gender, knn10, window-level.
-- Absolute similarity is not interpreted (narrow cone; Liang et al. 2022); only ranks and z.
-- Gender: two distinct types (between 0.816 < within 0.882 / 0.868); the raw gender gap is a composition artifact (d 1.59 → 0.33 with balanced reference).
-- Human content analysis = **validation** of the index (V1: rho(template conformity, index) ≥ .30), plus qualitative work (pseudo-individualization, gender types). 30 MVs, tertiles × gender, at most 2 per act, coders blind, 8-s segments, Krippendorff alpha ≥ .67.
-- Korean indie: 30 MVs, descriptive calibration only (not pooled with the K-pop corpus).
-- Eye tracking = **proof of concept**: about 10 participants, 8 chorus excerpts of 20 s (about 3 min of viewing); 2 high + 2 low per gender, one per act, matched on luminance / contrast / motion / cuts. Main analysis: within-person high minus low convergence surplus, with CI, judged consistent / inconsistent / indeterminate. No passivity claim.
-- RQ5 (repetition) is now at the product level: visual repetition + audio repetition.
+## Documents (latest; sources are editable text in `docs_src/`, build with `python3 build_docx.py X.txt out.docx`)
+- `Plan_18_PhD_Adorno_Kpop.docx` (revised after the six reviews; changes table at the start).
+- `Chapter1_Introduction_v5.docx`, `Chapter2_Theory_v5.docx`, `Chapter3_Method_v5.docx`, `Chapter4_Product_Findings_v3.docx`.
+- `OSF_Preregistration_v2.docx` (author and university fields still empty; register **before** recruitment).
+- `Coding_Manual_v3.docx` (for coders), `Coding_Protocol_Researcher_v3.docx` (researcher only), `Style_Glossary.docx`.
+- `coding_coder1.xlsx` (user: V01–V18 for V1, plus V31–V35 only to describe the 8 eye-tracking clips), `coding_coder2.xlsx` (second coder: V01–V06 shared with coder 1, plus V19–V30). Both have 4 new Video_level columns: `performers_gender` (1 female only, 2 male only, 3 mixed, 4 no dominant performer), `sexualized_framing` (0/1/2), `typicality_1to5`, `typicality_reason`.
+- Notebooks: `KPOP_Product_Analysis_v2_0_LOCAL.ipynb` (laptop, in use) and the Colab twin; sources in `notebook_src/`.
+- Site: `deliverables/site/index.html` (eye tracker, version **kpop-video-et-1.3**), `rate.html` (human rating page), `save_worker.js` (Cloudflare worker).
+- `eyetracking_selection.xlsx`, `chorus_shortlist.xlsx`, `KIndie_reference_corpus_FINAL.xlsx`, `Codebook_ContentAnalysis_30MV.xlsx`, `Expert_review.xlsx`.
 
-## Pipeline status (laptop: Windows, Miniconda env `kpop`, Python 3.11, CPU)
-- Every evening: `conda activate kpop` → `cd C:\Users\10\KPOP` → `python -m notebook`.
-- Smoke test PASSED (cos with first run 0.9954, window count 46 = 46).
-- **Cell 8 finished: all 105 MVs processed, 0 errors.** Outputs are in `C:\Users\10\KPOP\analysis_v2_0\per_video\kpop\<video>\`: embeddings.npz (window vectors), visual.npz, shots.json, audio.wav + audio.npz, contact_sheet.jpg.
-- **Cell 9 (analysis) failed: `No module named 'matplotlib'`.** Fix: `%pip install matplotlib scipy statsmodels xlsxwriter`, then run cells 1–6 again, the ffmpeg cell, then cell 9.
-- Cell 9 builds, in `analysis_v2_0\tables\`: `kpop_product_analysis.xlsx` (sheets summary, per_video, gender_types, index_vs_features, time_trend, coding_sample_KEY), `coding_sheet_BLIND.xlsx`, `contact_sheets_for_coding\`, `chorus_check.xlsx`, `similarity_matrix_kpop.csv`, and `figures\index_distribution.png`. **These files are the results of the 105**; send them to the new chat.
-- The laptop notebook needs an ffmpeg cell after every restart (imageio-ffmpeg copied to `KPOP\ffmpeg_bin\ffmpeg.exe` and added to PATH).
+## Product-side findings (chapter 4, wording already softened after review)
+- یافته ۱: index not correlated with three simple rival explanations; robust across reference/construction versions (computational robustness only; V1 pending).
+- یافته ۲: female and male groups form two well-separated visual types (raw gap d 1.27 → 0.28 with balanced reference); separation under **leave-one-act-out** pending (cell 11c).
+- یافته ۳: no clear increase of standardization 2018–2026 (not "stable").
+- یافته ۴: index goes with feature typicality (face/framing) but is not reducible to it.
+- یافته ۵: K-pop more homogeneous than the indie reference; a concentrated region, not an exclusive boundary (descriptive). K-pop 2021+ sensitivity pending (cell 11c).
+- یافته ۶: within-product repetition and between-product standardization show no clear correlation (visual and audio): "standardization without repetition".
+- یافته ۷ / audio: indie more homogeneous in sound; K-pop varies sound and standardizes image (pseudo-individualization reading, one of two explanations). Tempo octave-folding check pending (cell 11c).
+- **Three placeholders** in `ch4_new.txt`: «[نتیجه پس از اجرای سلول 11c نوتبوک افزوده می‌شود]» (gender 4-5, indie 2021+ in 4-8, tempo footnote of table 4-7). Fill them from `reviewer_checks.xlsx`, then rebuild chapter 4.
+
+## Eye-tracking design (locked; see OSF v2)
+- 8 chorus excerpts × 20 s, 1080p H.264, EBU R128 −16 LUFS, blind names C1–C8; 2 high + 2 low per gender, one per act; level gap about 2.4 SD; excerpt index vs whole-video index rho = 0.81. Williams Latin square order (row from `/row` on the worker).
+- Outcome named **"audiovisual viewing"** (with sound). H1a: high > low in gaze-convergence surplus (extreme-groups contrast of 8 stimuli, no generalization; Westfall 2014). H1b: survives statistical control (luminance, contrast, motion, cuts; 0.5 s after cuts excluded); not causal; exploratory audio onset-strength control.
+- **Convergence surplus** = NSS of a participant's gaze on the leave-one-out consensus map minus a **person-based shuffled baseline** (same person, 500 random 1 s bins of the other 7 clips, any time position; Tatler 2005, 2007; Dorr 2010). Same-relative-second baseline = sensitivity only. Central bias reported per clip; CC as sensitivity metric (Bylinskii 2019). The user once objected that this "treats clips as the same"; it does not: it is the chance reference. They accepted this.
+- σ = 4° (main, equal to the 4° acceptance), σ = 3° sensitivity for participants with error ≤ 3°; individual maps normalized to sum 1. First second excluded (fixation cross). Accuracy and precision reported separately (px and deg). Split-half reliability ≥ .50 (odd/even and first/second half). Leave-one-participant-out and leave-one-excerpt-out. N target 30 valid (stop at 30 valid or 45 recruited). Conditional interpretation table (OSF 5.8) depends on V1.
+- Technical pilot 3–5 people with `?pilot=1` (flagged, never analyzed): checks sampling rate, frame alignment (requestVideoFrameCallback log), dropped frames, exclusions.
+
+## Cloudflare
+- Study site: `https://phd-kpop-study.m-h-alimardani94.workers.dev` → upload `index.html` + folder `clips/` (C1.mp4 … C8.mp4 only). **Never** upload rate.html, save_worker.js, clip_key.xlsx.
+- Save worker: `https://phd-kpop-save.m-h-alimardani94.workers.dev` (KV bound as `DATA`, secret `READ_KEY`). Endpoints `/row`, `/save`, `/contact`, `/count`, `/all`, `/contacts` (the last three need `?key=READ_KEY`). The worker exists (screenshot); KV/secret configuration **not yet confirmed**: test `/count?key=…`.
+
+## index.html changes in 1.3 (this chat, last step; JS syntax checked, not run in a browser)
+- Clips download in the background as soon as consent is given (during the questions, card and blind-spot tests), up to 3 attempts per clip; the setup page only says «در حال آماده‌سازی…» then «✓ آماده است»; Start stays disabled until clips and camera are ready. Download time saved in `env.preload_ms`.
+- Mobile/tablet detection (separate classic script, so it works even if the tracker library fails): consent is hidden and a page says to open the link on a laptop/desktop with Chrome or Edge, with a copy-link button.
+- Consent page: VPN is not needed; please switch it off.
+- Card page: checkbox «کارت بانکی یا کارت هم‌اندازه در دسترسم نیست». If checked: `geometry.no_card = true`, `px_per_mm = null`, no distance estimate from the blind spot, nominal fallback (96 px/inch, 600 mm) in `px_per_deg_fallback`; degree errors then use the fallback (flag these participants in the analysis).
+- Earlier (1.2): `precision_deg`, frame log, pilot flag, API URL set.
+
+## Qualitative work (unchanged design + review additions)
+- Same 30-video sample. V01–V18 (coder 1) and V19–V30 (coder 2), V01–V06 double-coded for Krippendorff alpha (≥ .67); V31–V35 coded only to describe the eye-tracking clips. Coders blind to scores; 8 s coding unit aligned with every other model window. Coding can run in parallel with gaze collection.
+- Deviant cases: coders give `typicality_1to5` + reason; the researcher later pairs it with the index (high index / non-template, low index / template).
+- Three gender levels kept separate: group gender (metadata), performer gender in frame (`performers_gender`), gendered representation (`sexualized_framing` + free-text `gender_display`).
+- Descriptive comparison of top vs bottom tertile for pseudo-individualization is still required in chapter 4 / qualitative part.
 
 ## Next steps
-1. Fix and run cell 9; review the results (averaging check, gender types, time trend) and write chapter 4 (product findings).
-2. Human coding of the 30 videos (coding_sheet_BLIND), then cell 10 (reliability + V1).
-3. Verify the chorus start times in `chorus_check.xlsx` (by ear).
-4. Download the 30 indie MVs → folder `kindie_30` → cell 11.
-5. Cell 12: excerpt index + selection of the 8 eye-tracking clips. Later, a separate notebook for the gaze data (depends on the device's export format).
-6. Optional: manual check of cuts/faces on 10 videos (precision), and a paragraph for chapter 3.
+**User:**
+1. Notebook: run cells 1–6, 9, 11, 11b, **11c**, **12b** (not 12) with `eyetracking_selection.xlsx` in `analysis_v2_0\tables`. The 1080p versions of the MVs are already downloaded to the usual folder.
+2. Send `reviewer_checks.xlsx` and the 12b output listing.
+3. Open `…save…workers.dev/count?key=READ_KEY` and send the answer.
+4. Upload `index.html` (1.3) + `clips/` to phd-kpop-study.
+5. Pilot with `?pilot=1`, without VPN, 3–5 people, at least one with the no-card option and one on a phone (should be blocked); send the `/all` JSON.
+6. Fill the OSF author/university fields and register before recruitment.
+7. Check Benjamin pp. 19–55 against the user's copy.
+8. Coding: coder 1 uses `coding_coder1.xlsx`; give coder 2 only `coding_coder2.xlsx` + `Coding_Manual_v3.docx`. If old files were already coded, send them so the data can be moved.
 
-## Open items
-- Adorno 1938/2002 page reference in chapter 1 is still `??`.
-- Check the InternVideo2 author order against the paper; NMIXX "Heavy Serenade" and TWICE "Strategy" rows: check the generation labels against the user's original file.
-- Previous GitHub push failed (no access to the repo); all files were delivered directly.
+**Claude, when files arrive:**
+- `reviewer_checks.xlsx` → fill the three ch4 placeholders (leave-one-act-out separability with act-level permutation null; K-pop 2021+ coherence vs indie; folded tempo Mann-Whitney), update یافته ۲ / ۵ / audio wording if needed, rebuild Chapter 4 (and plan rows if a finding changes).
+- 12b output → check durations, names, resolution, loudness.
+- Pilot JSON → effective sampling rate, gaze/frame alignment from `frame_log`, dropped frames, calibration accuracy/precision, preload time, exclusions, no-card fallback. Only technical settings may change after the pilot (dated).
+- After gaze data: write the analysis notebook for H1a/H1b exactly as in OSF v2. After coding: cell 10 (alpha, V1 with CI, per-category alpha).
+
+## Open items / cautions
+- Benjamin page range unverified; Tatler 2005 and Peters DOI not verified (dropped from OSF; ch3 keeps Peters 45(18)). Lee & Kim 2024: second author Kim Jiyoon. Patterson 2025 not found, not cited.
+- Handbook page numbers (Borch & Pardo-Guerra 2025) come from PDF running headers; check against print.
+- Dal Yong Jin (2016) archive was corrupted; needs resending if used.
+- Old notes: chapter 1 section 1-10 was compressed to 6 paragraphs; the full earlier text is in `docs_src/ch1_sec110_full_before_review.txt`.
 
 ## Literature notes to cite in the chapter rewrites
 ### Nie, K. (2025). Machine learning of sound and music for sociological research. In Borch & Pardo-Guerra (Eds.), *Oxford Handbook of the Sociology of Machine Learning*, ch. 10, pp. 173–188.
@@ -110,20 +143,3 @@ For the epistemological chapter: complex realism, metaphor, interdisciplinarity.
   - Lakoff & Johnson 2003; Cohen & Stewart 1995; Crutchfield 1992; Hayles 1999.
   - Wallerstein et al. 1996; Longino 1990; Abbott 1998; Ragin 2000; Raymond Williams 1980.
 
-## Chapter versions (latest)
-- Chapter1_Introduction_v3.docx: section 1.10 expanded (epistemology: metaphor, complexity, interdisciplinarity, inference, validity).
-- Chapter2_Theory_v3.docx:
-  - 2.5 expanded with K-pop literature: culture-industry readings and critiques, production system, platform, MV form, gender types.
-  - New 2.5.4 on the state and nation branding; Iranian audiences moved to 2.5.5.
-  - 2.6.4 and 2.7 expanded from Seeing into Screens, Hessels et al. (2025), Duchowski and the Neuromethods volume.
-- Chapter3_Method_v3.docx:
-  - 3-4 rewritten for MIR: Adorno constructs mapped to indicators, audio standardization index, pseudo-individualization, typicality, PCA dimensions, indie comparison.
-  - 3-9 revised from the eye-tracking literature: raw-sample analysis, 2° kernel sensitivity, 4 data-quality components, drift check, cuts sensitivity, recruit about 12, jackknife, ceiling adequacy check.
-  - McLevey (2022) added in 3-1-3, 3-3-1, 3-6-1, 3-10 and 3-12.
-- Sources live as editable text in docs_src/ch*_new.txt; build with `python3 build_docx.py ch2_new.txt out.docx`.
-- Dal Yong Jin (2016), *New Korean Wave*: the archive was corrupted and needs to be resent.
-
-## Decisions (human coding, latest)
-- The first coder's 4 videos (V01–V04) were discarded: the codes look rule-derived from contact sheets or AI (song-map boundaries all multiples of 8 s; memos asking for "human listening review"). The plan is still 2 coders and 30 videos: training on T1–T3 first, then the main coding.
-- **Must do in chapter 4 / the qualitative part:** a descriptive comparison of the two ends of the index (top vs bottom tertile) for pseudo-individualization, in addition to the near-pair matrix.
-- Chorus verification only for a 12-video shortlist (`chorus_shortlist.xlsx`: 3 high + 3 low per gender, one per act). Cell 12 reads this file if it is in `tables/`. The eye-tracking selection is 8 excerpts × 20 s.
