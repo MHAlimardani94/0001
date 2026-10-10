@@ -42,8 +42,16 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <body>
 <div class="wrap" id="page">
 
+<div class="card hidden" id="pMobile">
+<h2>لطفاً با لپ‌تاپ یا رایانه‌ی رومیزی باز کنید</h2>
+<p>این پژوهش با <b>موبایل یا تبلت اجرا نمی‌شود</b>، چون ردیابی نگاه به صفحه‌ی بزرگ و وبکم ثابت نیاز دارد.</p>
+<p>لطفاً همین لینک را روی <b>لپ‌تاپ یا رایانه‌ی رومیزی</b> با مرورگر <b>Chrome یا Edge</b> باز کنید.</p>
+<button id="bCopy" class="sec">کپی لینک</button> <span id="copyTxt" class="muted"></span>
+</div>
+
 <div class="card" id="pConsent">
 <h1>پژوهش «تماشای موزیک‌ویدئوهای کی‌پاپ»</h1>
+<p><b>به فیلترشکن (VPN) نیازی نیست</b>؛ اگر روشن است، لطفاً خاموشش کنید تا ویدئوها سریع‌تر و بی‌وقفه بارگیری شوند.</p>
 <p>این پژوهش بخشی از یک رساله‌ی دکتری جامعه‌شناسی است و بررسی می‌کند بینندگان هنگام تماشای موزیک‌ویدئو به کجای تصویر نگاه می‌کنند. شرکت شما حدود <b>۱۲ دقیقه</b> طول می‌کشد.</p>
 <ul>
 <li>شما <b>۸ قطعه‌ی ۲۰ ثانیه‌ای</b> از موزیک‌ویدئوهای کی‌پاپ را با صدا می‌بینید و پس از هر قطعه یک جمله‌ی کوتاه می‌نویسید و به چند پرسش کوتاه پاسخ می‌دهید.</li>
@@ -78,7 +86,7 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <p>یک کارت بانکی (یا هر کارت هم‌اندازه) را روی صفحه بگذارید و با لغزنده، اندازه‌ی مستطیل خاکستری را دقیقاً هم‌اندازه‌ی کارت کنید.</p>
 <div id="card"></div>
 <input type="range" id="cardR" min="150" max="700" value="300">
-<p class="muted">اگر کارت در دسترس ندارید، تقریبی تنظیم کنید.</p>
+<label class="chk"><input type="checkbox" id="noCard"> کارت بانکی یا کارت هم‌اندازه در دسترسم نیست.</label>
 <button id="bCard">تأیید اندازه</button>
 </div>
 
@@ -93,15 +101,14 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 
 <div class="card hidden" id="pSetup">
 <h2>آماده‌سازی</h2>
-<p>۱. ویدئوها بارگیری می‌شوند تا هنگام پخش قطع نشوند.</p>
-<div class="bar"><div id="dlBar"></div></div><p class="muted" id="dlTxt">در حال بارگیری…</p>
-<p>۲. هدفون را بگذارید و صدا را تنظیم کنید.</p>
+<p>۱. هدفون را بگذارید و صدا را تنظیم کنید.</p>
 <button id="bTone" class="sec">پخش صدای آزمایشی</button> <span class="muted">صدا را در سطحی راحت تنظیم کنید و تا پایان تغییر ندهید.</span>
-<p>۳. اجازه‌ی دسترسی به دوربین را بدهید. صورت شما باید کامل و روشن در تصویر کوچک پایین صفحه دیده شود.</p>
+<p>۲. اجازه‌ی دسترسی به دوربین را بدهید. صورت شما باید کامل و روشن در تصویر کوچک پایین صفحه دیده شود.</p>
 <button id="bCam" class="sec">روشن کردن دوربین</button> <span id="camTxt" class="muted"></span>
-<p>۴. صفحه تمام‌صفحه می‌شود و ابتدا به چند نقطه‌ی آبی و زرد نگاه می‌کنید (حدود یک دقیقه). <b>سر خود را تا حد ممکن ثابت نگه دارید.</b></p>
-<p>۵. قبل از هر قطعه یک علامت <b>+</b> وسط صفحه می‌آید: به آن نگاه کنید. بعد قطعه را <b>همان‌طور که معمولاً موزیک‌ویدئو تماشا می‌کنید</b> ببینید. بعد از هر قطعه از شما خواسته می‌شود <b>در یک جمله‌ی کوتاه</b> بنویسید این قطعه درباره‌ی چه بود یا چه چیزی در آن به چشمتان آمد.</p>
+<p>۳. صفحه تمام‌صفحه می‌شود و ابتدا به چند نقطه‌ی آبی و زرد نگاه می‌کنید (حدود یک دقیقه). <b>سر خود را تا حد ممکن ثابت نگه دارید.</b></p>
+<p>۴. قبل از هر قطعه یک علامت <b>+</b> وسط صفحه می‌آید: به آن نگاه کنید. بعد قطعه را <b>همان‌طور که معمولاً موزیک‌ویدئو تماشا می‌کنید</b> ببینید. بعد از هر قطعه از شما خواسته می‌شود <b>در یک جمله‌ی کوتاه</b> بنویسید این قطعه درباره‌ی چه بود یا چه چیزی در آن به چشمتان آمد.</p>
 <p class="err" id="setupErr"></p>
+<p class="muted" id="dlTxt">در حال آماده‌سازی…</p>
 <button id="bStart" disabled>شروع</button>
 </div>
 
@@ -133,13 +140,27 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 </div>
 <video id="cam" autoplay muted playsinline></video>
 
+<script>
+(function () {
+  const ua = navigator.userAgent, ud = navigator.userAgentData;
+  const mob = (ud && ud.mobile) || /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(ua)
+    || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)              // iPadOS reports a desktop UA
+    || (matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches);
+  window.IS_MOBILE = !!mob;
+  if (mob) {
+    document.getElementById('pConsent').classList.add('hidden');
+    document.getElementById('pMobile').classList.remove('hidden');
+    document.getElementById('bCopy').onclick = () => navigator.clipboard.writeText(location.href.split('?')[0]).then(() => document.getElementById('copyTxt').textContent = '✓ کپی شد');
+  }
+})();
+</script>
 <script type="module">
 import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from 'https://esm.sh/@realeye-io/webcam-eyetracker-light-open@1.1.0?bundle';
 
 // ===== settings =====
 const API = 'https://phd-kpop-save.m-h-alimardani94.workers.dev';   // address of the save worker (no trailing slash)
 const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8'];        // clips/C1.mp4 ...; levels are in the private key file only
-const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.2';
+const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.3';
 // Williams-design balanced Latin square for 8 conditions (first-order carry-over balanced)
 const WILLIAMS = [0, 1, 7, 2, 6, 3, 5, 4];
 const LATIN = Array.from({length: 8}, (_, r) => WILLIAMS.map(c => (c + r) % 8));
@@ -156,17 +177,22 @@ const show = (hide, showId) => { $(hide).classList.add('hidden'); $(showId).clas
 // ===== consent / info =====
 const upd = () => $('bConsent').disabled = !($('c1').checked && $('c2').checked);
 $('c1').onchange = upd; $('c2').onchange = upd;
-$('bConsent').onclick = () => show('pConsent', 'pInfo');
+$('bConsent').onclick = () => { show('pConsent', 'pInfo'); preload(); };   // clips download in the background during the questions and screen tests
 $('bInfo').onclick = () => {
   const fan = document.querySelector('input[name=fan]:checked');
   if (!$('age').value || +$('age').value < 18 || !$('gender').value || !$('vision').value || $('kfreq').value === '' || !fan) { $('infoErr').textContent = 'لطفاً همه‌ی موارد (به‌جز کد معرف) را پر کنید.'; return; }
   D.info = {age: +$('age').value, gender: $('gender').value, vision: $('vision').value, kpop_freq: +$('kfreq').value, fan: +fan.value, ref: $('ref').value.trim()};
-  show('pInfo', 'pCard'); preload();
+  show('pInfo', 'pCard');
 };
 
 // ===== virtual chinrest (Li et al., 2020): card -> px/mm ; blind spot -> viewing distance =====
 $('cardR').oninput = () => { const w = +$('cardR').value; $('card').style.width = w + 'px'; $('card').style.height = (w * 53.98 / 85.6) + 'px'; };
-$('bCard').onclick = () => { D.geometry.px_per_mm = +$('cardR').value / 85.6; show('pCard', 'pBS'); };
+$('noCard').onchange = () => { const n = $('noCard').checked; $('cardR').disabled = n; $('card').style.opacity = n ? .3 : 1; };
+$('bCard').onclick = () => {
+  D.geometry.no_card = $('noCard').checked;
+  D.geometry.px_per_mm = D.geometry.no_card ? null : +$('cardR').value / 85.6;   // no card -> no screen-size estimate; analysis uses the fallback
+  show('pCard', 'pBS');
+};
 $('bBS').onclick = async () => {
   $('bBS').disabled = true;
   const box = $('bs'), W = box.clientWidth, sqX = W - 60; $('bsSq').style.left = sqX + 'px';
@@ -180,17 +206,18 @@ $('bBS').onclick = async () => {
     if (stop) dists.push((sqX - x) + 15); // centre-to-centre distance in px
     await sleep(500);
   }
-  if (dists.length >= 3) {
+  D.geometry.blindspot_px = dists;
+  if (dists.length >= 3 && D.geometry.px_per_mm) {
     const pxmm = D.geometry.px_per_mm, dmm = med(dists) / pxmm;
-    D.geometry.blindspot_px = dists; D.geometry.view_dist_mm = dmm / Math.tan(13.5 * Math.PI / 180);
+    D.geometry.view_dist_mm = dmm / Math.tan(13.5 * Math.PI / 180);
     D.geometry.px_per_deg = pxmm * D.geometry.view_dist_mm * Math.tan(Math.PI / 180);
   }
   // plausibility: screen width 250-700 mm and viewing distance 350-1000 mm; otherwise fall back to nominal values
-  const scrW = screen.width / D.geometry.px_per_mm;
-  D.geometry.card_plausible = scrW >= 250 && scrW <= 700;
+  const scrW = D.geometry.px_per_mm ? screen.width / D.geometry.px_per_mm : null;
+  D.geometry.card_plausible = !!scrW && scrW >= 250 && scrW <= 700;
   D.geometry.dist_plausible = !!D.geometry.view_dist_mm && D.geometry.view_dist_mm >= 350 && D.geometry.view_dist_mm <= 1000;
   if (!D.geometry.card_plausible || !D.geometry.dist_plausible) {
-    const pxmm = D.geometry.card_plausible ? D.geometry.px_per_mm : 96 / 25.4 / devicePixelRatio * devicePixelRatio;
+    const pxmm = D.geometry.card_plausible ? D.geometry.px_per_mm : 96 / 25.4;
     const dist = D.geometry.dist_plausible ? D.geometry.view_dist_mm : 600;
     D.geometry.px_per_deg_fallback = pxmm * dist * Math.tan(Math.PI / 180);
   }
@@ -200,15 +227,17 @@ $('bBS').onclick = async () => {
 
 // ===== preload clips as blobs (no buffering during playback) =====
 async function preload() {
-  let done = 0;
+  if (preload.started) return; preload.started = true;
+  const t0 = now();
   try {
     for (const c of CLIPS) {
-      const r = await fetch(`clips/${c}.mp4`); if (!r.ok) throw new Error(c + ' ' + r.status);
-      blobs[c] = URL.createObjectURL(await r.blob()); done++;
-      $('dlBar').style.width = (100 * done / CLIPS.length) + '%'; $('dlTxt').textContent = `${done} از ${CLIPS.length} قطعه بارگیری شد`;
+      for (let k = 1; !blobs[c]; k++) {   // up to 3 attempts per clip
+        try { const r = await fetch(`clips/${c}.mp4`); if (!r.ok) throw new Error(c + ' ' + r.status); blobs[c] = URL.createObjectURL(await r.blob()); }
+        catch (e) { D.errors.push('preload ' + k + ': ' + e); if (k >= 3) throw e; await sleep(2000 * k); }
+      }
     }
-    $('dlTxt').textContent = '✓ همه‌ی قطعه‌ها آماده‌اند'; ready();
-  } catch (e) { $('setupErr').textContent = 'بارگیری ویدئوها ناموفق بود. اتصال اینترنت را بررسی و صفحه را دوباره باز کنید.'; D.errors.push(String(e)); }
+    D.env.preload_ms = now() - t0; $('dlTxt').textContent = '✓ آماده است'; ready();
+  } catch (e) { $('dlTxt').textContent = ''; $('setupErr').textContent = 'آماده‌سازی ناموفق بود. اتصال اینترنت را بررسی و صفحه را دوباره باز کنید.'; D.errors.push(String(e)); }
 }
 $('bTone').onclick = () => { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 440; g.gain.value = .15; o.connect(g).connect(a.destination); o.start(); setTimeout(() => { o.stop(); a.close(); }, 1200); D.env.tone_played = true; };
 let camOK = false;
@@ -257,7 +286,7 @@ async function validate(label, pts) {
     if (g.length) { const gx = med(g.map(p => p.x)), gy = med(g.map(p => p.y)); out.push({tx: pts[i].x, ty: pts[i].y, gx, gy, err: Math.hypot(gx - pts[i].x, gy - pts[i].y), sd: Math.hypot(Math.sqrt(avg(g.map(p => (p.x - gx) ** 2))), Math.sqrt(avg(g.map(p => (p.y - gy) ** 2)))), n: g.length}); }
   }
   hideDot();
-  const e = out.map(o => o.err), ppd = D.geometry.px_per_deg;
+  const e = out.map(o => o.err), ppd = D.geometry.px_per_deg || D.geometry.px_per_deg_fallback;   // fallback = nominal geometry (flagged in analysis)
   const v = {label, t: now(), points: out, mean_err_px: avg(e), median_err_px: med(e), max_err_px: e.length ? Math.max(...e) : null,
              mean_err_x_px: avg(out.map(o => Math.abs(o.gx - o.tx))), mean_err_y_px: avg(out.map(o => Math.abs(o.gy - o.ty))),
              offset_x: avg(out.map(o => o.gx - o.tx)), offset_y: avg(out.map(o => o.gy - o.ty)), precision_px: avg(out.map(o => o.sd))};
