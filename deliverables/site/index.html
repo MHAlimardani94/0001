@@ -29,6 +29,7 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 #stim{width:100vw;height:100vh;object-fit:contain;background:#000;display:none}
 #cross{position:absolute;color:#fff;font-size:48px;font-weight:300;display:none;transform:translate(-50%,-50%);left:50%;top:50%;line-height:1}
 #dot{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;display:none}
+#gate{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 12%;text-align:center;color:#e2e8f0;font-size:20px;line-height:2}#gate b{color:#fff}
 #stageMsg{position:absolute;top:26px;left:8%;right:8%;text-align:center;color:#e2e8f0;font-size:19px;line-height:1.9}
 #rate{position:absolute;inset:0;background:#0b0f14;color:#e5e7eb;display:none;align-items:center;justify-content:center;overflow:auto}
 #rate .box{background:#151b23;border:1px solid #2b3440;border-radius:16px;padding:24px;max-width:600px;width:94%;font-size:17px}
@@ -59,7 +60,8 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <li>برخی قطعه‌ها نور و تدوین سریع دارند. اگر سابقه‌ی صرع یا حساسیت به نور چشمک‌زن دارید، لطفاً شرکت نکنید.</li>
 <li>شرکت داوطلبانه است و هر زمان می‌توانید بدون هیچ پیامدی صفحه را ببندید.</li>
 </ul>
-<p class="muted">برای اجرای درست: <b>لپ‌تاپ یا رایانه‌ی رومیزی</b> (نه موبایل)، مرورگر <b>Chrome یا Edge</b>، اتاقی روشن با نور از روبه‌رو (نه پشت سر)، و <b>هدفون</b>. اگر عینک دارید مشکلی نیست، ولی بازتاب نور روی شیشه را کم کنید.</p>
+<p class="muted">برای اجرای درست: <b>لپ‌تاپ یا رایانه‌ی رومیزی</b> (نه موبایل)، مرورگر <b>Chrome یا Edge</b>، اتاقی روشن با نور از روبه‌رو (نه پشت سر)، و <b>هدفون</b>. </p>
+<p><b>عینک:</b> ردیابی نگاه با عینک طبی دقیق کار نمی‌کند. اگر <b>بدون عینک</b> صفحه‌ی لپ‌تاپ را واضح می‌بینید، لطفاً هنگام آزمایش عینک را بردارید (لنز طبی اشکالی ندارد). اگر بدون عینک صفحه را تار می‌بینید، متأسفانه امکان شرکت ندارید.</p>
 <label class="chk"><input type="checkbox" id="c1"> ۱۸ سال یا بیشتر دارم.</label>
 <label class="chk"><input type="checkbox" id="c2"> توضیحات بالا را خواندم و با شرکت در پژوهش موافقم.</label>
 <div style="margin-top:14px"><button id="bConsent" disabled>ادامه</button></div>
@@ -69,7 +71,7 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <h2>چند پرسش کوتاه</h2>
 <label>سن</label><input id="age" type="number" min="18" max="90">
 <label>جنسیت</label><select id="gender"><option value="">—</option><option>زن</option><option>مرد</option><option>ترجیح می‌دهم نگویم</option></select>
-<label>بینایی</label><select id="vision"><option value="">—</option><option value="normal">طبیعی، بدون عینک</option><option value="glasses">با عینک</option><option value="lens">با لنز</option><option value="impaired">مشکل بینایی اصلاح‌نشده</option></select>
+<label>بینایی</label><select id="vision"><option value="">—</option><option value="normal">بینایی طبیعی دارم</option><option value="weak_clear">چشمم ضعیف است، ولی بدون عینک صفحه را واضح می‌بینم</option><option value="lens">با لنز طبی صفحه را واضح می‌بینم</option><option value="blurry">بدون عینک صفحه را تار و ناواضح می‌بینم</option></select>
 <label>چقدر کی‌پاپ گوش می‌دهید یا تماشا می‌کنید؟</label>
 <select id="kfreq"><option value="">—</option><option value="0">هرگز</option><option value="1">به‌ندرت</option><option value="2">گاهی (چند بار در ماه)</option><option value="3">زیاد (چند بار در هفته)</option><option value="4">تقریباً هر روز</option></select>
 <label>تا چه اندازه خودتان را هوادار کی‌پاپ می‌دانید؟</label>
@@ -106,7 +108,7 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <button id="bTone" class="sec">پخش صدای آزمایشی</button> <span class="muted">صدا را در سطحی راحت تنظیم کنید و تا پایان تغییر ندهید.</span>
 <p>۲. اجازه‌ی دسترسی به دوربین را بدهید. صورت شما باید کامل و روشن در تصویر کوچک پایین صفحه دیده شود.</p>
 <button id="bCam" class="sec">روشن کردن دوربین</button> <span id="camTxt" class="muted"></span>
-<p>۳. صفحه تمام‌صفحه می‌شود و ابتدا به چند نقطه‌ی آبی و زرد نگاه می‌کنید (حدود یک دقیقه). <b>سر خود را تا حد ممکن ثابت نگه دارید.</b></p>
+<p>۳. صفحه تمام‌صفحه می‌شود و ابتدا کالیبراسیون انجام می‌شود: به چند نقطه‌ی آبی و بعد سه نقطه‌ی قرمز نگاه می‌کنید (حدود یک دقیقه). <b>سر خود را تا حد ممکن ثابت نگه دارید.</b></p>
 <p>۴. قبل از هر قطعه یک علامت <b>+</b> وسط صفحه می‌آید: به آن نگاه کنید. بعد قطعه را <b>همان‌طور که معمولاً موزیک‌ویدئو تماشا می‌کنید</b> ببینید. بعد از هر قطعه از شما خواسته می‌شود <b>در یک جمله‌ی کوتاه</b> بنویسید این قطعه درباره‌ی چه بود یا چه چیزی در آن به چشمتان آمد.</p>
 <p class="err" id="setupErr"></p>
 <p class="muted" id="dlTxt">در حال آماده‌سازی…</p>
@@ -124,7 +126,7 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <div class="card hidden" id="pThanks"><h2>سپاس از شرکت شما 🌷</h2><p id="thanksTxt"></p></div>
 </div>
 
-<div id="stage"><div id="stageMsg"></div><video id="stim" playsinline preload="auto"></video><div id="cross">+</div><div id="dot"></div>
+<div id="stage"><div id="stageMsg"></div><div id="gate"><div id="gateTxt"></div><button id="gateBtn">ادامه</button></div><video id="stim" playsinline preload="auto"></video><div id="cross">+</div><div id="dot"></div>
 <div id="rate"><div class="box">
 <div>در یک جمله‌ی کوتاه: این قطعه درباره‌ی چه بود، یا چه چیزی در آن به چشمتان آمد؟</div>
 <textarea id="sent" maxlength="300"></textarea>
@@ -159,7 +161,7 @@ import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from '
 // ===== settings =====
 const API = 'https://phd-kpop-save.m-h-alimardani94.workers.dev';   // address of the save worker (no trailing slash)
 const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8'];        // clips/C1.mp4 ...; levels are in the private key file only
-const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.3';
+const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.4';
 // Williams-design balanced Latin square for 8 conditions (first-order carry-over balanced)
 const WILLIAMS = [0, 1, 7, 2, 6, 3, 5, 4];
 const LATIN = Array.from({length: 8}, (_, r) => WILLIAMS.map(c => (c + r) % 8));
@@ -180,6 +182,7 @@ $('bConsent').onclick = () => { show('pConsent', 'pInfo'); preload(); };   // cl
 $('bInfo').onclick = () => {
   const fan = document.querySelector('input[name=fan]:checked');
   if (!$('age').value || +$('age').value < 18 || !$('gender').value || !$('vision').value || $('kfreq').value === '' || !fan) { $('infoErr').textContent = 'لطفاً همه‌ی موارد (به‌جز کد معرف) را پر کنید.'; return; }
+  if ($('vision').value === 'blurry') { D.screened_out = 'vision'; $('pInfo').classList.add('hidden'); $('pThanks').classList.remove('hidden'); $('thanksTxt').textContent = 'از وقتی که گذاشتید سپاسگزاریم. چون ردیابی نگاه با عینک دقیق کار نمی‌کند و بدون عینک صفحه را واضح نمی‌بینید، این آزمایش برای شما مناسب نیست.'; return; }
   D.info = {age: +$('age').value, gender: $('gender').value, vision: $('vision').value, kpop_freq: +$('kfreq').value, fan: +fan.value, ref: $('ref').value.trim()};
   show('pInfo', 'pCard');
 };
@@ -268,6 +271,25 @@ function predict() { try { const g = tracker.predict($('cam')); return g && Numb
 function showDot(p, color) { const d = $('dot'); d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; d.style.background = color; d.style.boxShadow = `0 0 0 6px ${color}33,0 0 26px ${color}`; d.style.display = 'block'; }
 const hideDot = () => $('dot').style.display = 'none';
 
+function gate(html, btn = 'ادامه') {
+  return new Promise(res => { hideDot(); $('stageMsg').textContent = ''; $('gateTxt').innerHTML = html; $('gateBtn').textContent = btn; $('gate').style.display = 'flex';
+    $('gateBtn').onclick = () => { $('gate').style.display = 'none'; res(); }; });
+}
+const faDigits = t => String(t).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+// fit the tracker; samples where the face was not found are dropped and the fit repeated (fails if more than 20% are lost)
+function fitTracker(samples) {
+  let used = samples.slice();
+  for (let k = 0; k < 4; k++) {
+    try { tracker.calibrate(used); return {ok: true, dropped: samples.length - used.length}; }
+    catch (e) {
+      const m = faDigits(e.message || e).match(/indices\s*:?\s*([\d,\s]+)/i);
+      if (!m) return {ok: false, err: String(e)};
+      const bad = new Set(m[1].split(/[,\s]+/).filter(Boolean).map(Number)); used = used.filter((_, i) => !bad.has(i));
+      if (used.length < 0.8 * samples.length) return {ok: false, err: 'face lost in too many samples', dropped: samples.length - used.length};
+    }
+  }
+  return {ok: false, err: 'fit failed'};
+}
 async function calibrate(pass) {
   const pts = getCalibrationPointsInPixels(getRecommendedPattern(), innerWidth, innerHeight), samples = [];
   for (let i = 0; i < pts.length; i++) {
@@ -275,12 +297,30 @@ async function calibrate(pass) {
     for (let k = 0; k < 5; k++) { const im = snap(); if (im) samples.push({image: im, gazeX: pts[i].x, gazeY: pts[i].y}); await sleep(70); }
   }
   hideDot(); $('stageMsg').textContent = 'لحظه‌ای صبر کنید…'; await sleep(50);
-  tracker.calibrate(samples); D.calibration.push({pass, t: now(), n_samples: samples.length, n_points: pts.length}); return pts;
+  const fit = fitTracker(samples); D.calibration.push({pass, t: now(), n_samples: samples.length, n_points: pts.length, ...fit}); pts.ok = fit.ok; return pts;
 }
-async function validate(label, pts) {
+// quick check: 3 red points at random positions; passes if mean error <= 4 deg (or 200 px without geometry)
+async function check(label) {
+  const W = innerWidth, H = innerHeight, rp = Array.from({length: 3}, () => ({x: Math.round(W * (0.12 + 0.76 * Math.random())), y: Math.round(H * (0.15 + 0.7 * Math.random()))}));
+  const v = await validate(label, rp, '#ef4444', 'حالا به نقطه‌ی قرمز نگاه کنید');
+  const lim = v.mean_err_deg != null ? v.mean_err_deg <= 4 : v.mean_err_px <= 200;
+  v.passed = v.points.length === 3 && lim; return v;
+}
+// calibration loop: instructions -> blue points -> red check; back to blue points with an explanation if it fails (3 tries)
+async function calibrateUntilOK(tag) {
+  for (let a = 1; a <= 3; a++) {
+    const pts = await calibrate(tag + '_' + a);
+    let why = '';
+    if (!pts.ok) why = 'در بخشی از نقطه‌ها صورت شما در تصویر دوربین دیده نشد.';
+    else { const v = await check(tag + '_check_' + a); if (v.passed) return {pts, v}; why = 'نگاه شما هنوز با دقت کافی روی نقطه‌ها تشخیص داده نمی‌شود.'; }
+    if (a < 3) await gate(`<b>کالیبراسیون دقیق نشد.</b><br>${why}<br>لطفاً: صورت را روشن و کامل جلوی دوربین نگه دارید، عینک را بردارید، سر را ثابت نگه دارید و فقط چشم‌ها را به سمت نقطه ببرید.<br>دوباره به نقطه‌های آبی نگاه می‌کنیم.`, 'تکرار کالیبراسیون');
+  }
+  return null;
+}
+async function validate(label, pts, color = '#fbbf24', msg = 'به نقطه‌ی زرد نگاه کنید') {
   const out = [];
   for (let i = 0; i < pts.length; i++) {
-    $('stageMsg').textContent = `به نقطه‌ی زرد نگاه کنید (${i + 1} از ${pts.length})`; showDot(pts[i], '#fbbf24'); await sleep(800);
+    $('stageMsg').textContent = `${msg} (${i + 1} از ${pts.length})`; showDot(pts[i], color); await sleep(800);
     const g = []; for (let k = 0; k < 6; k++) { const p = predict(); if (p) g.push(p); await sleep(60); }
     if (g.length) { const gx = med(g.map(p => p.x)), gy = med(g.map(p => p.y)); out.push({tx: pts[i].x, ty: pts[i].y, gx, gy, err: Math.hypot(gx - pts[i].x, gy - pts[i].y), sd: Math.hypot(Math.sqrt(avg(g.map(p => (p.x - gx) ** 2))), Math.sqrt(avg(g.map(p => (p.y - gy) ** 2)))), n: g.length}); }
   }
@@ -351,19 +391,24 @@ $('bStart').onclick = async () => {
     await document.documentElement.requestFullscreen?.(); await sleep(400);
     $('page').style.display = 'none'; $('stage').style.display = 'flex'; document.body.style.overflow = 'hidden';
     D.env = {...D.env, screen_w: screen.width, screen_h: screen.height, inner_w: innerWidth, inner_h: innerHeight, dpr: devicePixelRatio, ua: navigator.userAgent};
-    let pts = await calibrate(1); const vp = pick(pts, [0, 2, 4, 6, 8, 10, 12, 14, 16]);
-    let v1 = await validate('post_calibration', vp);
-    if (v1.mean_err_px > 200) { $('stageMsg').textContent = 'یک بار دیگر نقاط را دنبال کنید تا دقت بهتر شود.'; await sleep(1500); pts = await calibrate(2); v1 = await validate('post_calibration_2', vp); }
-    $('stageMsg').textContent = 'حالا قطعه‌ها شروع می‌شوند. قبل از هر قطعه به علامت + نگاه کنید.'; await sleep(3000);
+    await gate('<b>کالیبراسیون (حدود یک دقیقه)</b><br>اگر عینک دارید، آن را بردارید. صورت شما باید روشن و کامل جلوی دوربین باشد.<br>در صفحه‌ی بعد <b>نقطه‌های آبی</b> یکی‌یکی در جاهای مختلف صفحه ظاهر می‌شوند: به هر نقطه نگاه کنید تا ناپدید شود.<br><b>سر را ثابت نگه دارید</b> و فقط چشم‌ها را حرکت دهید.<br>پس از آن چند <b>نقطه‌ی قرمز</b> برای آزمون دقت می‌آید؛ به آن‌ها هم نگاه کنید.', 'آماده‌ام');
+    let cal = await calibrateUntilOK('cal');
+    if (!cal) { D.screened_out = 'calibration'; await gate('متأسفانه با این دوربین و نور، ردیابی نگاه به دقت لازم نرسید. از وقتی که گذاشتید بسیار سپاسگزاریم.', 'پایان'); throw new Error('calibration failed 3 times'); }
+    let pts = cal.pts, v1 = cal.v; const vp = pick(pts, [0, 2, 4, 6, 8, 10, 12, 14, 16]);
+    await gate('کالیبراسیون انجام شد ✓<br>حالا قطعه‌ها شروع می‌شوند. قبل از هر قطعه یک علامت <b>+</b> وسط صفحه می‌آید: به آن نگاه کنید. بعد قطعه را همان‌طور که معمولاً موزیک‌ویدئو تماشا می‌کنید ببینید.', 'شروع قطعه‌ها');
     for (let i = 0; i < order.length; i++) {
       if (i === 4) {
         const vm = await validate('mid_session', pick(pts, [0, 4, 8, 12, 16]));
-        if (vm.mean_err_px > Math.max(200, 1.5 * v1.mean_err_px)) { $('stageMsg').textContent = 'برای حفظ دقت، یک بار دیگر نقاط را دنبال کنید.'; await sleep(1500); pts = await calibrate(3); v1 = await validate('post_recalibration', vp); }
+        if (vm.mean_err_px > Math.max(200, 1.5 * v1.mean_err_px)) {
+          await gate('برای حفظ دقت، یک بار دیگر نقطه‌های آبی و قرمز را دنبال کنید. سر را ثابت نگه دارید.', 'آماده‌ام');
+          const rc = await calibrateUntilOK('recal'); if (rc) { pts = rc.pts; v1 = rc.v; } else D.recal_failed = true;
+          await gate('ادامه‌ی قطعه‌ها.', 'ادامه');
+        }
       }
       await trial(order[i], i);
     }
     await validate('end_session', vp);
-  } catch (e) { D.errors.push('run: ' + (e && e.stack || e)); const m = document.createElement('p'); m.className = 'err'; m.textContent = 'خطای فنی: ' + e + ' (لطفاً این پیام را به پژوهشگر بفرستید)'; $('pEnd').prepend(m); }
+  } catch (e) { D.errors.push('run: ' + (e && e.stack || e)); if (D.screened_out !== 'calibration') { const m = document.createElement('p'); m.className = 'err'; m.textContent = 'خطای فنی: ' + e + ' (لطفاً این پیام را به پژوهشگر بفرستید)'; $('pEnd').prepend(m); } }
   document.exitFullscreen?.().catch(() => {}); $('stage').style.display = 'none'; $('page').style.display = 'block'; document.body.style.overflow = '';
   $('pSetup').classList.add('hidden'); $('pEnd').classList.remove('hidden');
   const st = $('cam').srcObject; st && st.getTracks().forEach(t => t.stop()); $('cam').style.display = 'none';
