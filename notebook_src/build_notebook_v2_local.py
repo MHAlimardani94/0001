@@ -1220,7 +1220,7 @@ print('total MB:', KEY.size_mb.sum(), '| upload folder:', web / 'clips', '| keep
 
 md("""
 ### ۱۲d) چهار قطعه‌ی ایندی (C9 تا C12) و شاخص هر ۱۲ قطعه
-فایل `indie_chorus.xlsx` (با ستون `use` = 1 برای چهار ویدئوی انتخاب‌شده و `chorus_start_verified` پر) باید در `analysis_v2_0\\tables` باشد و نسخه‌ی 1080 همان ویدئوها در پوشه‌ی `1080` داخل پوشه‌ی ایندی. پیش از این سلول، سلول‌های ۱ تا ۶، ۹ و ۱۱ اجرا شوند. سلول ۱۲ را اجرا نکنید.
+فایل `indie_chorus.xlsx` (با ستون `use` = 1 برای چهار ویدئوی انتخاب‌شده و `chorus_start_verified` پر) باید در `analysis_v2_0\\tables` باشد و نسخه‌ی 1080 همان ویدئوها در پوشه‌ی `1080` داخل پوشه‌ی ایندی. پیش از این سلول، سلول‌های ۱ تا ۶، سلول ffmpeg و سلول ۹ اجرا شوند (سلول ۱۱ لازم نیست). سلول ۱۲ را اجرا نکنید.
 """)
 code(r"""
 # 12d) indie excerpts C9-C12 (cut from the 1080p copies) + excerpt index of all 12 eye-tracking clips on one scale
@@ -1238,6 +1238,7 @@ def ex_feat(R, x, c):
     inf = (v['t_frame'] >= c) & (v['t_frame'] < c + EXC); inm = (v['t_motion'] >= c) & (v['t_motion'] < c + EXC)
     return dict(ex_luminance=v['luminance'][inf].mean(), ex_contrast=v['contrast'][inf].mean(), ex_motion=v['motion'][inm].mean(),
                 ex_cuts_per_min=60 * sum(1 for s, e in sh if c < s < c + EXC) / EXC, ex_closeup_share=float((v['max_face_area'][inf] >= 0.05).mean()))
+I = load_corpus('kindie')   # indie windows already extracted by cell 11 (only loads files, no recomputation)
 _mu, _sd = T['index_balanced'].mean(), T['index_balanced'].std()
 def ex_index(vec, own=None):   # balanced similarity of an excerpt to the 105 K-pop videos (own video excluded), in whole-video z units
     s = vec @ V.T
