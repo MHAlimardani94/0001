@@ -163,7 +163,7 @@ import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from '
 // ===== settings =====
 const API = 'https://phd-kpop-save.m-h-alimardani94.workers.dev';   // address of the save worker (no trailing slash)
 const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8'];        // clips/C1.mp4 ...; levels are in the private key file only
-const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.5';
+const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.6';
 // Williams-design balanced Latin square for 8 conditions (first-order carry-over balanced)
 const WILLIAMS = [0, 1, 7, 2, 6, 3, 5, 4];
 const LATIN = Array.from({length: 8}, (_, r) => WILLIAMS.map(c => (c + r) % 8));
@@ -183,7 +183,7 @@ $('c1').onchange = upd; $('c2').onchange = upd;
 $('bConsent').onclick = () => { show('pConsent', 'pInfo'); preload(); };   // clips download in the background during the questions and screen tests
 $('bInfo').onclick = () => {
   const fan = document.querySelector('input[name=fan]:checked');
-  if (!$('age').value || +$('age').value < 18 || !$('gender').value || !$('vision').value || $('kfreq').value === '' || !fan) { $('infoErr').textContent = 'لطفاً همه‌ی موارد (به‌جز کد معرف) را پر کنید.'; return; }
+  if (!$('age').value || +$('age').value < 18 || +$('age').value > 90 || !$('gender').value || !$('vision').value || $('kfreq').value === '' || !fan) { $('infoErr').textContent = 'لطفاً همه‌ی موارد (به‌جز کد معرف) را پر کنید.'; return; }
   if ($('vision').value === 'blurry') { D.screened_out = 'vision'; $('pInfo').classList.add('hidden'); $('pThanks').classList.remove('hidden'); $('thanksTxt').textContent = 'از وقتی که گذاشتید سپاسگزاریم. چون ردیابی نگاه با عینک دقیق کار نمی‌کند و بدون عینک صفحه را واضح نمی‌بینید، این آزمایش برای شما مناسب نیست.'; return; }
   D.info = {age: +$('age').value, gender: $('gender').value, vision: $('vision').value, kpop_freq: +$('kfreq').value, fan: +fan.value, ref: $('ref').value.trim()};
   show('pInfo', 'pCard');
@@ -200,17 +200,19 @@ $('bCard').onclick = () => {
 $('bBS').onclick = async () => {
   $('bBS').disabled = true;
   const box = $('bs'), W = box.clientWidth, sqX = W - 60; $('bsSq').style.left = sqX + 'px';
-  const dists = [];
+  const dists = []; D.geometry.bs_keys = D.geometry.bs_keys || []; D.geometry.bs_box_w = W; D.geometry.bs_runs = (D.geometry.bs_runs || 0) + 1;
   for (let k = 0; k < 5; k++) {
     let x = sqX - 40, stop = false; $('bsTxt').textContent = `تکرار ${k + 1} از ۵`;
-    const onKey = e => { if (e.code === 'Space') { e.preventDefault(); stop = true; } };
-    addEventListener('keydown', onKey);
+    const onKey = e => { D.geometry.bs_keys.push(e.code || e.key); if (e.code === 'Space' || e.key === ' ') { e.preventDefault(); stop = true; } };
+    const onClick = () => { D.geometry.bs_keys.push('click'); stop = true; };
+    addEventListener('keydown', onKey); box.addEventListener('pointerdown', onClick);
     while (!stop && x > 0) { $('bsDot').style.left = x + 'px'; x -= 1.6; await sleep(16); }
-    removeEventListener('keydown', onKey);
+    removeEventListener('keydown', onKey); box.removeEventListener('pointerdown', onClick);
     if (stop) dists.push((sqX - x) + 15); // centre-to-centre distance in px
     await sleep(500);
   }
   D.geometry.blindspot_px = dists;
+  if (dists.length < 3 && D.geometry.bs_runs < 2) { $('bsTxt').textContent = 'زدن کلید فاصله ثبت نشد. لطفاً دوباره امتحان کنید: همان لحظه که دایره ناپدید شد، کلید فاصله (Space) را بزنید یا روی کادر کلیک کنید.'; $('bBS').textContent = 'تکرار'; $('bBS').disabled = false; return; }
   if (dists.length >= 3 && D.geometry.px_per_mm) {
     const pxmm = D.geometry.px_per_mm, dmm = med(dists) / pxmm;
     D.geometry.view_dist_mm = dmm / Math.tan(13.5 * Math.PI / 180);
@@ -356,12 +358,12 @@ async function trial(clip, i) {
   let stalls = 0; v.onwaiting = () => stalls++;
   // frame log: when each video frame was actually presented (for aligning gaze time with the displayed frame)
   T.frame_log = [];
-  if (v.requestVideoFrameCallback) { const fcb = (nowT, md) => { T.frame_log.push({tw: Math.round(md.expectedDisplayTime - tv0), mt: +md.mediaTime.toFixed(3), n: md.presentedFrames}); if (!v.ended && !v.paused) v.requestVideoFrameCallback(fcb); }; v.requestVideoFrameCallback(fcb); }
+  if (v.requestVideoFrameCallback) { const tok = {}; v._tok = tok; const fcb = (nowT, md) => { if (v._tok !== tok) return; T.frame_log.push({tw: Math.round(md.expectedDisplayTime - tv0), mt: +md.mediaTime.toFixed(3), n: md.presentedFrames}); if (!v.ended && !v.paused) v.requestVideoFrameCallback(fcb); }; v.requestVideoFrameCallback(fcb); }
   while (!v.ended && !v.paused) {
     const p = predict(), ct = v.currentTime, tw = Math.round(performance.now() - tv0);
     if (p) T.gaze.push({tw, vt: +ct.toFixed(3), x: Math.round(p.x), y: Math.round(p.y), nx: +((p.x - R.left) / R.width).toFixed(4), ny: +((p.y - R.top) / R.height).toFixed(4)});
     else T.gaze.push({tw, vt: +ct.toFixed(3), x: null, y: null});
-    await sleep(PRED_MS);
+    await sleep(Math.max(0, PRED_MS - (performance.now() - tv0 - tw)));
   }
   const q = v.getVideoPlaybackQuality?.(); T.frames = q ? {total: q.totalVideoFrames, dropped: q.droppedVideoFrames} : null;
   T.stalls = stalls; T.duration = v.duration; v.style.display = 'none'; v.removeAttribute('src'); v.load();
