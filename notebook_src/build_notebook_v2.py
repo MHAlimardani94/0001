@@ -1177,6 +1177,73 @@ print('total MB:', KEY.size_mb.sum(), '| upload folder:', web / 'clips', '| keep
 """)
 
 md("""
+### ۱۲d) چهار قطعه‌ی ایندی (C9 تا C12) و شاخص هر ۱۲ قطعه
+فایل `indie_chorus.xlsx` (با ستون `use` = 1 برای چهار ویدئوی انتخاب‌شده و `chorus_start_verified` پر) باید در `analysis_v2_0\\tables` باشد و نسخه‌ی 1080 همان ویدئوها در پوشه‌ی `1080` داخل پوشه‌ی ایندی. پیش از این سلول، سلول‌های ۱ تا ۶، ۹ و ۱۱ اجرا شوند. سلول ۱۲ را اجرا نکنید.
+""")
+code(r"""
+# 12d) indie excerpts C9-C12 (cut from the 1080p copies) + excerpt index of all 12 eye-tracking clips on one scale
+import random
+EXC = 20.0
+def _k(name): return re.sub(r'[^0-9a-z]', '', unicodedata.normalize('NFC', name).lower().rsplit('_', 1)[0])
+def dur(p):
+    c = cv2.VideoCapture(str(p)); n, f = c.get(cv2.CAP_PROP_FRAME_COUNT), c.get(cv2.CAP_PROP_FPS); c.release(); return n / f if f else float('nan')
+def ex_vec(R, x, c):
+    st, en, W = R[x]['starts'], R[x]['ends'], R[x]['W']
+    sel = (np.clip(np.minimum(en, c + EXC) - np.maximum(st, c), 0, None) / (en - st)) >= 0.5
+    return l2n(W[sel].mean(0))
+def ex_feat(R, x, c):
+    v = np.load(R[x]['dir'] / 'visual.npz'); sh = json.loads((R[x]['dir'] / 'shots.json').read_text(encoding='utf-8'))['shots']
+    inf = (v['t_frame'] >= c) & (v['t_frame'] < c + EXC); inm = (v['t_motion'] >= c) & (v['t_motion'] < c + EXC)
+    return dict(ex_luminance=v['luminance'][inf].mean(), ex_contrast=v['contrast'][inf].mean(), ex_motion=v['motion'][inm].mean(),
+                ex_cuts_per_min=60 * sum(1 for s, e in sh if c < s < c + EXC) / EXC, ex_closeup_share=float((v['max_face_area'][inf] >= 0.05).mean()))
+_mu, _sd = T['index_balanced'].mean(), T['index_balanced'].std()
+def ex_index(vec, own=None):   # balanced similarity of an excerpt to the 105 K-pop videos (own video excluded), in whole-video z units
+    s = vec @ V.T
+    if own is not None: s[names.index(own)] = np.nan
+    return float((balanced(s[None, :], fem)[0] - _mu) / _sd)
+# the 8 K-pop clips already chosen
+S8 = pd.read_excel(OUT / 'tables' / 'eyetracking_selection.xlsx', sheet_name='selected_8')
+rows = [dict(file_name=r['file_name'], corpus='kpop', gender=r['gender'], level=r['level'], chorus_start=float(r['chorus_start']),
+             excerpt_index_z=ex_index(ex_vec(K, r['file_name'], float(r['chorus_start'])), r['file_name']),
+             **ex_feat(K, r['file_name'], float(r['chorus_start']))) for _, r in S8.iterrows()]
+# the 4 indie clips
+IC = pd.read_excel(OUT / 'tables' / 'indie_chorus.xlsx'); IC = IC[(IC['use'] == 1) & IC['chorus_start_verified'].notna()]
+assert len(IC) == 4, f'indie_chorus.xlsx needs exactly 4 rows with use=1 and a chorus start (found {len(IC)})'
+missing = [x for x in IC['file_name'] if x not in I]; assert not missing, f'not in the indie corpus: {missing}'
+for _, r in IC.iterrows():
+    c = float(r['chorus_start_verified'])
+    rows.append(dict(file_name=r['file_name'], corpus='indie', gender=r['singer_gender'], level='indie_' + r['side'], chorus_start=c,
+                     excerpt_index_z=ex_index(ex_vec(I, r['file_name'], c)), **ex_feat(I, r['file_name'], c)))
+A12 = pd.DataFrame(rows)
+display(A12[['corpus', 'level', 'gender', 'excerpt_index_z', 'ex_cuts_per_min', 'ex_luminance']].sort_values('excerpt_index_z', ascending=False).round(2))
+# cut C9-C12 (blind names, same encoding as 12b)
+web = OUT / 'web_clips'; (web / 'clips').mkdir(parents=True, exist_ok=True)
+HI_I = INDIE_DIR / '1080'
+hi = {_k(p.stem): p for p in sorted(HI_I.glob('*')) if p.suffix.lower() in VIDEO_EXT} if HI_I.exists() else {}
+src = {p.name: p for p in list_videos(INDIE_DIR)}
+ids = ['C9', 'C10', 'C11', 'C12']; random.Random(2027).shuffle(ids)
+key = []
+for cid, (_, r) in zip(ids, A12[A12.corpus == 'indie'].iterrows()):
+    out = web / 'clips' / f'{cid}.mp4'
+    lo = src[r['file_name']]; hp = hi.get(_k(Path(r['file_name']).stem))
+    use = hp if hp is not None and abs(dur(hp) - dur(lo)) < 1.0 else lo
+    if hp is None: print('no 1080p copy found for', r['file_name'])
+    elif use is lo: print('1080p copy has a different length, using 720p for', r['file_name'])
+    subprocess.run([FFMPEG, '-loglevel', 'error', '-y', '-ss', str(r['chorus_start']), '-i', str(use), '-t', '20',
+                    '-vf', r'scale=-2:min(ih\,1080)', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+                    '-maxrate', '8000k', '-bufsize', '16000k',
+                    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(out)], check=True)
+    key.append(dict(clip_id=cid, file_name=r['file_name'], source=use.name, gender=r['gender'], level=r['level'],
+                    excerpt_index_z=r['excerpt_index_z'], chorus_start=r['chorus_start'], size_mb=round(out.stat().st_size / 1e6, 1)))
+old = pd.read_excel(web / 'clip_key.xlsx'); old = old[~old['clip_id'].isin(ids)]
+KEY = pd.concat([old, pd.DataFrame(key)]).sort_values('clip_id', key=lambda s: s.str[1:].astype(int))
+KEY.to_excel(web / 'clip_key.xlsx', index=False)
+A12.merge(KEY[['file_name', 'clip_id']], on='file_name', how='left').to_excel(OUT / 'tables' / 'eyetracking_selection_12.xlsx', index=False)
+display(pd.DataFrame(key)[['clip_id', 'source', 'gender', 'size_mb']])
+print('upload folder:', web / 'clips', '(C1-C12) | keep private:', web / 'clip_key.xlsx')
+""")
+
+md("""
 ### ۱۲c) کلیپ‌های داوری انسانی (همه‌ی کورس‌های تأییدشده)
 همه‌ی کورس‌های تأییدشده‌ی شورت‌لیست را با نام بی‌نشان `R01`، `R02`، … برای صفحه‌ی داوری (`rate.html`) می‌سازد. کلید در `rate_key.xlsx` است و نباید آپلود شود.
 """)

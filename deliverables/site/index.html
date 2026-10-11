@@ -53,9 +53,9 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <div class="card" id="pConsent">
 <h1>پژوهش «تماشای موزیک‌ویدئوهای کی‌پاپ»</h1>
 <p><b>به فیلترشکن (VPN) نیازی نیست</b>؛ اگر روشن است، لطفاً خاموشش کنید تا ویدئوها سریع‌تر و بی‌وقفه بارگیری شوند.</p>
-<p>این پژوهش بخشی از یک رساله‌ی دکتری جامعه‌شناسی است و بررسی می‌کند بینندگان هنگام تماشای موزیک‌ویدئو به کجای تصویر نگاه می‌کنند. شرکت شما حدود <b>۱۲ دقیقه</b> طول می‌کشد.</p>
+<p>این پژوهش بخشی از یک رساله‌ی دکتری جامعه‌شناسی است و بررسی می‌کند بینندگان هنگام تماشای موزیک‌ویدئو به کجای تصویر نگاه می‌کنند. شرکت شما حدود <b>۲۰ دقیقه</b> طول می‌کشد.</p>
 <ul>
-<li>شما <b>۸ قطعه‌ی ۲۰ ثانیه‌ای</b> از موزیک‌ویدئوهای کی‌پاپ را با صدا می‌بینید و پس از هر قطعه با چند کلیک به سه پرسش کوتاه پاسخ می‌دهید. در پایان، برای هر قطعه یک جمله‌ی کوتاه می‌نویسید.</li>
+<li>شما <b>۱۲ قطعه‌ی ۲۰ ثانیه‌ای</b> از موزیک‌ویدئوهای کی‌پاپ را با صدا می‌بینید و پس از هر قطعه با چند کلیک به سه پرسش کوتاه پاسخ می‌دهید. در پایان، برای هر قطعه یک جمله‌ی کوتاه می‌نویسید.</li>
 <li>جهت نگاه شما با <b>وبکم</b> تخمین زده می‌شود. <b>تصویر دوربین فقط روی همین مرورگر پردازش می‌شود؛ هیچ عکس یا ویدئویی از شما ارسال یا ذخیره نمی‌شود.</b> تنها مختصات نگاه روی صفحه و پاسخ‌های شما، بدون نام، ذخیره می‌شود و فقط برای پژوهش به کار می‌رود.</li>
 <li>برخی قطعه‌ها نور و تدوین سریع دارند. اگر سابقه‌ی صرع یا حساسیت به نور چشمک‌زن دارید، لطفاً شرکت نکنید.</li>
 <li>شرکت داوطلبانه است و هر زمان می‌توانید بدون هیچ پیامدی صفحه را ببندید.</li>
@@ -78,7 +78,6 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <div class="likert">
 <label><input type="radio" name="fan" value="1"><br>اصلاً</label><label><input type="radio" name="fan" value="2"><br>کم</label><label><input type="radio" name="fan" value="3"><br>تا حدی</label><label><input type="radio" name="fan" value="4"><br>زیاد</label><label><input type="radio" name="fan" value="5"><br>کاملاً</label>
 </div>
-<label>کد معرف <span class="muted">(اختیاری)</span></label><input id="ref">
 <p class="err" id="infoErr"></p>
 <button id="bInfo">ادامه</button>
 </div>
@@ -110,6 +109,7 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <button id="bCam" class="sec">روشن کردن دوربین</button> <span id="camTxt" class="muted"></span>
 <p>۳. صفحه تمام‌صفحه می‌شود و ابتدا کالیبراسیون انجام می‌شود: به چند نقطه‌ی آبی و بعد سه نقطه‌ی قرمز نگاه می‌کنید (حدود یک دقیقه). <b>سر خود را تا حد ممکن ثابت نگه دارید.</b></p>
 <p>۴. قبل از هر قطعه یک علامت <b>+</b> وسط صفحه می‌آید: به آن نگاه کنید. بعد قطعه را <b>همان‌طور که معمولاً موزیک‌ویدئو تماشا می‌کنید</b> ببینید. بعد از هر قطعه فقط با <b>ماوس</b> به سه پرسش پاسخ دهید و <b>سر خود را جابه‌جا نکنید</b>. نوشتن جمله‌ها برای پایان کار است.</p>
+<p>۵. قطعه‌ها را الگوریتم‌های یادگیری ماشین از میان بیش از ۱۰۰ موزیک‌ویدئوی کره‌ای برگزیده‌اند و پژوهشگر در گزینش آن‌ها نقشی نداشته است. ممکن است برخی از آن‌ها با شئونات اسلامی منطبق نباشند.</p>
 <p class="err" id="setupErr"></p>
 <p class="muted" id="dlTxt">در حال آماده‌سازی…</p>
 <button id="bStart" disabled>شروع</button>
@@ -162,11 +162,11 @@ import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from '
 
 // ===== settings =====
 const API = 'https://phd-kpop-save.m-h-alimardani94.workers.dev';   // address of the save worker (no trailing slash)
-const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8'];        // clips/C1.mp4 ...; levels are in the private key file only
-const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.6';
+const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8','C9','C10','C11','C12'];        // clips/C1.mp4 ...; levels are in the private key file only
+const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.7';
 // Williams-design balanced Latin square for 8 conditions (first-order carry-over balanced)
-const WILLIAMS = [0, 1, 7, 2, 6, 3, 5, 4];
-const LATIN = Array.from({length: 8}, (_, r) => WILLIAMS.map(c => (c + r) % 8));
+const NC = CLIPS.length, WILLIAMS = [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6];
+const LATIN = Array.from({length: NC}, (_, r) => WILLIAMS.map(c => (c + r) % NC));
 
 const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
 const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
@@ -183,9 +183,9 @@ $('c1').onchange = upd; $('c2').onchange = upd;
 $('bConsent').onclick = () => { show('pConsent', 'pInfo'); preload(); };   // clips download in the background during the questions and screen tests
 $('bInfo').onclick = () => {
   const fan = document.querySelector('input[name=fan]:checked');
-  if (!$('age').value || +$('age').value < 18 || +$('age').value > 90 || !$('gender').value || !$('vision').value || $('kfreq').value === '' || !fan) { $('infoErr').textContent = 'لطفاً همه‌ی موارد (به‌جز کد معرف) را پر کنید.'; return; }
+  if (!$('age').value || +$('age').value < 18 || +$('age').value > 90 || !$('gender').value || !$('vision').value || $('kfreq').value === '' || !fan) { $('infoErr').textContent = 'لطفاً همه‌ی موارد را پر کنید.'; return; }
   if ($('vision').value === 'blurry') { D.screened_out = 'vision'; $('pInfo').classList.add('hidden'); $('pThanks').classList.remove('hidden'); $('thanksTxt').textContent = 'از وقتی که گذاشتید سپاسگزاریم. چون ردیابی نگاه با عینک دقیق کار نمی‌کند و بدون عینک صفحه را واضح نمی‌بینید، این آزمایش برای شما مناسب نیست.'; return; }
-  D.info = {age: +$('age').value, gender: $('gender').value, vision: $('vision').value, kpop_freq: +$('kfreq').value, fan: +fan.value, ref: $('ref').value.trim()};
+  D.info = {age: +$('age').value, gender: $('gender').value, vision: $('vision').value, kpop_freq: +$('kfreq').value, fan: +fan.value};
   show('pInfo', 'pCard');
 };
 
@@ -398,8 +398,8 @@ async function buildSentences() {
   }
 }
 async function getRow() {
-  try { const r = await fetch(API + '/row'); if (r.ok) { const j = await r.json(); if (Number.isInteger(j.row)) return {row: j.row % 8, source: 'server'}; } } catch (e) {}
-  return {row: Math.floor(Math.random() * 8), source: 'random'};
+  try { const r = await fetch(API + '/row'); if (r.ok) { const j = await r.json(); if (Number.isInteger(j.row)) return {row: (Number.isInteger(j.n) ? j.n : j.row) % NC, source: 'server'}; } } catch (e) {}
+  return {row: Math.floor(Math.random() * NC), source: 'random'};
 }
 
 $('bStart').onclick = async () => {
@@ -414,7 +414,7 @@ $('bStart').onclick = async () => {
     let pts = cal.pts, v1 = cal.v; const vp = pick(pts, [0, 2, 4, 6, 8, 10, 12, 14, 16]);
     await gate('کالیبراسیون انجام شد ✓<br>حالا قطعه‌ها شروع می‌شوند. قبل از هر قطعه یک علامت <b>+</b> وسط صفحه می‌آید: به آن نگاه کنید. بعد قطعه را همان‌طور که معمولاً موزیک‌ویدئو تماشا می‌کنید ببینید.', 'شروع قطعه‌ها');
     for (let i = 0; i < order.length; i++) {
-      if (i === 4) {
+      if (i === NC / 2) {
         const vm = await validate('mid_session', pick(pts, [0, 4, 8, 12, 16]));
         if (vm.mean_err_px > Math.max(200, 1.5 * v1.mean_err_px)) {
           await gate('برای حفظ دقت، یک بار دیگر نقطه‌های آبی و قرمز را دنبال کنید. سر را ثابت نگه دارید.', 'آماده‌ام');
