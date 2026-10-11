@@ -871,6 +871,7 @@ def sep_acc_group(X, lab, grp):
     return np.array([hit[lab == c].mean() for c in cls])
 acts_ = T['artist'].to_numpy()
 acc_g = sep_acc_group(V, fem.astype(int), acts_); bal_gg = acc_g.mean()
+bal_g = sep_acc(V, fem.astype(int)).mean()   # leave-one-video-out, as in chapter 4 (cell 13 is not run yet)
 act_gender = T.groupby('artist')['gender'].first(); r_ = np.random.default_rng(21); null_gg = []
 for _ in range(200):                                   # labels permuted between ACTS, not videos
     perm = pd.Series(r_.permutation(act_gender.to_numpy()), index=act_gender.index)
