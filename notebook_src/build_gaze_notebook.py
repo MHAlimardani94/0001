@@ -201,7 +201,9 @@ def clip_features(clip):
     cap.release()
     fr_ = pd.DataFrame(rows, columns=['t', 'lum', 'con', 'mot'])
     cuts = [s[0].get_seconds() for s in detect(str(path), ContentDetector())][1:]
-    y, sr = librosa.load(str(path), sr=22050, mono=True)
+    wav = FACE_D / f'{clip}.wav'   # mp4 audio is read through ffmpeg (librosa cannot open mp4 on every system)
+    subprocess.run([FFMPEG, '-loglevel', 'error', '-y', '-i', str(path), '-vn', '-ac', '1', '-ar', '22050', str(wav)], check=True)
+    y, sr = librosa.load(str(wav), sr=22050, mono=True); wav.unlink()
     on = librosa.onset.onset_strength(y=y, sr=sr); ton = librosa.times_like(on, sr=sr)
     _, beats = librosa.beat.beat_track(onset_envelope=on, sr=sr); tbeat = librosa.frames_to_time(beats, sr=sr)
     b = np.floor(fr_.t).astype(int); fr_['bin'] = b
@@ -450,6 +452,13 @@ def density(clip, Wd, Hd, g, sigma_deg=SIGMA_DEG):
         h = np.zeros((Hd, Wd)); np.add.at(h, (np.minimum((x.v * Hd).astype(int), Hd - 1), np.minimum((x.u * Wd).astype(int), Wd - 1)), 1)
         h = gaussian_filter(h, sigma_deg * PPD[p] / RW[(p, clip)] * Wd, mode='constant'); m += h / h.sum() if h.sum() else 0
     return m
+SIG_CELLS = {}
+def density_fast(clip, Wd, Hd, g):   # pooled: each participant's samples weighted 1/n, one filter with the median sigma
+    if clip not in SIG_CELLS:
+        SIG_CELLS[clip] = float(np.median([SIGMA_DEG * PPD[p] / RW[(p, clip)] for p in g0['pid'].unique() if (p, clip) in RW])) if len(g0 := G[G['clip'] == clip]) else 0.05
+    m = np.zeros((Hd, Wd)); w = 1 / g.groupby('pid').pid.transform('size').values
+    np.add.at(m, (np.minimum((g.v.values * Hd).astype(int), Hd - 1), np.minimum((g.u.values * Wd).astype(int), Wd - 1)), w)
+    return gaussian_filter(m, SIG_CELLS[clip] * Wd, mode='constant')
 def overlay(frame, dens, vmax, alpha=0.65):
     d = np.clip(dens / vmax, 0, 1) if vmax > 0 else dens
     col = (CMAP(d)[..., :3][..., ::-1] * 255).astype(np.float32)
@@ -478,7 +487,7 @@ def render(clip):
     dens = []
     for k in range(n):                                   # pass 1: densities only (small grids)
         t = k / fps; x = g[(g.vt >= t - WIN) & (g.vt < t + WIN)]
-        dens.append(density(clip, Wd, Hd, x) if len(x) else np.zeros((Hd, Wd)))
+        dens.append(density_fast(clip, Wd, Hd, x) if len(x) else np.zeros((Hd, Wd)))
     vmax = np.percentile([d.max() for d in dens if d.max() > 0] or [1], 90)
     cap = cv2.VideoCapture(str(src)); k = 0
     while True:                                          # pass 2: draw
