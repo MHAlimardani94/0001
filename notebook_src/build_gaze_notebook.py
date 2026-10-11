@@ -446,7 +446,8 @@ plt.ylabel('share of gaze'); plt.title('AOI dwell share per excerpt'); plt.tight
 code(r"""
 # 10) Static heatmaps: one frame of each excerpt with the pooled gaze density (each participant weighted equally)
 CMAP = matplotlib.colormaps['turbo']
-def density(clip, Wd, Hd, g, sigma_deg=SIGMA_DEG):
+VIS_SIGMA_DEG = 1.5   # smoothing for the pictures only (the statistics keep the preregistered 4 deg)
+def density(clip, Wd, Hd, g, sigma_deg=VIS_SIGMA_DEG):
     m = np.zeros((Hd, Wd))
     for p, x in g.groupby('pid'):
         h = np.zeros((Hd, Wd)); np.add.at(h, (np.minimum((x.v * Hd).astype(int), Hd - 1), np.minimum((x.u * Wd).astype(int), Wd - 1)), 1)
@@ -455,14 +456,14 @@ def density(clip, Wd, Hd, g, sigma_deg=SIGMA_DEG):
 SIG_CELLS = {}
 def density_fast(clip, Wd, Hd, g):   # pooled: each participant's samples weighted 1/n, one filter with the median sigma
     if clip not in SIG_CELLS:
-        SIG_CELLS[clip] = float(np.median([SIGMA_DEG * PPD[p] / RW[(p, clip)] for p in g0['pid'].unique() if (p, clip) in RW])) if len(g0 := G[G['clip'] == clip]) else 0.05
+        SIG_CELLS[clip] = float(np.median([VIS_SIGMA_DEG * PPD[p] / RW[(p, clip)] for p in g0['pid'].unique() if (p, clip) in RW])) if len(g0 := G[G['clip'] == clip]) else 0.05
     m = np.zeros((Hd, Wd)); w = 1 / g.groupby('pid').pid.transform('size').values
     np.add.at(m, (np.minimum((g.v.values * Hd).astype(int), Hd - 1), np.minimum((g.u.values * Wd).astype(int), Wd - 1)), w)
     return gaussian_filter(m, SIG_CELLS[clip] * Wd, mode='constant')
 def overlay(frame, dens, vmax, alpha=0.65):
     d = np.clip(dens / vmax, 0, 1) if vmax > 0 else dens
     col = (CMAP(d)[..., :3][..., ::-1] * 255).astype(np.float32)
-    a = (alpha * np.sqrt(d))[..., None]
+    a = (alpha * np.clip((d - 0.15) / 0.85, 0, 1))[..., None]   # low densities transparent
     return (frame.astype(np.float32) * (1 - a) + col * a).astype(np.uint8)
 def frame_at(clip, t):
     cap = cv2.VideoCapture(str(CLIPS_DIR / f'{clip}.mp4')); cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000); ok, fr = cap.read(); cap.release(); return fr
