@@ -117,8 +117,6 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <h2>پرسش پایانی (اختیاری)</h2>
 <label>به نظرتان این قطعه‌ها چه چیز مشترکی داشتند، یا چه تفاوتی؟</label>
 <textarea id="open1" rows="3"></textarea>
-<label class="chk"><input type="checkbox" id="intv"> حاضرم برای یک گفت‌وگوی کوتاه (مصاحبه) با پژوهشگر تماس گرفته شود.</label>
-<input id="contact" class="hidden" placeholder="ایمیل یا شماره‌ی تماس (جدا از داده‌های نگاه نگه‌داری می‌شود)">
 <div style="margin-top:12px"><button id="bSend">ارسال و پایان</button></div>
 <p id="sendTxt"></p>
 </div>
@@ -233,7 +231,7 @@ async function preload() {
   try {
     for (const c of CLIPS) {
       for (let k = 1; !blobs[c]; k++) {   // up to 3 attempts per clip
-        try { const r = await fetch(`${c}.mp4`); if (!r.ok) throw new Error(c + ' ' + r.status); blobs[c] = URL.createObjectURL(await r.blob()); }
+        try { const r = await fetch(`${c}.mp4`); if (!r.ok) throw new Error(c + ' ' + r.status); blobs[c] = URL.createObjectURL(new Blob([await r.arrayBuffer()], {type: 'video/mp4'})); }
         catch (e) { D.errors.push('preload ' + k + ': ' + e); if (k >= 3) throw e; await sleep(2000 * k); }
       }
     }
@@ -309,9 +307,9 @@ async function trial(clip, i) {
   T.drift = late.length ? {dx: med(late.map(s => s.x)) - innerWidth / 2, dy: med(late.map(s => s.y)) - innerHeight / 2, n: late.length} : null;
   // video
   const v = $('stim'); v.src = blobs[clip]; v.currentTime = 0; v.muted = false; v.volume = 1;
-  await new Promise(r => { if (v.readyState >= 3) r(); else v.oncanplaythrough = () => r(); });
+  await new Promise((r, j) => { if (v.readyState >= 3) r(); else { v.oncanplaythrough = () => r(); v.onerror = () => j(new Error('video ' + clip + ' code ' + (v.error && v.error.code))); } });
   v.style.display = 'block';
-  try { await v.play(); } catch (e) { v.muted = true; await v.play(); T.muted_fallback = true; }
+  try { await v.play(); } catch (e) { D.errors.push('play ' + clip + ': ' + e); v.muted = true; await v.play(); T.muted_fallback = true; }
   const R = contentRect(v); T.rect = R; T.viewport = {w: innerWidth, h: innerHeight}; const tv0 = performance.now();
   let stalls = 0; v.onwaiting = () => stalls++;
   // frame log: when each video frame was actually presented (for aligning gaze time with the displayed frame)
@@ -365,12 +363,11 @@ $('bStart').onclick = async () => {
       await trial(order[i], i);
     }
     await validate('end_session', vp);
-  } catch (e) { D.errors.push('run: ' + e); }
+  } catch (e) { D.errors.push('run: ' + (e && e.stack || e)); const m = document.createElement('p'); m.className = 'err'; m.textContent = 'خطای فنی: ' + e + ' (لطفاً این پیام را به پژوهشگر بفرستید)'; $('pEnd').prepend(m); }
   document.exitFullscreen?.().catch(() => {}); $('stage').style.display = 'none'; $('page').style.display = 'block'; document.body.style.overflow = '';
   $('pSetup').classList.add('hidden'); $('pEnd').classList.remove('hidden');
   const st = $('cam').srcObject; st && st.getTracks().forEach(t => t.stop()); $('cam').style.display = 'none';
 };
-$('intv').onchange = () => $('contact').classList.toggle('hidden', !$('intv').checked);
 
 // ===== send (gaze data and contact details are stored separately) =====
 async function post(path, obj) {
@@ -383,9 +380,8 @@ async function post(path, obj) {
 }
 $('bSend').onclick = async () => {
   $('bSend').disabled = true; $('sendTxt').textContent = 'در حال ارسال…';
-  D.open = {text: $('open1').value.trim(), interview_consent: $('intv').checked}; D.finished = new Date().toISOString();
+  D.open = {text: $('open1').value.trim()}; D.finished = new Date().toISOString();
   const ok = await post('/save', D);
-  if (ok && $('intv').checked && $('contact').value.trim()) await post('/contact', {participant_id: pid, contact: $('contact').value.trim()});
   if (ok) { $('pEnd').classList.add('hidden'); $('pThanks').classList.remove('hidden'); $('thanksTxt').textContent = `داده‌های شما با موفقیت ثبت شد. کد شرکت‌کننده: ${pid}`; }
   else {
     $('sendTxt').innerHTML = '<span class="err">ارسال ناموفق بود.</span> لطفاً فایل زیر را ذخیره کنید و برای پژوهشگر بفرستید.';
