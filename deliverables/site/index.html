@@ -233,7 +233,7 @@ async function preload() {
   try {
     for (const c of CLIPS) {
       for (let k = 1; !blobs[c]; k++) {   // up to 3 attempts per clip
-        try { const r = await fetch(`clips/${c}.mp4`); if (!r.ok) throw new Error(c + ' ' + r.status); blobs[c] = URL.createObjectURL(await r.blob()); }
+        try { const r = await fetch(`${c}.mp4`); if (!r.ok) throw new Error(c + ' ' + r.status); blobs[c] = URL.createObjectURL(await r.blob()); }
         catch (e) { D.errors.push('preload ' + k + ': ' + e); if (k >= 3) throw e; await sleep(2000 * k); }
       }
     }
