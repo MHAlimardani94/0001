@@ -55,7 +55,7 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <p><b>به فیلترشکن (VPN) نیازی نیست</b>؛ اگر روشن است، لطفاً خاموشش کنید تا ویدئوها سریع‌تر و بی‌وقفه بارگیری شوند.</p>
 <p>این پژوهش بخشی از یک رساله‌ی دکتری جامعه‌شناسی است و بررسی می‌کند بینندگان هنگام تماشای موزیک‌ویدئو به کجای تصویر نگاه می‌کنند. شرکت شما حدود <b>۱۲ دقیقه</b> طول می‌کشد.</p>
 <ul>
-<li>شما <b>۸ قطعه‌ی ۲۰ ثانیه‌ای</b> از موزیک‌ویدئوهای کی‌پاپ را با صدا می‌بینید و پس از هر قطعه یک جمله‌ی کوتاه می‌نویسید و به چند پرسش کوتاه پاسخ می‌دهید.</li>
+<li>شما <b>۸ قطعه‌ی ۲۰ ثانیه‌ای</b> از موزیک‌ویدئوهای کی‌پاپ را با صدا می‌بینید و پس از هر قطعه با چند کلیک به سه پرسش کوتاه پاسخ می‌دهید. در پایان، برای هر قطعه یک جمله‌ی کوتاه می‌نویسید.</li>
 <li>جهت نگاه شما با <b>وبکم</b> تخمین زده می‌شود. <b>تصویر دوربین فقط روی همین مرورگر پردازش می‌شود؛ هیچ عکس یا ویدئویی از شما ارسال یا ذخیره نمی‌شود.</b> تنها مختصات نگاه روی صفحه و پاسخ‌های شما، بدون نام، ذخیره می‌شود و فقط برای پژوهش به کار می‌رود.</li>
 <li>برخی قطعه‌ها نور و تدوین سریع دارند. اگر سابقه‌ی صرع یا حساسیت به نور چشمک‌زن دارید، لطفاً شرکت نکنید.</li>
 <li>شرکت داوطلبانه است و هر زمان می‌توانید بدون هیچ پیامدی صفحه را ببندید.</li>
@@ -109,13 +109,17 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <p>۲. اجازه‌ی دسترسی به دوربین را بدهید. صورت شما باید کامل و روشن در تصویر کوچک پایین صفحه دیده شود.</p>
 <button id="bCam" class="sec">روشن کردن دوربین</button> <span id="camTxt" class="muted"></span>
 <p>۳. صفحه تمام‌صفحه می‌شود و ابتدا کالیبراسیون انجام می‌شود: به چند نقطه‌ی آبی و بعد سه نقطه‌ی قرمز نگاه می‌کنید (حدود یک دقیقه). <b>سر خود را تا حد ممکن ثابت نگه دارید.</b></p>
-<p>۴. قبل از هر قطعه یک علامت <b>+</b> وسط صفحه می‌آید: به آن نگاه کنید. بعد قطعه را <b>همان‌طور که معمولاً موزیک‌ویدئو تماشا می‌کنید</b> ببینید. بعد از هر قطعه از شما خواسته می‌شود <b>در یک جمله‌ی کوتاه</b> بنویسید این قطعه درباره‌ی چه بود یا چه چیزی در آن به چشمتان آمد.</p>
+<p>۴. قبل از هر قطعه یک علامت <b>+</b> وسط صفحه می‌آید: به آن نگاه کنید. بعد قطعه را <b>همان‌طور که معمولاً موزیک‌ویدئو تماشا می‌کنید</b> ببینید. بعد از هر قطعه فقط با <b>ماوس</b> به سه پرسش پاسخ دهید و <b>سر خود را جابه‌جا نکنید</b>. نوشتن جمله‌ها برای پایان کار است.</p>
 <p class="err" id="setupErr"></p>
 <p class="muted" id="dlTxt">در حال آماده‌سازی…</p>
 <button id="bStart" disabled>شروع</button>
 </div>
 
 <div class="card hidden" id="pEnd">
+<h2>جمله‌ی هر قطعه</h2>
+<p>ردیابی نگاه تمام شد و حالا می‌توانید راحت بنویسید. برای هر قطعه، با کمک تصویرش، <b>در یک جمله‌ی کوتاه</b> بنویسید این قطعه درباره‌ی چه بود یا چه چیزی در آن به چشمتان آمد.</p>
+<div id="sentList"></div>
+<p class="err" id="sentErr"></p>
 <h2>پرسش پایانی (اختیاری)</h2>
 <label>به نظرتان این قطعه‌ها چه چیز مشترکی داشتند، یا چه تفاوتی؟</label>
 <textarea id="open1" rows="3"></textarea>
@@ -128,8 +132,6 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 
 <div id="stage"><div id="stageMsg"></div><div id="gate"><div id="gateTxt"></div><button id="gateBtn">ادامه</button></div><video id="stim" playsinline preload="auto"></video><div id="cross">+</div><div id="dot"></div>
 <div id="rate"><div class="box">
-<div>در یک جمله‌ی کوتاه: این قطعه درباره‌ی چه بود، یا چه چیزی در آن به چشمتان آمد؟</div>
-<textarea id="sent" maxlength="300"></textarea>
 <div class="q">این <b>آهنگ</b> را می‌شناختید؟</div>
 <div class="opts" data-q="fam_song"><button data-v="0">نمی‌شناسم</button><button data-v="1">شنیده‌ام</button><button data-v="2">بارها دیده یا شنیده‌ام</button></div>
 <div class="q">این <b>گروه</b> و اعضایش را می‌شناسید؟</div>
@@ -161,7 +163,7 @@ import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from '
 // ===== settings =====
 const API = 'https://phd-kpop-save.m-h-alimardani94.workers.dev';   // address of the save worker (no trailing slash)
 const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8'];        // clips/C1.mp4 ...; levels are in the private key file only
-const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.4';
+const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.5';
 // Williams-design balanced Latin square for 8 conditions (first-order carry-over balanced)
 const WILLIAMS = [0, 1, 7, 2, 6, 3, 5, 4];
 const LATIN = Array.from({length: 8}, (_, r) => WILLIAMS.map(c => (c + r) % 8));
@@ -368,18 +370,31 @@ async function trial(clip, i) {
   curTrial = null;
   // post-clip report and ratings
   await new Promise(res => {
-    const box = $('rate'); box.style.display = 'flex'; $('sent').value = ''; $('bNext').disabled = true;
-    const check = () => $('bNext').disabled = !($('sent').value.trim().length >= 3 && ['fam_song', 'fam_group', 'liking'].every(k => k in T.rating));
-    $('sent').oninput = check;
+    const box = $('rate'); box.style.display = 'flex'; $('bNext').disabled = true;
+    const check = () => $('bNext').disabled = !['fam_song', 'fam_group', 'liking'].every(k => k in T.rating);
     box.querySelectorAll('.opts button').forEach(b => b.classList.remove('on'));
     box.querySelectorAll('.opts').forEach(o => o.querySelectorAll('button').forEach(b => b.onclick = () => {
       o.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); T.rating[o.dataset.q] = +b.dataset.v; check();
     }));
-    $('bNext').onclick = () => { T.rating.sentence = $('sent').value.trim(); box.style.display = 'none'; res(); };
+    $('bNext').onclick = () => { box.style.display = 'none'; res(); };
   });
   D.trials.push(T);
 }
 
+function still(clip) {
+  return new Promise(res => { const v = document.createElement('video'); v.muted = true; v.src = blobs[clip];
+    v.onloadeddata = () => { v.currentTime = Math.min(10, (v.duration || 20) / 2); };
+    v.onseeked = () => { const c = document.createElement('canvas'); c.width = 320; c.height = Math.round(320 * v.videoHeight / v.videoWidth); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .7)); };
+    v.onerror = () => res(null); });
+}
+async function buildSentences() {
+  const L = $('sentList'); L.innerHTML = '';
+  for (const T of D.trials) {
+    const src = await still(T.clip), d = document.createElement('div'); d.style.margin = '14px 0';
+    d.innerHTML = `<div class="muted">قطعه‌ی ${T.order}</div>` + (src ? `<img src="${src}" style="width:220px;border-radius:8px;display:block;margin:6px 0">` : '') + `<textarea data-clip="${T.clip}" rows="2" maxlength="300"></textarea>`;
+    L.append(d);
+  }
+}
 async function getRow() {
   try { const r = await fetch(API + '/row'); if (r.ok) { const j = await r.json(); if (Number.isInteger(j.row)) return {row: j.row % 8, source: 'server'}; } } catch (e) {}
   return {row: Math.floor(Math.random() * 8), source: 'random'};
@@ -410,7 +425,7 @@ $('bStart').onclick = async () => {
     await validate('end_session', vp);
   } catch (e) { D.errors.push('run: ' + (e && e.stack || e)); if (D.screened_out !== 'calibration') { const m = document.createElement('p'); m.className = 'err'; m.textContent = 'خطای فنی: ' + e + ' (لطفاً این پیام را به پژوهشگر بفرستید)'; $('pEnd').prepend(m); } }
   document.exitFullscreen?.().catch(() => {}); $('stage').style.display = 'none'; $('page').style.display = 'block'; document.body.style.overflow = '';
-  $('pSetup').classList.add('hidden'); $('pEnd').classList.remove('hidden');
+  $('pSetup').classList.add('hidden'); $('pEnd').classList.remove('hidden'); buildSentences();
   const st = $('cam').srcObject; st && st.getTracks().forEach(t => t.stop()); $('cam').style.display = 'none';
 };
 
@@ -424,6 +439,9 @@ async function post(path, obj) {
   return false;
 }
 $('bSend').onclick = async () => {
+  const tas = [...document.querySelectorAll('#sentList textarea')];
+  if (tas.some(t => t.value.trim().length < 3)) { $('sentErr').textContent = 'لطفاً برای همه‌ی قطعه‌ها یک جمله بنویسید.'; return; }
+  tas.forEach(t => { const T = D.trials.find(x => x.clip === t.dataset.clip); if (T) T.sentence_end = t.value.trim(); });
   $('bSend').disabled = true; $('sendTxt').textContent = 'در حال ارسال…';
   D.open = {text: $('open1').value.trim()}; D.finished = new Date().toISOString();
   const ok = await post('/save', D);
