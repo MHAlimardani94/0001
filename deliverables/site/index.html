@@ -55,7 +55,7 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <p><b>به فیلترشکن (VPN) نیازی نیست</b>؛ اگر روشن است، لطفاً خاموشش کنید تا ویدئوها سریع‌تر و بی‌وقفه بارگیری شوند.</p>
 <p>این پژوهش بخشی از یک رساله‌ی دکتری جامعه‌شناسی است و بررسی می‌کند بینندگان هنگام تماشای موزیک‌ویدئو به کجای تصویر نگاه می‌کنند. شرکت شما حدود <b>۲۰ دقیقه</b> طول می‌کشد.</p>
 <ul>
-<li>شما <b>۱۲ قطعه‌ی ۲۰ ثانیه‌ای</b> از موزیک‌ویدئوهای کی‌پاپ را با صدا می‌بینید و پس از هر قطعه با چند کلیک به سه پرسش کوتاه پاسخ می‌دهید. در پایان، برای هر قطعه یک جمله‌ی کوتاه می‌نویسید.</li>
+<li>شما <b>۱۲ قطعه‌ی ۲۰ ثانیه‌ای</b> از موزیک‌ویدئوهای کی‌پاپ را با صدا می‌بینید و پس از هر قطعه با چند کلیک به سه پرسش کوتاه پاسخ می‌دهید. در پایان، اگر خواستید، برای هر قطعه یک جمله‌ی کوتاه می‌نویسید.</li>
 <li>جهت نگاه شما با <b>وبکم</b> تخمین زده می‌شود. <b>تصویر دوربین فقط روی همین مرورگر پردازش می‌شود؛ هیچ عکس یا ویدئویی از شما ارسال یا ذخیره نمی‌شود.</b> تنها مختصات نگاه روی صفحه و پاسخ‌های شما، بدون نام، ذخیره می‌شود و فقط برای پژوهش به کار می‌رود.</li>
 <li>برخی قطعه‌ها نور و تدوین سریع دارند. اگر سابقه‌ی صرع یا حساسیت به نور چشمک‌زن دارید، لطفاً شرکت نکنید.</li>
 <li>شرکت داوطلبانه است و هر زمان می‌توانید بدون هیچ پیامدی صفحه را ببندید.</li>
@@ -117,7 +117,7 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 
 <div class="card hidden" id="pEnd">
 <h2>جمله‌ی هر قطعه</h2>
-<p>ردیابی نگاه تمام شد و حالا می‌توانید راحت بنویسید. برای هر قطعه، با کمک تصویرش، <b>در یک جمله‌ی کوتاه</b> بنویسید این قطعه درباره‌ی چه بود یا چه چیزی در آن به چشمتان آمد.</p>
+<p>ردیابی نگاه تمام شد و حالا می‌توانید راحت بنویسید. برای هر قطعه سه تصویر از آن آمده است. اگر قطعه را به یاد می‌آورید، <b>در یک جمله‌ی کوتاه</b> بنویسید درباره‌ی چه بود یا چه چیزی در آن به چشمتان آمد. نوشتن <b>اختیاری</b> است؛ اگر قطعه‌ای را به یاد نمی‌آورید، آن را خالی بگذارید.</p>
 <div id="sentList"></div>
 <p class="err" id="sentErr"></p>
 <h2>پرسش پایانی (اختیاری)</h2>
@@ -163,10 +163,12 @@ import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from '
 // ===== settings =====
 const API = 'https://phd-kpop-save.m-h-alimardani94.workers.dev';   // address of the save worker (no trailing slash)
 const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8','C9','C10','C11','C12'];        // clips/C1.mp4 ...; levels are in the private key file only
-const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.7';
+const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.8';
 // Williams-design balanced Latin square for 8 conditions (first-order carry-over balanced)
 const NC = CLIPS.length, WILLIAMS = [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6];
 const LATIN = Array.from({length: NC}, (_, r) => WILLIAMS.map(c => (c + r) % NC));
+// symbol -> clip index: indie clips (C9-C12) sit at every third symbol, so each participant gets them spread among the K-pop clips
+const SYM = [0, 1, 8, 2, 3, 9, 4, 5, 10, 6, 7, 11];
 
 const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
 const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
@@ -383,17 +385,18 @@ async function trial(clip, i) {
   D.trials.push(T);
 }
 
-function still(clip) {
-  return new Promise(res => { const v = document.createElement('video'); v.muted = true; v.src = blobs[clip];
-    v.onloadeddata = () => { v.currentTime = Math.min(10, (v.duration || 20) / 2); };
-    v.onseeked = () => { const c = document.createElement('canvas'); c.width = 320; c.height = Math.round(320 * v.videoHeight / v.videoWidth); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .7)); };
-    v.onerror = () => res(null); });
+function stills(clip, times = [4, 10, 16]) {
+  return new Promise(res => { const v = document.createElement('video'), out = []; let k = 0; v.muted = true; v.src = blobs[clip];
+    v.onloadeddata = () => { v.currentTime = times[0]; };
+    v.onseeked = () => { const c = document.createElement('canvas'); c.width = 240; c.height = Math.round(240 * v.videoHeight / v.videoWidth); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); out.push(c.toDataURL('image/jpeg', .7));
+      if (++k < times.length) v.currentTime = times[k]; else res(out); };
+    v.onerror = () => res(out); });
 }
 async function buildSentences() {
   const L = $('sentList'); L.innerHTML = '';
   for (const T of D.trials) {
-    const src = await still(T.clip), d = document.createElement('div'); d.style.margin = '14px 0';
-    d.innerHTML = `<div class="muted">قطعه‌ی ${T.order}</div>` + (src ? `<img src="${src}" style="width:220px;border-radius:8px;display:block;margin:6px 0">` : '') + `<textarea data-clip="${T.clip}" rows="2" maxlength="300"></textarea>`;
+    const imgs = await stills(T.clip), d = document.createElement('div'); d.style.margin = '16px 0';
+    d.innerHTML = `<div class="muted">قطعه‌ی ${T.order}</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">` + imgs.map(u => `<img src="${u}" style="width:32%;min-width:150px;border-radius:8px">`).join('') + `</div><textarea data-clip="${T.clip}" rows="2" maxlength="300" placeholder="اختیاری"></textarea>`;
     L.append(d);
   }
 }
@@ -404,7 +407,7 @@ async function getRow() {
 
 $('bStart').onclick = async () => {
   try {
-    const lr = await getRow(); D.latin_row = lr.row; D.latin_source = lr.source; const order = LATIN[lr.row].map(k => CLIPS[k]); D.order = order;
+    const lr = await getRow(); D.latin_row = lr.row; D.latin_source = lr.source; const order = LATIN[lr.row].map(k => CLIPS[SYM[k]]); D.order = order;
     await document.documentElement.requestFullscreen?.(); await sleep(400);
     $('page').style.display = 'none'; $('stage').style.display = 'flex'; document.body.style.overflow = 'hidden';
     D.env = {...D.env, screen_w: screen.width, screen_h: screen.height, inner_w: innerWidth, inner_h: innerHeight, dpr: devicePixelRatio, ua: navigator.userAgent};
@@ -442,8 +445,7 @@ async function post(path, obj) {
 }
 $('bSend').onclick = async () => {
   const tas = [...document.querySelectorAll('#sentList textarea')];
-  if (tas.some(t => t.value.trim().length < 3)) { $('sentErr').textContent = 'لطفاً برای همه‌ی قطعه‌ها یک جمله بنویسید.'; return; }
-  tas.forEach(t => { const T = D.trials.find(x => x.clip === t.dataset.clip); if (T) T.sentence_end = t.value.trim(); });
+  tas.forEach(t => { const T = D.trials.find(x => x.clip === t.dataset.clip); if (T && t.value.trim()) T.sentence_end = t.value.trim(); });
   $('bSend').disabled = true; $('sendTxt').textContent = 'در حال ارسال…';
   D.open = {text: $('open1').value.trim()}; D.finished = new Date().toISOString();
   const ok = await post('/save', D);
