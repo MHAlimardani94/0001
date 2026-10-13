@@ -19,8 +19,24 @@ async function listAll(env, prefix) {
   return keys;
 }
 
+// Telegram notice: sends only a count and status, never participant data.
+async function notify(env, body) {
+  try {
+    const d = JSON.parse(body);
+    if (d.pilot) return;
+    const keys = []; let cursor;
+    do { const r = await env.DATA.list({ prefix: 'p_', cursor }); keys.push(...r.keys); cursor = r.list_complete ? null : r.cursor; } while (cursor);
+    const st = d.finished ? 'کامل' : (d.screened_out ? 'غربال‌شده' : 'ناتمام');
+    const text = `شرکت‌کننده‌ی جدید (${st}) — مجموع رکوردها: ${keys.length}`;
+    await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ chat_id: env.TG_CHAT, text })
+    });
+  } catch (e) {}
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), path = url.pathname;
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
 
@@ -36,6 +52,7 @@ export default {
       try { JSON.parse(body); } catch { return new Response('bad json', { status: 400, headers: CORS }); }
       const id = `${path === '/save' ? 'p' : 'c'}_${stamp()}_${crypto.randomUUID().slice(0, 8)}`;
       await env.DATA.put(id, body);
+      if (path === '/save' && env.TG_TOKEN && env.TG_CHAT) ctx.waitUntil(notify(env, body));
       return json({ ok: true, id });
     }
 
