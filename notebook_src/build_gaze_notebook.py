@@ -370,6 +370,9 @@ def mixed(formula, data, groups_pid=True):
     vc = {'pid': '0 + C(pid)', 'clip': '0 + C(clip)'} if groups_pid else {'clip': '0 + C(clip)'}
     try:
         m = smf.mixedlm(formula, data, groups='one', vc_formula=vc, re_formula='0').fit(reml=True, method='lbfgs')
+        if not m.converged and groups_pid:  # preregistered fallback: keep participant effect, drop excerpt component
+            print('not converged, refit without excerpt component:', formula)
+            m = smf.mixedlm(formula, data, groups='one', vc_formula={'pid': '0 + C(pid)'}, re_formula='0').fit(reml=True, method='lbfgs')
         t = pd.DataFrame(dict(coef=m.params, ci_low=m.conf_int()[0], ci_high=m.conf_int()[1], p=m.pvalues)).drop(index=[i for i in m.params.index if 'Var' in i], errors='ignore')
         return t.assign(n_obs=len(data))
     except Exception as e:
