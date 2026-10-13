@@ -163,7 +163,7 @@ import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from '
 // ===== settings =====
 const API = 'https://phd-kpop-save.m-h-alimardani94.workers.dev';   // address of the save worker (no trailing slash)
 const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8','C9','C10','C11','C12'];        // clips/C1.mp4 ...; levels are in the private key file only
-const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.8';
+const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.8.1';
 // Williams-design balanced Latin square for 8 conditions (first-order carry-over balanced)
 const NC = CLIPS.length, WILLIAMS = [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6];
 const LATIN = Array.from({length: NC}, (_, r) => WILLIAMS.map(c => (c + r) % NC));
@@ -407,8 +407,10 @@ async function getRow() {
 
 $('bStart').onclick = async () => {
   try {
+    // fullscreen first, while the click still counts as a user gesture; a refusal must not end the session
+    try { await document.documentElement.requestFullscreen?.(); } catch (e) { D.events.push({t: now(), ev: 'fs_denied', msg: String(e)}); }
     const lr = await getRow(); D.latin_row = lr.row; D.latin_source = lr.source; const order = LATIN[lr.row].map(k => CLIPS[SYM[k]]); D.order = order;
-    await document.documentElement.requestFullscreen?.(); await sleep(400);
+    await sleep(400);
     $('page').style.display = 'none'; $('stage').style.display = 'flex'; document.body.style.overflow = 'hidden';
     D.env = {...D.env, screen_w: screen.width, screen_h: screen.height, inner_w: innerWidth, inner_h: innerHeight, dpr: devicePixelRatio, ua: navigator.userAgent};
     await gate('<b>کالیبراسیون (حدود یک دقیقه)</b><br>اگر عینک دارید، آن را بردارید. صورت شما باید روشن و کامل جلوی دوربین باشد.<br>در صفحه‌ی بعد <b>نقطه‌های آبی</b> یکی‌یکی در جاهای مختلف صفحه ظاهر می‌شوند: به هر نقطه نگاه کنید تا ناپدید شود.<br><b>سر را ثابت نگه دارید</b> و فقط چشم‌ها را حرکت دهید.<br>پس از آن چند <b>نقطه‌ی قرمز</b> برای آزمون دقت می‌آید؛ به آن‌ها هم نگاه کنید.', 'آماده‌ام');
