@@ -1,5 +1,8 @@
 # K-pop, Adorno and gaze: code for a PhD study
 
+
+**Preregistration:** OSF Registries, registered 13 October 2026, https://osf.io/hr6x5 (key linking clips to levels under embargo until data collection ends).
+
 Code for the doctoral dissertation *Standardization in K-pop music videos and the organization of viewing* (cultural sociology, cognitive and computational approaches). Author: M. H. Alimardani.
 
 The study tests one link in Adorno's critique of the culture industry: whether the standardization of a product's form organizes how audiences look at it.
