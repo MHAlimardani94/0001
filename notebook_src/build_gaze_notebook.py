@@ -88,6 +88,12 @@ for r in (raw if isinstance(raw, list) else [raw]):
     if isinstance(d, str): d = json.loads(d)
     if isinstance(d, dict) and d.get('participant_id'): recs.append(d)
 print('sessions in file:', len(recs))
+# sessions whose upload failed and were sent by hand (downloaded kpop_et_*.json) go in gaze/manual
+seen = {d['participant_id'] for d in recs}
+for p in sorted((GZ / 'manual').glob('*.json')) if (GZ / 'manual').exists() else []:
+    d = json.loads(p.read_text(encoding='utf-8'))
+    if d.get('participant_id') and d['participant_id'] not in seen: recs.append(d); seen.add(d['participant_id']); print('manual file added:', p.name)
+print('sessions total:', len(recs))
 
 if TEST_CLONES:
     print(f'*** TEST MODE: every pilot session is cloned {TEST_CLONES} times with noise; numbers are meaningless ***')

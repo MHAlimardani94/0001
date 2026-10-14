@@ -163,7 +163,7 @@ import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from '
 // ===== settings =====
 const API = 'https://phd-kpop-save.m-h-alimardani94.workers.dev';   // address of the save worker (no trailing slash)
 const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8','C9','C10','C11','C12'];        // clips/C1.mp4 ...; levels are in the private key file only
-const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.8.1';
+const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.8.2';
 // Williams-design balanced Latin square for 8 conditions (first-order carry-over balanced)
 const NC = CLIPS.length, WILLIAMS = [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6];
 const LATIN = Array.from({length: NC}, (_, r) => WILLIAMS.map(c => (c + r) % NC));
@@ -439,9 +439,9 @@ $('bStart').onclick = async () => {
 // ===== send (gaze data and contact details are stored separately) =====
 async function post(path, obj) {
   const body = JSON.stringify(obj);
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0; k < 6; k++) {
     try { const r = await fetch(API + path, {method: 'POST', headers: {'content-type': 'application/json'}, body}); if (r.ok) return true; } catch (e) {}
-    await sleep(1500 * (k + 1));
+    await sleep(2000 * (k + 1));
   }
   return false;
 }
