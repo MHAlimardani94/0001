@@ -561,6 +561,58 @@ print('saved: tables/kpop_product_analysis.xlsx, tables/coding_sheet_BLIND.xlsx,
 
 
 md(r"""
+### ۹b) اشباع: آیا پیکره‌ی بزرگ‌تر رتبه‌بندی را عوض می‌کرد؟
+از ۱۰۵ ویدئو زیرنمونه‌های تصادفی ۳۰، ۵۰، ۷۰ و ۹۰تایی (هر اندازه ۵۰۰ بار) برداشته و شاخص دوباره ساخته می‌شود. اگر همبستگی رتبه‌ای با شاخص کامل از اندازه‌ای به بعد بالا و ثابت بماند، رتبه‌بندی به اشباع رسیده است. قاعده از پیش ثابت است: کوچک‌ترین اندازه‌ای که صدک ۲٫۵ همبستگی (روش B) در آن دست‌کم ۰٫۹۰ باشد. خروجی: `tables/saturation_curve.xlsx` و `figures/saturation_curve.png`. فقط پس از سلول ۹ و بدون GPU؛ چند دقیقه.
+""")
+code(r"""
+# 9b) SATURATION / STABILITY of the index -> OUT/tables/saturation_curve.xlsx + figures/saturation_curve.png
+# Question: would a larger (or smaller) corpus have changed the ranking? Random subsets of the 105 videos are drawn
+# (sizes 30/50/70/90, 500 draws each, at least 3 female and 3 male videos per draw) and the balanced index is rebuilt.
+#  A) subset-only: index of the subset videos computed only among themselves vs. their full-corpus index (Spearman rho)
+#  B) reference size: ALL 105 videos scored against the subset as reference corpus vs. the full index (Spearman rho),
+#     plus how many of the full top-10 / bottom-10 stay in the top-10 / bottom-10
+# Rule fixed in advance: the ranking counts as saturated from the smallest size whose 2.5th percentile of rho (B) >= .90
+from scipy.stats import spearmanr
+SIZES, REPS = [30, 50, 70, 90], 500
+rng_s = np.random.default_rng(2026)
+full = T['index_balanced'].to_numpy(); order = np.argsort(full)
+top_full, bot_full = set(order[-10:]), set(order[:10])
+rows = []
+for m in SIZES:
+    for r in range(REPS):
+        while True:
+            idx = rng_s.choice(n, m, replace=False)
+            if fem[idx].sum() >= 3 and (~fem[idx]).sum() >= 3: break
+        a = balanced(S[np.ix_(idx, idx)], fem[idx])
+        ref = np.zeros(n, bool); ref[idx] = True
+        b = balanced(np.where(ref[None, :], S, np.nan), fem)
+        ob = np.argsort(b)
+        rows.append(dict(size=m, rep=r, rho_subset=spearmanr(a, full[idx])[0], rho_reference=spearmanr(b, full)[0],
+                         top10_kept=len(top_full & set(ob[-10:])) / 10, bottom10_kept=len(bot_full & set(ob[:10])) / 10))
+SAT_RAW = pd.DataFrame(rows)
+q = lambda p: (lambda x: np.percentile(x, p))
+SAT = SAT_RAW.groupby('size').agg(rho_subset_median=('rho_subset', 'median'), rho_subset_p2_5=('rho_subset', q(2.5)),
+                                  rho_reference_median=('rho_reference', 'median'), rho_reference_p2_5=('rho_reference', q(2.5)),
+                                  top10_kept_mean=('top10_kept', 'mean'), bottom10_kept_mean=('bottom10_kept', 'mean')).reset_index()
+ok = SAT.loc[SAT['rho_reference_p2_5'] >= .90, 'size']
+N_SAT = int(ok.min()) if len(ok) else None
+print('saturation size (2.5th pct of rho_reference >= .90):', N_SAT if N_SAT else 'NOT reached up to 90 videos')
+with pd.ExcelWriter(OUT / 'tables' / 'saturation_curve.xlsx', engine='xlsxwriter') as xw:
+    SAT.round(3).to_excel(xw, sheet_name='summary', index=False); SAT_RAW.to_excel(xw, sheet_name='draws', index=False)
+    pd.DataFrame({'item': ['rule', 'saturation_size', 'n_corpus', 'draws_per_size', 'seed'],
+                  'value': ['smallest size with 2.5th pct of rho_reference >= .90', N_SAT, n, REPS, 2026]}).to_excel(xw, sheet_name='rule', index=False)
+fig, ax = plt.subplots(figsize=(6, 4))
+for col, lab in [('rho_reference', 'B: all 105 scored against subset'), ('rho_subset', 'A: subset among itself')]:
+    g = SAT_RAW.groupby('size')[col]
+    ax.plot(SIZES, g.median(), marker='o', label=lab)
+    ax.fill_between(SIZES, g.quantile(.025), g.quantile(.975), alpha=.2)
+ax.axhline(.90, ls='--', c='gray', lw=1); ax.set_xlabel('videos in subset'); ax.set_ylabel('Spearman rho with full-corpus index')
+ax.set_ylim(min(.5, SAT_RAW[['rho_subset', 'rho_reference']].min().min()), 1.0); ax.legend(); ax.set_title(f'Index stability (n = {n})')
+plt.tight_layout(); plt.savefig(OUT / 'figures' / 'saturation_curve.png', dpi=150); plt.show()
+display(SAT.round(3))
+""")
+
+md(r"""
 ### بعد از سلول ۹: کارهای انسانی (گام ۲)
 - `tables/coding_sheet_BLIND.xlsx` را به کدگذارها بدهید. شاخص در آن نیست و ویدئوها با کد V01 تا V30 آمده‌اند. نام فایل هر کد در برگه `videos` هست تا ویدئو را پیدا کنند. برگه‌های تماس با همان کد در `tables/contact_sheets_for_coding/` هستند. فایل `coding_sample_KEY` را به کدگذارها ندهید.
 - از فایل‌های آماده `coding_coder1.xlsx` و `coding_coder2.xlsx` (راهنمای کدگذاری نسخه ۴، یک ردیف برای هر ویدئو) استفاده کنید و پس از تکمیل در پوشه `tables` بگذارید.
