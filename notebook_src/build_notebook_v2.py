@@ -563,52 +563,48 @@ print('saved: tables/kpop_product_analysis.xlsx, tables/coding_sheet_BLIND.xlsx,
 md(r"""
 ### بعد از سلول ۹: کارهای انسانی (گام ۲)
 - `tables/coding_sheet_BLIND.xlsx` را به کدگذارها بدهید. شاخص در آن نیست و ویدئوها با کد V01 تا V30 آمده‌اند. نام فایل هر کد در برگه `videos` هست تا ویدئو را پیدا کنند. برگه‌های تماس با همان کد در `tables/contact_sheets_for_coding/` هستند. فایل `coding_sample_KEY` را به کدگذارها ندهید.
-- از فایل‌های آماده `coding_coder1.xlsx` و `coding_coder2.xlsx` (راهنمای کدگذاری نسخه ۲) استفاده کنید و پس از تکمیل در پوشه `tables` بگذارید.
+- از فایل‌های آماده `coding_coder1.xlsx` و `coding_coder2.xlsx` (راهنمای کدگذاری نسخه ۴، یک ردیف برای هر ویدئو) استفاده کنید و پس از تکمیل در پوشه `tables` بگذارید.
 - در `tables/chorus_check.xlsx` برای هر ویدئو زمان شروع نخستین کورس را (به ثانیه) در ستون `chorus_start_verified` بنویسید. سه ستون `chorus_cand` پیشنهاد ماشین است.
 """)
 
 code(r"""
-# 10) After human coding: reliability (Krippendorff alpha) + validity of the index (V1)
+# 10) After human coding (manual v4, one row per video): reliability (Krippendorff alpha) + validity of the index (V1)
 !pip -q install krippendorff
 import krippendorff
-CODES = ['shot', 'performance', 'setting', 'n_performers', 'camera_gaze', 'song_section', 'point_move']   # coding manual v2.0
-c1 = pd.read_excel(OUT / 'tables' / 'coding_coder1.xlsx', sheet_name='Segment_coding')
-c2 = pd.read_excel(OUT / 'tables' / 'coding_coder2.xlsx', sheet_name='Segment_coding')
-key = ['code_id', 'segment_no']
-both = c1.merge(c2, on=key, suffixes=('_1', '_2'))
-both = both[both[[f'{c}_1' for c in CODES]].notna().any(axis=1) & both[[f'{c}_2' for c in CODES]].notna().any(axis=1)]
-REL = pd.DataFrame([dict(code=c, n_units=len(both),
-                         alpha=krippendorff.alpha(reliability_data=both[[f'{c}_1', f'{c}_2']].T.to_numpy(dtype=float), level_of_measurement='nominal'))
-                    for c in CODES])
-allc = pd.concat([c1, c2]).dropna(subset=['shot']).drop_duplicates(key)
+EL = ['el_group_dance_chorus', 'el_signature_move', 'el_dance_break', 'el_formation_pose', 'el_solo_closeups', 'el_many_outfits', 'el_narrative_insert', 'el_title_card']
+SH = ['share_sync_dance', 'share_camera_address', 'share_built_set']
+LEVEL = {**{c: 'nominal' for c in EL}, **{c: 'ordinal' for c in SH}, 'typicality_1to5': 'ordinal', 'performers_gender': 'nominal', 'sexualized_framing': 'ordinal'}
+v1 = pd.read_excel(OUT / 'tables' / 'coding_coder1.xlsx', sheet_name='Video_level')
+v2 = pd.read_excel(OUT / 'tables' / 'coding_coder2.xlsx', sheet_name='Video_level')
+both = v1.merge(v2, on='code_id', suffixes=('_1', '_2'))
+both = both[both[[f'{c}_1' for c in EL]].notna().any(axis=1) & both[[f'{c}_2' for c in EL]].notna().any(axis=1)]   # videos coded by both
+def alpha(c):
+    d = both[[f'{c}_1', f'{c}_2']].T.to_numpy(dtype=float)
+    return krippendorff.alpha(reliability_data=d, level_of_measurement=LEVEL[c]) if np.isfinite(d).sum() >= 4 and np.nanstd(d) > 0 else np.nan
+REL = pd.DataFrame([dict(code=c, level=LEVEL[c], n_videos=len(both), alpha=alpha(c),
+                         exact_agreement=float((both[f'{c}_1'] == both[f'{c}_2']).mean())) for c in LEVEL])
+REL['meets_.67'] = REL['alpha'] >= .67
 blind = pd.read_excel(OUT / 'tables' / 'coding_sheet_BLIND.xlsx', sheet_name='videos')
-prof = []
-for cid, g in allc.groupby('code_id'):
-    row = {'code_id': cid}
-    for c in ['shot', 'performance', 'setting', 'n_performers', 'camera_gaze']:
-        for v_, share in g[c].value_counts(normalize=True).items(): row[f'{c}={int(v_)}'] = share
-    prof.append(row)
-P = pd.DataFrame(prof).fillna(0).merge(blind, on='code_id').merge(T[['file_name', 'gender', 'index_balanced_z']], on='file_name')
-X = l2n(P.filter(like='=').to_numpy(float)); Sp = X @ X.T; np.fill_diagonal(Sp, np.nan)
-P['template_conformity_z'] = zs(balanced(Sp, (P['gender'].str.lower() == 'female').to_numpy()))
-rho, p = spearmanr(P['template_conformity_z'], P['index_balanced_z'])
-print(REL.round(3)); print(f'\nV1 validity: rho(template conformity, balanced index) = {rho:+.2f} (p={p:.3f}); pre-registered: positive and >= .30')
+# one value per video: shared videos are averaged over the two coders
+V = pd.concat([v1, v2]).dropna(subset=EL, how='all').groupby('code_id')[EL + SH + ['typicality_1to5', 'sexualized_framing']].mean().reset_index()
+V = V.merge(blind, on='code_id').merge(T[['file_name', 'gender', 'index_balanced_z']], on='file_name')
+# template-conformity profile: 8 elements (0/1) + 3 shares rescaled to 0..1; conformity = gender-balanced mean cosine similarity to the other videos (same logic as the index)
+X = l2n(np.c_[V[EL].to_numpy(float), V[SH].to_numpy(float) / 3]); Sp = X @ X.T; np.fill_diagonal(Sp, np.nan)
+V['template_conformity_z'] = zs(balanced(Sp, (V['gender'].str.lower() == 'female').to_numpy()))
+V['template_elements'] = V[EL].sum(1)
+rho, p = spearmanr(V['template_conformity_z'], V['index_balanced_z'])
+boot = [spearmanr(*V[['template_conformity_z', 'index_balanced_z']].sample(len(V), replace=True, random_state=b).T.to_numpy())[0] for b in range(2000)]
+lo, hi = np.nanpercentile(boot, [2.5, 97.5])
+r_typ, p_typ = spearmanr(V['typicality_1to5'], V['index_balanced_z'])
+r_el, p_el = spearmanr(V['template_elements'], V['index_balanced_z'])
+display(REL.round(3))
+print(f'V1 (registered): rho(template conformity, index) = {rho:+.2f}, 95% CI [{lo:+.2f}, {hi:+.2f}]; supported if rho >= .30')
+print(f'convergent: typicality rating rho = {r_typ:+.2f} (p={p_typ:.3f}); element count rho = {r_el:+.2f} (p={p_el:.3f})')
+print('note: the sample is drawn from the ends and middle of the index, so rho is larger than it would be in the full corpus')
 with pd.ExcelWriter(OUT / 'tables' / 'coding_validity.xlsx', engine='xlsxwriter') as xw:
-    REL.to_excel(xw, sheet_name='reliability', index=False); P.to_excel(xw, sheet_name='profiles', index=False)
-    pd.DataFrame({'rho': [rho], 'p': [p], 'rule': ['V1 supported if rho >= .30']}).to_excel(xw, sheet_name='V1', index=False)
-# video level: agreement on the 6 shared videos + template-element count as a second convergent check (exploratory)
-v1 = pd.read_excel(OUT / 'tables' / 'coding_coder1.xlsx', sheet_name='Video_level'); v2 = pd.read_excel(OUT / 'tables' / 'coding_coder2.xlsx', sheet_name='Video_level')
-EL = [c for c in v1.columns if c.startswith('el_')]; VC = ['outfits', 'sets'] + EL + ['body_display', 'address_mode']
-vb = v1.merge(v2, on='code_id', suffixes=('_1', '_2'))
-VAGREE = pd.DataFrame([dict(code=c, n_videos=int(vb[[f'{c}_1', f'{c}_2']].notna().all(1).sum()),
-                            exact_agreement=float((vb[f'{c}_1'] == vb[f'{c}_2'])[vb[[f'{c}_1', f'{c}_2']].notna().all(1)].mean())) for c in VC])
-vall = pd.concat([v1, v2]).drop_duplicates('code_id').merge(blind, on='code_id').merge(T[['file_name', 'gender', 'index_balanced_z']], on='file_name')
-vall['template_elements'] = vall[EL].sum(1, min_count=1)
-r_el, p_el = spearmanr(vall['template_elements'], vall['index_balanced_z'], nan_policy='omit')
-print(VAGREE.round(2)); print(f'template elements vs index (exploratory): rho={r_el:+.2f}, p={p_el:.3f}')
-with pd.ExcelWriter(OUT / 'tables' / 'coding_validity_video_level.xlsx', engine='xlsxwriter') as xw:
-    VAGREE.to_excel(xw, sheet_name='agreement_6_videos', index=False); vall.to_excel(xw, sheet_name='video_level_all', index=False)
-    pd.DataFrame({'rho': [r_el], 'p': [p_el]}).to_excel(xw, sheet_name='template_elements_vs_index', index=False)
+    REL.to_excel(xw, sheet_name='reliability', index=False); V.to_excel(xw, sheet_name='video_profiles', index=False)
+    pd.DataFrame({'measure': ['V1 template conformity', 'typicality rating', 'template element count'], 'rho': [rho, r_typ, r_el],
+                  'ci_low': [lo, np.nan, np.nan], 'ci_high': [hi, np.nan, np.nan], 'p': [p, p_typ, p_el]}).to_excel(xw, sheet_name='V1', index=False)
 """)
 
 md(r"""
