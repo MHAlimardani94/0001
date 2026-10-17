@@ -112,6 +112,12 @@ if TEST_CLONES:
 def ppd_of(g):   # CSS pixels per degree; nominal fallback if the virtual chinrest was implausible
     return g.get('px_per_deg') if g.get('card_plausible') and g.get('dist_plausible') and g.get('px_per_deg') else g.get('px_per_deg_fallback') or g.get('px_per_deg')
 
+def vc_err(v, key, f, ax=None):   # validation error summary; recomputed from the raw validation points if the field is missing
+    if v.get(key) is not None: return v[key]
+    pt = v.get('points') or []
+    if not pt: return np.nan
+    return float(f([abs(o['g' + ax] - o['t' + ax]) if ax else o['err'] for o in pt]))
+
 P, TR, S = [], [], []
 for d in recs:
     pid = d['participant_id']; g = d.get('geometry') or {}; ppd = ppd_of(g)
@@ -128,6 +134,8 @@ for d in recs:
                   view_dist_mm=g.get('view_dist_mm'), acc_px=acc_px, prec_px=prec_px,
                   acc_deg=acc_px / ppd if ppd else np.nan, prec_deg=prec_px / ppd if ppd else np.nan,
                   mid_err_deg=(mid['mean_err_px'] / ppd) if mid and ppd else np.nan, end_err_deg=(end['mean_err_px'] / ppd) if end and ppd else np.nan,
+                  max_err_deg=vc_err(vc, 'max_err_px', np.max) / ppd if vc and ppd else np.nan,
+                  err_x_deg=vc_err(vc, 'mean_err_x_px', np.mean, 'x') / ppd if vc and ppd else np.nan, err_y_deg=vc_err(vc, 'mean_err_y_px', np.mean, 'y') / ppd if vc and ppd else np.nan,
                   n_calibrations=len(d.get('calibration', [])), preload_s=(d.get('env') or {}).get('preload_ms', np.nan) / 1000,
                   latin_row=d.get('latin_row'), open_text=(d.get('open') or {}).get('text', ''), n_trials=len(d.get('trials', []))))
     for T in d.get('trials', []):
@@ -242,11 +250,13 @@ TR['frame_lag_ms'] = TR.apply(frame_lag, axis=1)
 Q = TR[TR.pid.isin(P.pid)].groupby('pid').agg(rate_hz=('rate_hz', 'mean'), valid_share=('valid_share', 'mean'), frame_lag_ms=('frame_lag_ms', 'median'),
                                                frames_dropped=('frames_dropped', 'sum'), stalls=('stalls', 'sum')).reset_index()
 Q['drift_px'] = TR.assign(dm=np.hypot(TR.drift_dx, TR.drift_dy)).groupby('pid').dm.median().reindex(Q.pid).values
-Q = Q.merge(P[['pid', 'included', 'excl', 'acc_px', 'acc_deg', 'prec_px', 'prec_deg', 'mid_err_deg', 'end_err_deg', 'geometry_nominal', 'no_card', 'view_dist_mm', 'n_calibrations', 'preload_s']], on='pid')
+Q = Q.merge(P[['pid', 'included', 'excl', 'acc_px', 'acc_deg', 'prec_px', 'prec_deg', 'max_err_deg', 'err_x_deg', 'err_y_deg', 'mid_err_deg', 'end_err_deg', 'geometry_nominal', 'no_card', 'view_dist_mm', 'n_calibrations', 'preload_s']], on='pid')
 Q['drift_deg'] = Q.drift_px / P.set_index('pid').ppd.reindex(Q.pid).values
 display(Q.round(2))
 print('included participants: mean accuracy %.2f deg, precision %.2f deg, sampling %.1f Hz, frame lag %.0f ms' %
       (Q[Q.included].acc_deg.mean(), Q[Q.included].prec_deg.mean(), Q[Q.included].rate_hz.mean(), Q[Q.included].frame_lag_ms.median()))
+print('included participants: max validation error %.2f deg, mean horizontal %.2f, vertical %.2f deg | nominal-geometry (ppd fallback): %d of %d' %
+      (Q[Q.included].max_err_deg.mean(), Q[Q.included].err_x_deg.mean(), Q[Q.included].err_y_deg.mean(), Q[Q.included].geometry_nominal.sum(), Q.included.sum()))
 
 # drift-corrected gaze in video coordinates (0-1); the first second, bins and post-cut flags
 G = S[S.pid.isin(INC)].merge(TRI[['pid', 'clip', 'drift_dx', 'drift_dy', 'rect_l', 'rect_t', 'rect_w', 'rect_h', 'vw', 'vh']], on=['pid', 'clip'])
@@ -266,13 +276,13 @@ code(r"""
 def grid_h(c): return max(8, int(round(GRID_W / ASPECT[c])))
 RW = TRI.set_index(['pid', 'clip']).rect_w.to_dict(); PPD = P.set_index('pid').ppd.to_dict()
 
-def build(pids, clips=None, sigma_deg=SIGMA_DEG, sigma_frac=None, bins=range(1, EXC_S), drop_post_cut=False, n_shuffle=N_SHUFFLE, seed=1):
-    clips = clips or CLIPS
-    g = G[G.pid.isin(pids) & G['clip'].isin(clips) & G.in_video & G.bin.isin(list(bins))]
+def build(pids, clips=None, sigma_deg=SIGMA_DEG, sigma_frac=None, bins=range(1, EXC_S), drop_post_cut=False, n_shuffle=N_SHUFFLE, seed=1, min_samples=MIN_SAMPLES, g_source=None):
+    clips = clips or CLIPS; G_ = G if g_source is None else g_source
+    g = G_[G_.pid.isin(pids) & G['clip'].isin(clips) & G.in_video & G.bin.isin(list(bins))]
     if drop_post_cut: g = g[~g.post_cut]
     cells = {}                                       # (pid, clip, bin) -> (u, v)
     for (p, c, b), x in g.groupby(['pid', 'clip', 'bin']):
-        if len(x) >= MIN_SAMPLES: cells[(p, c, b)] = (x.u.values, x.v.values)
+        if len(x) >= min_samples: cells[(p, c, b)] = (x.u.values, x.v.values)
     maps = {}
     for (p, c, b), (u, v) in cells.items():
         gh = grid_h(c); m = np.zeros((gh, GRID_W))
@@ -338,6 +348,26 @@ H1A += [dict(version='sigma 3 deg, participants with error <= 3 deg', **h1a(exce
 frac = float(np.nanmedian([SIGMA_DEG * PPD[p] / RW[(p, c)] for p, c in TRI[['pid', 'clip']].itertuples(index=False)]))
 H1A += [dict(version=f'sigma in video-width units ({frac:.3f})', **h1a(excerpt_level(build(INC, sigma_frac=frac))))]
 H1A += [dict(version='CC instead of NSS (no baseline)', **h1a(excerpt_level(RB, 'cc')))]
+# sensitivity rows added before data collection (preregistration log)
+pr = P.loc[P.included & ~P.geometry_nominal, 'pid'].tolist()
+H1A += [dict(version=f'participants with nominal (fallback) geometry excluded ({len(INC) - len(pr)} dropped)', **h1a(excerpt_level(build(pr))) if len(pr) >= 3 else dict(n=len(pr)))]
+H1A += [dict(version='at least 8 samples per bin', **h1a(excerpt_level(build(INC, min_samples=8))))]
+H1A += [dict(version=f'{POST_CUT} s after each cut dropped', **h1a(excerpt_level(build(INC, drop_post_cut=True))))]
+G_nd = G.copy(); G_nd['u'] = (G_nd.x - G_nd.rect_l) / G_nd.rect_w; G_nd['v'] = (G_nd.y - G_nd.rect_t) / G_nd.rect_h
+G_nd['in_video'] = G_nd.u.between(0, 1, inclusive='left') & G_nd.v.between(0, 1, inclusive='left')
+H1A += [dict(version='drift-uncorrected gaze (primary uses drift-corrected)', **h1a(excerpt_level(build(INC, g_source=G_nd))))]
+def fixations(g, disp_deg=1.5, min_dur=0.1):   # I-DT: keep samples inside windows with dispersion (x range + y range) <= disp_deg lasting >= min_dur s
+    keep = []
+    for _, x in g.sort_values('vt').groupby(['pid', 'clip']):
+        t, px, py, lim = x.vt.values, x.xc.values, x.yc.values, disp_deg * x.ppd.iloc[0]; i, n = 0, len(x)
+        while i < n:
+            j = i
+            while j + 1 < n and np.ptp(px[i:j + 2]) + np.ptp(py[i:j + 2]) <= lim: j += 1
+            if t[j] - t[i] >= min_dur: keep.extend(x.index[i:j + 1]); i = j + 1
+            else: i += 1
+    return g.loc[keep].copy()
+G_fix = fixations(G)
+H1A += [dict(version=f'fixation samples only (I-DT, 1.5 deg, 100 ms; {len(G_fix) / len(G):.0%} of samples kept)', **h1a(excerpt_level(build(INC, g_source=G_fix))))]
 H1A = pd.DataFrame(H1A); display(H1A.round(3))
 
 # adequacy conditions (OSF 5.5)
@@ -441,6 +471,27 @@ if len(H1B) and 'high' in H1B.index:
 """)
 
 code(r"""
+# 7b) Excerpt-level versions of H1b and H1c (temporal dependence of 1-s bins)
+# Bins of one participant x excerpt are serially dependent; averaging them to one value per participant x excerpt removes that dependence.
+def mixed_ex(formula, data):   # as mixed(), but reports whether the fallback without the excerpt component was used
+    data = data.dropna(subset=[v for v in re.findall(r'[A-Za-z_]+', formula) if v in data.columns]).copy(); data['one'] = 1; fb = False
+    try:
+        m = smf.mixedlm(formula, data, groups='one', vc_formula={'pid': '0 + C(pid)', 'clip': '0 + C(clip)'}, re_formula='0').fit(reml=True, method='lbfgs')
+        if not m.converged:
+            fb = True; m = smf.mixedlm(formula, data, groups='one', vc_formula={'pid': '0 + C(pid)'}, re_formula='0').fit(reml=True, method='lbfgs')
+        t = pd.DataFrame(dict(coef=m.params, ci_low=m.conf_int()[0], ci_high=m.conf_int()[1], p=m.pvalues)).drop(index=[i for i in m.params.index if 'Var' in i], errors='ignore')
+        return t.assign(n_obs=len(data), excerpt_component_dropped=fb, note='precision likely overstated' if fb else '').rename_axis('term').reset_index()
+    except Exception as e:
+        print('model failed:', formula, '|', e); return pd.DataFrame()
+BX = B.groupby(['pid', 'clip']).agg(surplus=('surplus', 'mean'), high=('high', 'first'), female=('female', 'first'), lum=('lum', 'mean'), con=('con', 'mean'), mot=('mot', 'mean'), cuts=('cuts', 'mean')).reset_index()
+for v in ['lum', 'con', 'mot', 'cuts']: BX[v + '_z'] = (BX[v] - BX[v].mean()) / BX[v].std()
+H1B_EX = mixed_ex('surplus ~ high + female + lum_z + con_z + mot_z + cuts_z', BX).assign(model='H1b excerpt level (8 K-pop)')
+CX = RB.groupby(['pid', 'clip']).surplus.mean().reset_index().merge(CK[['clip', 'excerpt_index_z', 'female']], on='clip')
+H1C_EX = mixed_ex('surplus ~ excerpt_index_z + female', CX).assign(model='H1c excerpt level (12 excerpts)')
+display(H1B_EX.round(4)); display(H1C_EX.round(4))
+""")
+
+code(r"""
 # 8) H1c: slope of the excerpt-level surplus on the excerpt index over all 12 excerpts; D1 K-pop vs indie
 EL = ES.stack().rename('surplus').reset_index().merge(CK, on='clip')
 FE = FEAT.groupby('clip')[['lum', 'con', 'mot', 'cuts']].mean().reset_index()
@@ -493,6 +544,11 @@ print('Rival explanation check (5.4): H1a by group gender is in the H1a table (f
 display(AOI[(AOI.corpus == 'kpop') & (AOI.gender == 'female')][['clip', 'level', 'face', 'body', 'other']].round(3) if 'body' in AOI else AOI)
 AOI.set_index('clip')[[c for c in ['face', 'body', 'other'] if c in AOI]].plot.bar(stacked=True, figsize=(8, 3.2), color=['#f4a261', '#e76f51', '#8ab17d'])
 plt.ylabel('share of gaze'); plt.title('AOI dwell share per excerpt'); plt.tight_layout(); plt.savefig(FIG / 'AOI_share.png', dpi=150); plt.show()
+""")
+
+md(r"""
+### خطای آشکارساز چهره بر حسب جنسیت گروه
+خطای آشکارساز چهره (YuNet) به تفکیک جنسیت گروه بدون برچسب‌گذاری دستی فریم‌ها قابل محاسبه نیست. این مورد محاسبه نمی‌شود و در گزارش نهایی به‌عنوان **انحراف از پیش‌ثبت** ذکر می‌شود.
 """)
 
 code(r"""
@@ -651,6 +707,7 @@ with pd.ExcelWriter(GZ / 'gaze_results.xlsx', engine='xlsxwriter') as xw:
     ES.reset_index().to_excel(xw, sheet_name='surplus_excerpt', index=False)
     H1A.to_excel(xw, sheet_name='H1a', index=False); ADEQ.to_excel(xw, sheet_name='adequacy', index=False); LOO.to_excel(xw, sheet_name='H1a_leave_one_out', index=False)
     H1B.reset_index().to_excel(xw, sheet_name='H1b', index=False); VIF.to_excel(xw, sheet_name='H1b_VIF', index=False); H1B_audio.reset_index().to_excel(xw, sheet_name='H1b_audio_explor', index=False)
+    H1B_EX.to_excel(xw, sheet_name='H1b_excerpt_level', index=False); H1C_EX.to_excel(xw, sheet_name='H1c_excerpt_level', index=False)
     H1C_T.to_excel(xw, sheet_name='H1c', index=False); D1.to_excel(xw, sheet_name='D1_descriptive', index=False)
     AOI.to_excel(xw, sheet_name='AOI', index=False); AOI_P.to_excel(xw, sheet_name='AOI_participant', index=False)
     FEAT.to_excel(xw, sheet_name='clip_features', index=False)
