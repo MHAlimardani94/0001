@@ -370,6 +370,49 @@ plt.savefig(FIG / 'H1a_individual_differences.png', dpi=150); plt.show()
 """)
 
 code(r"""
+# 6b) SATURATION over participants -> gaze/participant_saturation.xlsx + figures/participant_saturation.png
+# Would more viewers change the result? Random subsets of k included participants (k = 10, 15, 20, ... , all; 40 draws each).
+# For every draw the consensus maps and the surplus are rebuilt from the subset only, then:
+#   rho_clips  = Spearman rho of the 12 excerpt-level mean surpluses with the full-sample values (stability of the consensus)
+#   mean_diff  = H1a estimate (high minus low) in the subset; half_width = 1.96 * SD(d) / sqrt(k) (precision of H1a)
+# Rule fixed in advance: the consensus counts as saturated from the smallest k whose 10th percentile of rho_clips >= .90.
+# Heavy: about (number of sizes x 40) rebuilds; lower SAT_REPS to 20 if it is too slow.
+from scipy.stats import spearmanr
+SAT_REPS, SAT_SHUFFLE = 40, 20
+full_clip = ES.mean(0)
+Nall = len(INC); sizes = sorted(set([k for k in range(10, Nall, 5)] + [Nall]))
+rng_p = np.random.default_rng(2026); rows = []
+for k in sizes:
+    for r in range(SAT_REPS if k < Nall else 1):
+        sub = list(rng_p.choice(INC, k, replace=False)) if k < Nall else list(INC)
+        E = excerpt_level(build(sub, n_shuffle=SAT_SHUFFLE, seed=r))
+        d = (E[HI].mean(1) - E[LO].mean(1)).dropna()
+        rows.append(dict(k=k, rep=r, rho_clips=spearmanr(E.mean(0).reindex(CLIPS), full_clip.reindex(CLIPS), nan_policy='omit')[0],
+                         mean_diff=d.mean(), half_width=1.96 * d.std(ddof=1) / np.sqrt(len(d))))
+    print('k =', k, 'done')
+PSAT_RAW = pd.DataFrame(rows)
+PSAT = PSAT_RAW.groupby('k').agg(rho_clips_median=('rho_clips', 'median'), rho_clips_p10=('rho_clips', lambda x: np.percentile(x, 10)),
+                                 mean_diff_median=('mean_diff', 'median'), mean_diff_p5=('mean_diff', lambda x: np.percentile(x, 5)),
+                                 mean_diff_p95=('mean_diff', lambda x: np.percentile(x, 95)), half_width_median=('half_width', 'median')).reset_index()
+ok = PSAT.loc[(PSAT.k < Nall) & (PSAT.rho_clips_p10 >= .90), 'k']
+K_SAT = int(ok.min()) if len(ok) else None
+print('participants needed for a stable consensus (10th pct rho >= .90):', K_SAT if K_SAT else f'NOT reached below {Nall}')
+with pd.ExcelWriter(GZ / 'participant_saturation.xlsx', engine='xlsxwriter') as xw:
+    PSAT.round(3).to_excel(xw, sheet_name='summary', index=False); PSAT_RAW.to_excel(xw, sheet_name='draws', index=False)
+    pd.DataFrame({'item': ['rule', 'saturation_k', 'n_included', 'draws', 'seed'],
+                  'value': ['smallest k with 10th pct of rho_clips >= .90', K_SAT, Nall, SAT_REPS, 2026]}).to_excel(xw, sheet_name='rule', index=False)
+fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+ax[0].plot(PSAT.k, PSAT.rho_clips_median, marker='o'); ax[0].plot(PSAT.k, PSAT.rho_clips_p10, ls='--', label='10th percentile')
+ax[0].axhline(.90, c='gray', lw=1); ax[0].set_xlabel('participants'); ax[0].set_ylabel('rho with full-sample excerpt surplus'); ax[0].legend(); ax[0].set_title('Consensus stability')
+ax[1].plot(PSAT.k, PSAT.mean_diff_median, marker='o', label='H1a estimate (median)')
+ax[1].fill_between(PSAT.k, PSAT.mean_diff_p5, PSAT.mean_diff_p95, alpha=.2, label='5th-95th pct over subsets')
+ax[1].plot(PSAT.k, PSAT.half_width_median, ls=':', c='k', label='CI half-width')
+ax[1].axhline(0, c='k', lw=.8); ax[1].set_xlabel('participants'); ax[1].legend(); ax[1].set_title('H1a estimate and precision')
+plt.tight_layout(); plt.savefig(FIG / 'participant_saturation.png', dpi=150); plt.show()
+display(PSAT.round(3))
+""")
+
+code(r"""
 # 7) H1b: bin-level mixed model with perceptual controls (K-pop only, 0.5 s after each cut dropped)
 def mixed(formula, data, groups_pid=True):
     data = data.dropna(subset=[v for v in re.findall(r'[A-Za-z_]+', formula) if v in data.columns]).copy(); data['one'] = 1

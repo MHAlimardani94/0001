@@ -138,3 +138,4 @@ For the epistemological chapter: complex realism, metaphor, interdisciplinarity.
 - Saturation: rho_reference p2.5 = .897 (30), .947 (50) → saturated at ~50. §4-3-1.
 - Reliability §4-3-2; V1 rho=.36 [.00,.65] p=.051 (meets .30); reliable-only sensitivity .28 [−.13,.63]; typicality .19; elements .26. §4-3-3.
 - Tertile comparison + qualitative notes §4-3-4; sexualized_framing vs index rho=−.37 p=.047 (alpha .40, hypothesis only). §4-14 pending section removed.
+- 2026-10-17: gaze notebook cell 6b participant saturation (k=10,15,..,N × 40 draws; rule 10th pct rho_clips >= .90; output gaze/participant_saturation.xlsx).
