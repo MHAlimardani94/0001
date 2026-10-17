@@ -20,9 +20,9 @@ Alireza Kia
 
 ## Copyright Page
 
-[Insert Reference: The book's catalog information, including publisher, edition and year of printing, print run, ISBN, Library of Congress and Dewey classification, and cataloging-in-publication (FIPA) data, to be prepared by the publisher]
+[Insert Reference: The book’s catalog information, including publisher, edition and year of printing, print run, ISBN, Library of Congress and Dewey classification, and cataloging-in-publication (FIPA) data, to be prepared by the publisher]
 
-This book is based on the author's MA thesis, *Tabyin-e masʾuliyat-ha-ye ejtemaʿi baray-e tahaqqoq-e jameʿe-ye menha-ye faqr* (Explaining Social Responsibilities for Realizing the Society without Poverty), in the program in Muslim Social Sciences, Faculty of Social Sciences, University of Tehran, September 2024 (Shahrivar 1403 SH), written under the supervision of Dr. Mehdi Hosseinzadeh Yazdi and with Dr. Mohsen Sabourian as advisor.
+This book is based on the author’s MA thesis, *Tabyin-e masʾuliyat-ha-ye ejtemaʿi baray-e tahaqqoq-e jameʿe-ye menha-ye faqr* (Explaining Social Responsibilities for Realizing the Society without Poverty), in the program in Muslim Social Sciences, Faculty of Social Sciences, University of Tehran, September 2024 (Shahrivar 1403 SH), written under the supervision of Dr. Mehdi Hosseinzadeh Yazdi and with Dr. Mohsen Sabourian as advisor.
 
 ---
 
@@ -30,24 +30,24 @@ This book is based on the author's MA thesis, *Tabyin-e masʾuliyat-ha-ye ejtema
 
 This book began as a thesis, but it is not a thesis. A thesis is written for a handful of examiners, and it must show that its author is capable of research. A book is written for readers who want to learn something, and it must show that what it says is worth learning. In the passage from the one to the other, some parts were removed and some were added.
 
-What was removed was mostly the scaffolding of the thesis. The literature review, which formed a separate chapter of the thesis, has been reduced in the book to a few paragraphs in the Introduction and to the "Conceptual Context" that opens each chapter. The account of method, also a separate chapter, has moved to Appendix A. And the long quotations of hadiths, which at times filled whole pages of the thesis, have been limited to the key reports.
+What was removed was mostly the scaffolding of the thesis. The literature review, which formed a separate chapter of the thesis, has been reduced in the book to a few paragraphs in the Introduction and to the “Conceptual Context” that opens each chapter. The account of method, also a separate chapter, has moved to Appendix A. And the long quotations of hadiths, which at times filled whole pages of the thesis, have been limited to the key reports.
 
 What was added is an argument. The thesis had gathered and classified a wealth of material from volumes 3 to 6 of *al-Hayat*. The book seeks to organize this material around a single claim: that in the thought of Mohammad-Reza Hakimi, poverty is neither divinely decreed nor simply the fault of the poor, and that eliminating it is a duty of justice, distributed through a network of responsibilities among the government, the religious scholars, the wealthy and the people. Each chapter is one step in this argument, and the order of the chapters is the order of the steps.
 
-Also added is what prepares the book for the classroom. Each chapter opens with a "Conceptual Context," contains one case study and one analytical box, and closes with a summary of key points and questions for reflection.
+Also added is what prepares the book for the classroom. Each chapter opens with a “Conceptual Context,” contains one case study and one analytical box, and closes with a summary of key points and questions for reflection.
 
 ### Who Is This Book For?
 
-This book is written for graduate students in fields such as Muslim social sciences, the sociology of religion, Islamic economics and social justice studies. Researchers working on Hakimi, the Tafkik ("Separation") School or *al-Hayat* will find in it a systematic reading of part of *al-Hayat*. And for policymakers, workers in welfare and support institutions, and clerics who deal with poverty in practice, Chapter 6 and the Conclusion can serve as a starting point.
+This book is written for graduate students in fields such as Muslim social sciences, the sociology of religion, Islamic economics and social justice studies. Researchers working on Hakimi, the Tafkik (“Separation”) School or *al-Hayat* will find in it a systematic reading of part of *al-Hayat*. And for policymakers, workers in welfare and support institutions, and clerics who deal with poverty in practice, Chapter 6 and the Conclusion can serve as a starting point.
 
 ### How to Read This Book
 
 The book has three parts. Part I (Chapters 1 and 2) diagnoses poverty: what it does and where it comes from. Part II (Chapters 3 and 4) lays the foundations: why eliminating poverty is a duty, and what limits wealth has. Part III (Chapters 5 and 6) writes the prescription: how responsibilities are distributed.
 
-A reader with little time can read the Introduction, Chapter 6 and the Conclusion. But the book's argument begins with the diagnosis, and many of the judgments in the final chapters remain incomplete without the premises laid down in the opening chapters.
+A reader with little time can read the Introduction, Chapter 6 and the Conclusion. But the book’s argument begins with the diagnosis, and many of the judgments in the final chapters remain incomplete without the premises laid down in the opening chapters.
 
-Two further conventions are observed throughout the book. First, wherever Hakimi's views are presented, they appear under his name and with a reference to *al-Hayat*; wherever the analysis is the author's, this too is stated. Second, the hadiths are quoted with their Arabic text and a Persian translation, and the source of each report, as given in *al-Hayat*, appears in a footnote. The citation method is explained in Appendix C.
+Two further conventions are observed throughout the book. First, wherever Hakimi’s views are presented, they appear under his name and with a reference to *al-Hayat*; wherever the analysis is the author’s, this too is stated. Second, the hadiths are quoted with their Arabic text and a Persian translation, and the source of each report, as given in *al-Hayat*, appears in a footnote. The citation method is explained in Appendix C.
 
 ### Acknowledgments
 
-[Insert Reference: The author's acknowledgments to the supervisor and the advisor, the examiners, and others who contributed to shaping this book]
+[Insert Reference: The author’s acknowledgments to the supervisor and the advisor, the examiners, and others who contributed to shaping this book]
