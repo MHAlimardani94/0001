@@ -126,3 +126,6 @@ For the epistemological chapter: complex realism, metaphor, interdisciplinarity.
 - Corpus selection described honestly in ch3 §3-2 as purposive: well-known acts, ~30M+ YouTube views, recent years; criteria were guides, not verified per-video thresholds. Corpus NOT to be expanded (index is relative; stimuli registered).
 - New product-notebook cell 9b (after 9; build_notebook_v2.py + documented + github copy): subsets 30/50/70/90 × 500, seed 2026; rho_reference (all 105 vs subset reference), rho_subset, top/bottom-10 kept. Rule: saturated from smallest size with 2.5th pct rho_reference >= .90. Output tables/saturation_curve.xlsx, figures/saturation_curve.png. Ch4 numbers to be added after the user runs it.
 - Chapter3_Method_v8.docx: new §3-2-1 «اشباع و اندازه پیکره».
+
+## 2026-10-17: lottery phone (site 1.8.3)
+- Thanks page (only after successful /save) shows optional phone field; sent alone as {phone} to POST /contact, never added to D. Worker now stores contacts as c_<uuid> (no time stamp) so they can't be matched to p_ records by time. Download with /contacts?key=READ_KEY; keep separate. Worker must be redeployed.

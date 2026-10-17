@@ -1,7 +1,7 @@
 // Cloudflare Worker for the online eye-tracking study. KV namespace bound as DATA; secret READ_KEY.
 //   GET  /row                    -> next Latin-square row (0..7), from a running counter
 //   POST /save                   -> stores one participant record   (key prefix p_)
-//   POST /contact                -> stores interview contact details separately (key prefix c_)
+//   POST /contact                -> stores a lottery phone number alone (key c_<random>, no time stamp, no participant id)
 //   GET  /count?key=READ_KEY     -> number of participant records
 //   GET  /all?key=READ_KEY       -> all participant records as one JSON file (no contact details)
 //   GET  /contacts?key=READ_KEY  -> contact details only (keep this file separate and encrypted)
@@ -50,7 +50,8 @@ export default {
       const body = await req.text();
       if (body.length > 20_000_000) return new Response('too large', { status: 413, headers: CORS });
       try { JSON.parse(body); } catch { return new Response('bad json', { status: 400, headers: CORS }); }
-      const id = `${path === '/save' ? 'p' : 'c'}_${stamp()}_${crypto.randomUUID().slice(0, 8)}`;
+      // contact keys carry no time stamp, so they cannot be matched to a participant record by time
+      const id = path === '/save' ? `p_${stamp()}_${crypto.randomUUID().slice(0, 8)}` : `c_${crypto.randomUUID()}`;
       await env.DATA.put(id, body);
       if (path === '/save' && env.TG_TOKEN && env.TG_CHAT) ctx.waitUntil(notify(env, body));
       return json({ ok: true, id });

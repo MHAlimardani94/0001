@@ -127,7 +127,12 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 <p id="sendTxt"></p>
 </div>
 
-<div class="card hidden" id="pThanks"><h2>سپاس از شرکت شما 🌷</h2><p id="thanksTxt"></p></div>
+<div class="card hidden" id="pThanks"><h2>سپاس از شرکت شما 🌷</h2><p id="thanksTxt"></p>
+<div id="lotBox" class="hidden" style="margin-top:18px;border-top:1px solid #8884;padding-top:14px">
+<p>در صورت تمایل به شرکت در قرعه‌کشی هدیه‌ی شرکت در آزمایش، لطفاً شماره‌ی موبایل خود را وارد نمایید.</p>
+<p class="muted">شماره جدا از داده‌های آزمایش و بدون هیچ پیوندی با کد شرکت‌کننده ذخیره می‌شود و فقط برای قرعه‌کشی به کار می‌رود.</p>
+<input id="phone" type="tel" inputmode="numeric" dir="ltr" placeholder="09xxxxxxxxx" maxlength="15" style="font-size:18px;padding:8px;width:220px;max-width:100%">
+<button id="bPhone">ثبت شماره</button> <span id="phoneTxt"></span></div></div>
 </div>
 
 <div id="stage"><div id="stageMsg"></div><div id="gate"><div id="gateTxt"></div><button id="gateBtn">ادامه</button></div><video id="stim" playsinline preload="auto"></video><div id="cross">+</div><div id="dot"></div>
@@ -163,7 +168,7 @@ import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from '
 // ===== settings =====
 const API = 'https://phd-kpop-save.m-h-alimardani94.workers.dev';   // address of the save worker (no trailing slash)
 const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8','C9','C10','C11','C12'];        // clips/C1.mp4 ...; levels are in the private key file only
-const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.8.2';
+const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.8.3';
 // Williams-design balanced Latin square for 8 conditions (first-order carry-over balanced)
 const NC = CLIPS.length, WILLIAMS = [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6];
 const LATIN = Array.from({length: NC}, (_, r) => WILLIAMS.map(c => (c + r) % NC));
@@ -451,12 +456,21 @@ $('bSend').onclick = async () => {
   $('bSend').disabled = true; $('sendTxt').textContent = 'در حال ارسال…';
   D.open = {text: $('open1').value.trim()}; D.finished = new Date().toISOString();
   const ok = await post('/save', D);
-  if (ok) { $('pEnd').classList.add('hidden'); $('pThanks').classList.remove('hidden'); $('thanksTxt').textContent = `داده‌های شما با موفقیت ثبت شد. کد شرکت‌کننده: ${pid}`; }
+  if (ok) { $('pEnd').classList.add('hidden'); $('pThanks').classList.remove('hidden'); $('thanksTxt').textContent = `داده‌های شما با موفقیت ثبت شد. کد شرکت‌کننده: ${pid}`; $('lotBox').classList.remove('hidden'); }
   else {
     $('sendTxt').innerHTML = '<span class="err">ارسال ناموفق بود.</span> لطفاً فایل زیر را ذخیره کنید و برای پژوهشگر بفرستید.';
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(D)], {type: 'application/json'})); a.download = `kpop_et_${pid}.json`; a.textContent = 'دانلود فایل داده'; a.style.display = 'block'; $('sendTxt').after(a);
     $('bSend').disabled = false;
   }
+};
+// lottery phone: sent alone to /contact (no participant id, no time stamp in the stored key), never added to D
+$('bPhone').onclick = async () => {
+  const ph = $('phone').value.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9+]/g, '');
+  if (!/^(\+98|0098|0)?9\d{9}$/.test(ph)) { $('phoneTxt').innerHTML = '<span class="err">شماره‌ی موبایل معتبر نیست.</span>'; return; }
+  $('bPhone').disabled = true; $('phoneTxt').textContent = 'در حال ثبت…';
+  const ok = await post('/contact', {phone: ph});
+  if (ok) { $('phone').disabled = true; $('phoneTxt').textContent = 'شماره ثبت شد. سپاس!'; }
+  else { $('bPhone').disabled = false; $('phoneTxt').innerHTML = '<span class="err">ثبت نشد؛ دوباره امتحان کنید.</span>'; }
 };
 </script>
 </body>
