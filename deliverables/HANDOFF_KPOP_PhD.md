@@ -129,3 +129,7 @@ For the epistemological chapter: complex realism, metaphor, interdisciplinarity.
 
 ## 2026-10-17: lottery phone (site 1.8.3)
 - Thanks page (only after successful /save) shows optional phone field; sent alone as {phone} to POST /contact, never added to D. Worker now stores contacts as c_<uuid> (no time stamp) so they can't be matched to p_ records by time. Download with /contacts?key=READ_KEY; keep separate. Worker must be redeployed.
+
+## 2026-10-17: coding received
+- Both coders returned Video_level complete (coder1 23 rows + a note row; coder2 18). Training sheets EMPTY (training step skipped). Approx alpha on V01-V06: group_dance 1, narrative 1, sync 1, gender 1, built_set .95, camera .85, typicality .82, dance_break .69, signature .39, sexualized .44, outfits 0, title_card 0, solo_closeups -.22, formation undefined (all 1). n=6 only.
+- Cell 18 now drops non-V## rows and coerces codes to numeric.

@@ -628,6 +628,8 @@ SH = ['share_sync_dance', 'share_camera_address', 'share_built_set']
 LEVEL = {**{c: 'nominal' for c in EL}, **{c: 'ordinal' for c in SH}, 'typicality_1to5': 'ordinal', 'performers_gender': 'nominal', 'sexualized_framing': 'ordinal'}
 v1 = pd.read_excel(OUT / 'tables' / 'coding_coder1.xlsx', sheet_name='Video_level')
 v2 = pd.read_excel(OUT / 'tables' / 'coding_coder2.xlsx', sheet_name='Video_level')
+v1, v2 = [d[d['code_id'].astype(str).str.fullmatch(r'V\d\d')].copy() for d in (v1, v2)]     # drop note rows typed below the table
+for d in (v1, v2): d[list(LEVEL)] = d[list(LEVEL)].apply(pd.to_numeric, errors='coerce')
 both = v1.merge(v2, on='code_id', suffixes=('_1', '_2'))
 both = both[both[[f'{c}_1' for c in EL]].notna().any(axis=1) & both[[f'{c}_2' for c in EL]].notna().any(axis=1)]   # videos coded by both
 def alpha(c):
