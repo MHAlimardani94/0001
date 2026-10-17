@@ -126,7 +126,7 @@ The Prophet said: “Poverty is harder than being killed.”[^f1-11] Hakimi dist
 
 ### 1. The Death of Personality
 
-Imam ʿAli said: “The poor man is despised, and no one listens to his words.”[^f1-12] This death is harder than the death of the body, because the most important standing any human being has is social personality and human dignity. The hadiths show how this death takes place.
+Imam ʿAli said: “The poor man is despised, and no one listens to his words.”[^f1-12] This death is harder than the death of the body, because the most important standing any human being has is their social personality and human dignity. The hadiths show how this death takes place.
 
 First, poverty makes good qualities appear as their opposite. Imam ʿAli said to his son Imam al-Hasan:[^g-imam-al-hasan] “If the poor man is truthful, they call him a liar; and if he practices renunciation (*zuhd*), they call him ignorant.”[^f1-13][^g-zuhd]
 
@@ -160,7 +160,7 @@ The report cited under the death of personality (“If the poor man is truthful,
 
 ### 5. The Death of Faith
 
-And finally, poverty can kill faith. Three reports say this in closely related terms. The Prophet said: “Poverty comes close to becoming unbelief.”[^f1-19] Imam ʿAli said: “Poverty lies alongside unbelief.”[^f1-20] And Imam al-Sadiq said again: “Poverty comes close to becoming unbelief,” that is, poverty comes close to leading into unbelief.[^f1-21]
+And finally, poverty can kill faith. Three reports say this in closely related terms. The Prophet said: “Poverty comes close to leading into unbelief.”[^f1-19] Imam ʿAli said: “Poverty lies alongside unbelief.”[^f1-20] And Imam al-Sadiq, once again: “Poverty comes close to leading into unbelief.”[^f1-21]
 
 Hakimi’s conclusion is measured: poverty and want, most of the time, prevent believers from remaining believers in practice as well, and from being diligent and attentive in carrying out their religious duties (Hakimi 1395 SH, 4:431). The poor lack the strength and the opportunity to fulfill their obligations properly, and may well be unable to carry out even their elementary religious duties, from the obligatory and the recommended to the permitted and the forbidden and ritual purity.[^g-legal-categories]
 
@@ -194,9 +194,9 @@ This is the same distinction this chapter drew at the outset between essential p
 
 ## The Values That Die with Poverty
 
-What has been said so far concerned mainly the individual. In Hakimi’s logic, however, individual deaths accumulate and turn into a collective death. Poverty and incapacity are among the most important factors in the destruction of social security, political turmoil, national tensions and the spread of licentiousness in society; and, as the reports attest and experience confirms, they destroy morality, manners, culture, religion, upbringing and beliefs.
+What has been said so far concerned mainly the individual. In Hakimi’s logic, however, individual deaths accumulate and turn into a collective death. Poverty and incapacity are among the most important factors behind the destruction of social security, political turmoil, national tensions and the spread of licentiousness in society; and, as the reports attest and experience confirms, they destroy morality, manners, culture, religion, upbringing and beliefs.
 
-Hakimi lists twenty values, the ground for whose presence and growth poverty destroys, each in some way (Hakimi 1395 SH, 4:575):
+Hakimi lists twenty values; in the case of each, poverty in one way or another destroys the ground for its presence and growth (Hakimi 1395 SH, 4:575):
 
 1\. virtue; 2. right (*haqq*); 3. justice; 4. beneficence; 5. *qist* and balance; 6. social order; 7. humanity and freedom; 8. religion and devotion to God; 9. worship (prayer, fasting and the like); 10. reverence for the rites of God; 11. Islamic brotherhood; 12. public courage; 13. readiness for defense; 14. security and peace; 15. happiness; 16. morality and moral formation; 17. human dignity; 18. cultural and intellectual maturity; 19. scientific flourishing; 20. progress and advancement.
 
