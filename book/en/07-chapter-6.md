@@ -126,7 +126,7 @@ The duty of all members of society, according to the first item of Hakimi’s li
 
 ### Keeping Company with the Destitute: A Great Principle
 
-The Quran commands the Prophet: “Keep yourself patiently with those who call upon their Lord morning and evening, seeking His face, and do not let your eyes turn away from them in desire for the adornment of the life of this world” (Q 18:28). The Prophet said: “Blessed is the one who... mingles with the lowly and the destitute.”[^f6-8] (Hakimi 1395 SH, 4:582) And in his testament to Imam ʿAli at the time of his death: “I enjoin you to prayer at its proper time... and to love of the destitute and sitting with them.”[^f6-9]
+The Quran commands the Prophet: “Keep yourself patiently with those who call upon their Lord morning and evening, seeking His face, and do not let your eyes turn away from them in desire for the adornment of the life of this world” (Q 18:28). The Prophet said: “Blessed is the one who... mingles with the lowly and the destitute.”[^f6-8] (Hakimi 1395 SH, 4:582) And in his final injunctions to Imam ʿAli at the time of his death: “I enjoin you to prayer at its proper time... and to love of the destitute and sitting with them.”[^f6-9]
 
 A hadith of the Prophet addressed to Abu Dharr links this companionship to the struggle against the arrogance of power. The Prophet said that most of those who go to hell are the arrogant. A man asked: Is there anyone who escapes pride? He replied: “Yes: whoever wears wool, rides a donkey, milks the sheep, and sits with the destitute.”[^f6-10] (Hakimi 1395 SH, 4:583)
 
