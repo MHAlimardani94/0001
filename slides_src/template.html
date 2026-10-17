@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صنعت فرهنگ و نگاه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#3a2758; --ink2:#6c5a8a; --mute:#9a8bb3;
+  --pink:#ff7eb9; --bubble:#ffb6dc; --lav:#b9a3ff; --mint:#7fe3c4; --sky:#8ccaff; --butter:#ffd86e; --peach:#ffb199;
+  --glass:rgba(255,255,255,.62); --line:rgba(58,39,88,.12);
+  --r:28px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff3fa;color:var(--ink);
+  font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;z-index:0;
+  background:radial-gradient(60vmax 60vmax at 85% 10%,#ffd3ec 0,transparent 60%),
+             radial-gradient(55vmax 55vmax at 5% 90%,#dcd2ff 0,transparent 60%),
+             radial-gradient(45vmax 45vmax at 60% 70%,#c9f6e8 0,transparent 60%),
+             linear-gradient(160deg,#fff1f9,#f3eeff 55%,#effbff)}
+#fx{position:fixed;inset:0;z-index:1;pointer-events:none}
+#stage{position:fixed;inset:0;z-index:2;perspective:1900px;perspective-origin:50% 45%}
+.slide{position:absolute;inset:3.2vh 3vw 10vh;border-radius:var(--r);
+  background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  border:2px solid rgba(255,255,255,.85);
+  box-shadow:0 30px 80px -30px rgba(160,60,140,.35),inset 0 1px 0 #fff;
+  padding:clamp(18px,3.2vw,48px) clamp(18px,3.6vw,56px);
+  overflow-y:auto;overflow-x:hidden;
+  transform-style:preserve-3d;backface-visibility:hidden;
+  transition:transform 1s cubic-bezier(.7,0,.2,1),opacity .8s ease;
+  opacity:0;pointer-events:none;transform:rotateY(-75deg) translateZ(-500px) scale(.8)}
+.slide.prev{transform:rotateY(75deg) translateZ(-500px) scale(.8)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide::-webkit-scrollbar{width:8px}.slide::-webkit-scrollbar-thumb{background:var(--bubble);border-radius:9px}
+@media (prefers-reduced-motion:reduce){.slide{transition:opacity .3s}.slide,.slide.prev{transform:none}}
+
+/* type */
+.kicker{align-self:flex-start;width:fit-content;display:inline-flex;align-items:center;gap:.5em;font-weight:800;font-size:clamp(12px,1.05vw,15px);letter-spacing:.02em;
+  color:#fff;background:linear-gradient(90deg,var(--pink),var(--lav));padding:.35em 1em;border-radius:99px;box-shadow:0 6px 18px -6px var(--pink)}
+h1{font-weight:900;font-size:clamp(28px,4.4vw,64px);line-height:1.25;margin:.35em 0 .2em}
+h2{font-weight:900;font-size:clamp(22px,2.6vw,40px);line-height:1.35;margin:.45em 0 .5em}
+h3{font-weight:800;font-size:clamp(16px,1.45vw,21px);margin:.2em 0 .45em}
+p,li,td,th{font-size:clamp(14px,1.18vw,17.5px);line-height:1.95}
+.lead{font-size:clamp(15px,1.4vw,21px);color:var(--ink2);line-height:1.9;max-width:62em}
+.small{font-size:clamp(12px,.95vw,14px);color:var(--ink2);line-height:1.8}
+.cite{font-family:Vazirmatn,Tahoma;direction:ltr;unicode-bidi:isolate;color:var(--ink2);font-size:.86em;white-space:nowrap}
+.en{direction:ltr;unicode-bidi:isolate}
+b,strong{font-weight:800}
+.hl{background:linear-gradient(transparent 55%,rgba(255,126,185,.35) 55%);padding:0 .15em}
+.hl2{background:linear-gradient(transparent 55%,rgba(127,227,196,.45) 55%);padding:0 .15em}
+.hl3{background:linear-gradient(transparent 55%,rgba(185,163,255,.45) 55%);padding:0 .15em}
+
+/* layout */
+.grid{display:grid;gap:clamp(12px,1.6vw,24px)}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.g64{grid-template-columns:1.5fr 1fr}.g46{grid-template-columns:1fr 1.5fr}
+@media (max-width:900px){.g2,.g3,.g4,.g64,.g46{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.72);border-radius:22px;padding:clamp(14px,1.5vw,22px);
+  border:1.5px solid rgba(255,255,255,.95);box-shadow:0 14px 40px -22px rgba(120,60,160,.45);position:relative;overflow:hidden}
+.card.pk{background:linear-gradient(150deg,#fff,#ffe3f1)} .card.lv{background:linear-gradient(150deg,#fff,#ece5ff)}
+.card.mt{background:linear-gradient(150deg,#fff,#dcfaf0)} .card.sk{background:linear-gradient(150deg,#fff,#e1f1ff)}
+.card.bt{background:linear-gradient(150deg,#fff,#fff3cf)}
+.card h3 .dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;margin-left:.4em;vertical-align:-.05em;
+  background:radial-gradient(circle at 30% 30%,#fff,var(--c,var(--pink)) 55%);box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+.card p{margin:.2em 0}
+ul.clean{margin:.2em 0;padding-inline-start:1.2em}ul.clean li{margin:.15em 0}
+ul.clean li::marker{color:var(--pink)}
+.quote{border-radius:18px;padding:12px 18px;background:rgba(255,255,255,.55);border:1.5px dashed var(--bubble);font-style:normal}
+.quote::before{content:"«";color:var(--pink);font-weight:900;font-size:1.6em;line-height:0;vertical-align:-.3em;margin-left:.2em}
+.pill{display:inline-block;padding:.12em .7em;border-radius:99px;font-weight:700;font-size:.82em;background:#fff;border:1.5px solid var(--line);margin:.12em}
+.pill.ok{background:#d9f8ee;border-color:#7fe3c4}.pill.no{background:#ffe0ee;border-color:#ff9ac7}.pill.mid{background:#fff3cc;border-color:#ffd86e}
+.stat{font-weight:900;font-size:clamp(34px,4.4vw,68px);line-height:1;background:linear-gradient(120deg,var(--pink),var(--lav));
+  -webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;unicode-bidi:isolate}
+.statlbl{font-size:clamp(12px,1vw,15px);color:var(--ink2);margin-top:.4em;line-height:1.7}
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:rgba(255,255,255,.7);border-radius:18px;overflow:hidden}
+.t th{background:linear-gradient(90deg,#ffd6ea,#e6dcff);font-weight:800;text-align:right;padding:.55em .8em;font-size:clamp(12px,1vw,15px)}
+.t td{padding:.45em .8em;border-top:1px solid var(--line);font-size:clamp(12px,1vw,15px);line-height:1.7;vertical-align:top}
+.t tr:hover td{background:rgba(255,182,220,.18)}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* controls */
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:.4em 0 .6em}
+.ctrl label{font-weight:700;font-size:clamp(12px,1vw,15px)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:min(320px,70vw);height:10px;border-radius:99px;
+  background:linear-gradient(90deg,var(--mint),var(--sky),var(--lav),var(--pink));outline:none;direction:ltr}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;cursor:grab;
+  background:radial-gradient(circle at 32% 30%,#fff 0,#ffd0e7 30%,var(--pink) 75%);border:3px solid #fff;box-shadow:0 6px 16px -4px rgba(255,80,160,.7)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;cursor:grab;background:var(--pink);border:3px solid #fff}
+.btn{font-family:inherit;font-weight:800;font-size:clamp(12px,1vw,15px);border:0;border-radius:99px;padding:.55em 1.2em;cursor:pointer;color:#fff;
+  background:linear-gradient(120deg,var(--pink),var(--lav));box-shadow:0 8px 20px -8px var(--pink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)} .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.on{background:linear-gradient(120deg,var(--mint),var(--sky));color:var(--ink)}
+.readout{font-weight:900;color:var(--pink);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.chart{width:100%;position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible;direction:ltr}
+.chart text{font-family:Vazirmatn,Tahoma;fill:var(--ink2);font-size:12px}
+.chart .ax line,.chart .ax path{stroke:rgba(58,39,88,.18)}
+.handle{cursor:grab}.handle:active{cursor:grabbing}
+.tag{font-size:.78em;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:.1em .55em}
+.schem{display:inline-block;font-size:.75em;font-weight:800;background:#fff3cc;border:1.5px dashed #e6b800;border-radius:8px;padding:.1em .6em;color:#7a5a00}
+
+/* tooltip */
+#tip{position:fixed;z-index:50;pointer-events:none;background:rgba(58,39,88,.92);color:#fff;border-radius:12px;padding:.45em .8em;
+  font-size:13px;line-height:1.7;opacity:0;transition:opacity .15s;max-width:280px;box-shadow:0 10px 30px -10px #000}
+
+/* nav */
+#nav{position:fixed;z-index:5;left:0;right:0;bottom:2.2vh;display:flex;justify-content:center;align-items:center;gap:14px;pointer-events:none}
+#nav>*{pointer-events:auto}
+#dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:62vw;background:rgba(255,255,255,.6);padding:8px 12px;border-radius:99px;
+  backdrop-filter:blur(10px);border:1.5px solid #fff}
+#dots button{width:11px;height:11px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#e7d9f2;transition:all .35s}
+#dots button.on{width:30px;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--lav))}
+#dots button.sec{background:#ffc9e3}
+.navb{width:46px;height:46px;border-radius:50%;border:2px solid #fff;cursor:pointer;font-size:20px;font-weight:900;color:var(--ink);
+  background:radial-gradient(circle at 30% 30%,#fff,#ffd6ec);box-shadow:0 10px 24px -10px var(--pink)}
+#count{font-weight:800;color:var(--ink2);font-size:13px;min-width:56px;text-align:center;background:rgba(255,255,255,.7);border-radius:99px;padding:4px 10px}
+#help{position:fixed;z-index:5;top:1.2vh;left:1.4vw;font-size:12px;color:var(--ink2);background:rgba(255,255,255,.6);border-radius:99px;padding:3px 12px}
+@media (max-width:700px){#help{display:none}#dots{max-width:58vw}.slide{inset:1.5vh 2.5vw 11vh}}
+
+/* chain */
+.chainwrap{position:relative;width:100%;height:clamp(300px,46vh,460px);touch-action:none}
+.chainwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);width:clamp(150px,15vw,210px);padding:12px 14px;border-radius:20px;text-align:center;cursor:grab;user-select:none;touch-action:none;
+  border:2px solid #fff;box-shadow:0 16px 36px -16px rgba(120,40,140,.6);transition:box-shadow .2s}
+.node:active{cursor:grabbing;box-shadow:0 22px 50px -14px rgba(255,80,160,.8)}
+.node b{display:block;font-size:clamp(13px,1.1vw,16px)}.node span{font-size:clamp(11px,.9vw,13px);color:var(--ink2);line-height:1.6;display:block}
+.flow{stroke-dasharray:6 10;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.bob{animation:bob 6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.fadeup{opacity:0;transform:translateY(16px);transition:all .7s cubic-bezier(.2,.7,.2,1)}
+.slide.active .fadeup{opacity:1;transform:none}
+.slide.active .d1{transition-delay:.15s}.slide.active .d2{transition-delay:.3s}.slide.active .d3{transition-delay:.45s}.slide.active .d4{transition-delay:.6s}.slide.active .d5{transition-delay:.75s}
+.steps{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.step{flex:1 1 150px;position:relative;border-radius:20px;padding:12px 14px;background:rgba(255,255,255,.75);border:1.5px solid #fff;box-shadow:0 10px 28px -18px rgba(120,60,160,.6)}
+.step .n{position:absolute;top:-12px;right:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:13px;
+  background:linear-gradient(135deg,var(--pink),var(--lav))}
+.step h3{margin-top:.5em}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2);align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:5px;vertical-align:-1px}
+.cover-orb{position:absolute;border-radius:50%;filter:blur(.5px);opacity:.9}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="fx"></canvas>
+<div id="help">← → یا کشیدن برای جابه‌جایی · F تمام‌صفحه</div>
+<div id="tip"></div>
+<main id="stage">
+
+<!-- 1 COVER -->
+<section class="slide" data-sec="آغاز">
+  <div style="position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center">
+    <div class="cover-orb bob" style="width:22vmin;height:22vmin;left:4%;top:8%;background:radial-gradient(circle at 30% 30%,#fff,#ffb6dc 45%,#ff7eb9)"></div>
+    <div class="cover-orb bob" style="width:12vmin;height:12vmin;left:6%;bottom:6%;animation-delay:-2s;background:radial-gradient(circle at 30% 30%,#fff,#c9b8ff 45%,#9e86ff)"></div>
+    <div class="cover-orb bob" style="width:8vmin;height:8vmin;left:12%;top:48%;animation-delay:-4s;background:radial-gradient(circle at 30% 30%,#fff,#a8f0d8 45%,#5fd3b0)"></div>
+    <span class="kicker fadeup">رساله‌ی دکتری جامعه‌شناسی · گزارش پیشرفت · مهر ۱۴۰۵</span>
+    <h1 class="fadeup d1" style="max-width:15em">بازسازی شناختی نقد صنعت فرهنگ آدورنو</h1>
+    <p class="lead fadeup d2" style="max-width:34em">آزمون پیامد تجربی <span class="hl">استانداردسازی</span> در موزیک‌ویدئوهای کی‌پاپ: از فرم محصول تا <span class="hl2">همگرایی نگاه</span> بیننده</p>
+    <div class="fadeup d3" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:1em">
+      <span class="pill">۱۰۵ موزیک‌ویدئو</span><span class="pill">۳۳ ویدئوی ایندی مرجع</span><span class="pill">شاخص InternVideo2</span><span class="pill">۱۶ شاخص MIR</span><span class="pill">کدگذاری انسانی ۳۰ ویدئو</span><span class="pill">ردیابی نگاه وبکمی · ۱۲ قطعه</span><span class="pill">پیش‌ثبت OSF</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ROADMAP -->
+<section class="slide" data-sec="آغاز">
+  <span class="kicker">نقشه‌ی ارائه</span>
+  <h2>از یک جمله‌ی آدورنو تا یک عدد قابل ابطال</h2>
+  <div class="grid g3">
+    <div class="card pk fadeup d1"><h3><span class="dot"></span>۱. مسئله و نظریه</h3><ul class="clean"><li>شکاف پژوهشی</li><li>مفاهیم آدورنویی</li><li>نقدها و ادبیات رقیب</li><li>زنجیره‌ی استنتاج و پل شناختی</li><li>تبیین‌های رقیب</li></ul></div>
+    <div class="card lv fadeup d2"><h3><span class="dot" style="--c:var(--lav)"></span>۲. پرسش‌ها و روش</h3><ul class="clean"><li>شش پرسش و سه فرضیه</li><li>معماری دو مطالعه</li><li>پیکره و شاخص متوازن</li><li>MIR و نگاشت سازه‌ها</li><li>کدگذاری انسانی</li></ul></div>
+    <div class="card mt fadeup d3"><h3><span class="dot" style="--c:var(--mint)"></span>۳. یافته‌ها و ادامه</h3><ul class="clean"><li>اعتبار، اشباع و روایی شاخص</li><li>دو تیپ، ایندی، تکرار، صدا</li><li>انتخاب محرک‌ها</li><li>طرح ردیابی نگاه و قاعده‌ی داوری</li><li>وضعیت، محدودیت‌ها و منابع</li></ul></div>
+  </div>
+  <p class="small fadeup d4" style="margin-top:1em">نمودارهای دارای <span class="tag">دستگیره</span> زنده‌اند: روی داده‌ی واقعی ماتریس شباهت ۱۰۵×۱۰۵ دوباره محاسبه می‌شوند. هر جا تصویر صرفاً مفهومی است با برچسب <span class="schem">شماتیک؛ داده نیست</span> مشخص شده است.</p>
+</section>
+
+<!-- 3 PROBLEM / GAP -->
+<section class="slide" data-sec="مسئله">
+  <span class="kicker">مسئله</span>
+  <h2>آیا می‌توان یک حلقه از نقد صنعت فرهنگ را چنان صورت‌بندی کرد که <span class="hl">رد تجربی</span> آن ممکن باشد؟</h2>
+  <div class="grid g64">
+    <div>
+      <p class="lead">آدورنو می‌گوید ساختار استاندارد <q>به واکنش‌های استاندارد</q> می‌انجامد <span class="cite">(Adorno, 1941, para. 14)</span>. رساله این جمله را «حلقه‌ی آزمون‌پذیر» می‌نامد: گذار از <b>استانداردسازی فرم</b> به <b>سازمان‌یافتگی مواجهه</b>. ادعا کوچک و صریح نگه داشته می‌شود: پیامدی مشتق از نظریه، همراه با فرض‌های کمکی نام‌برده، که حمایت از آن اثبات نظریه نیست <span class="cite">(Meehl, 1990)</span>.</p>
+      <table class="t fadeup d2"><tr><th>بدنه‌ی ادبیات</th><th>شکاف</th><th>پرسش</th></tr>
+      <tr><td>نظریه‌ی آدورنو</td><td>بازسازی آزمون‌پذیری از حلقه‌ی فرم تا مواجهه برای محصولات تصویری نیست</td><td class="num">RQ1</td></tr>
+      <tr><td>مخاطب فعال و تولید فرهنگ</td><td>سازمان‌یافتگی توجه در سطح پیش‌معنایی سنجیده نشده</td><td class="num">RQ3, RQ6</td></tr>
+      <tr><td>ادبیات کی‌پاپ</td><td>شاخص شباهت نسبی فرم میان ویدئوها و پیوندش با رفتار مخاطب نیست</td><td class="num">RQ2, RQ3</td></tr>
+      <tr><td>علوم شناختی و ردیابی چشم</td><td>پیوند ساختار پیکره‌ی محصولات با همگرایی نگاه در یک ژانر آزموده نشده</td><td class="num">RQ3–RQ5</td></tr></table>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card pk fadeup d1"><h3>آدورنو</h3><p class="small">ادعای فرمی و تجربی دارد، ولی شاخص ندارد.</p></div>
+      <div class="card lv fadeup d2"><h3>تولید فرهنگ و پژوهش محاسباتی</h3><p class="small">شاخص دارند، ولی مواجهه را نمی‌سنجند.</p></div>
+      <div class="card mt fadeup d3"><h3>ادبیات کی‌پاپ</h3><p class="small">از صنعت و هواداری می‌گوید، نه از فرم.</p></div>
+      <div class="card sk fadeup d4"><h3>علوم شناختی</h3><p class="small">سازوکار دارد، ولی به ساختار پیکره‌ی محصولات فرهنگی وصل نشده.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ADORNO CONCEPTS -->
+<section class="slide" data-sec="نظریه">
+  <span class="kicker">مفاهیم آدورنویی به‌کاررفته</span>
+  <h2>استانداردسازی: کلِ از پیش داده و جزءِ جایگزین‌پذیر</h2>
+  <div class="grid g2">
+    <div class="card pk fadeup d1"><h3><span class="dot"></span>استانداردسازی <span class="en small">standardization</span></h3>
+      <p>بنیادی‌ترین ویژگی موسیقی عامه‌پسند، از ساختار کلی تا جزئیات <span class="cite">(Adorno, 1941, para. 3)</span>. در اثر جدی جزء معنایش را از کل می‌گیرد؛ در موسیقی عامه‌پسند <span class="hl">«هر جزء جایگزین‌پذیر است»</span> و چون چرخ‌دنده کار می‌کند <span class="cite">(para. 5, 7)</span>.</p>
+      <p class="small"><b>دو پیامد برای رساله:</b> (۱) استانداردسازی <span class="hl">نسبی و رابطه‌ای</span> است؛ پس با <b>شباهت نسبی میان محصولات</b> عملیاتی می‌شود. (۲) استاندارد با «ساده» یکی نیست <span class="cite">(para. 13)</span>؛ شاخص باید ساختاری باشد، نه سنجه‌ی سادگی.</p></div>
+    <div class="card lv fadeup d2"><h3><span class="dot" style="--c:var(--lav)"></span>شبه‌فردیت‌سازی <span class="en small">pseudo-individualization</span></h3>
+      <p>پوشاندن تولید انبوهِ استوار بر استانداردسازی در هاله‌ی انتخاب آزاد <span class="cite">(Adorno, 1941, para. 23)</span>؛ نوع‌بندی‌ها و برندها <q>علامت‌های هویتی برای تمایز میان چیزی که در واقع بی‌تمایز است</q> <span class="cite">(para. 26)</span>. محصولاتِ <q>به‌صورت مکانیکی متمایز</q> در نهایت یکی‌اند <span class="cite">(Horkheimer &amp; Adorno, 1947/2002, p. 97)</span>.</p>
+      <p class="small"><b>هشدار روش‌شناختی:</b> این مفهوم هر تفاوتی را هضم می‌کند و خطر ابطال‌ناپذیری دارد. پاسخ رساله: شاخص پیش از دیدن داده‌ی نگاه تعریف شده و ادعا به پیامدی مشخص محدود است.</p></div>
+    <div class="card mt fadeup d3"><h3><span class="dot" style="--c:var(--mint)"></span>همیشه‌همان و یخ‌زدن قاعده‌ها</h3>
+      <p>تازگی‌ها <q>جلوه‌هایی محاسبه‌شده</q>اند که به همیشه‌همان چاشنی می‌زنند <span class="cite">(Adorno, 1962/1976a, p. 26)</span>؛ قاعده‌های رقابتی در فرایندی تاریخی «یخ می‌زنند» <span class="cite">(Adorno, 1941, para. 18)</span>. ← انتظار E4 (افزایش زمانی).</p></div>
+    <div class="card sk fadeup d4"><h3><span class="dot" style="--c:var(--sky)"></span>صنعت در تصویر و تمایز دو مؤلفه</h3>
+      <p>آدورنو تلویزیون و فیلم را نیز تحلیل کرد <span class="cite">(Adorno, 1954; 1966/1981)</span> و میان استانداردسازی فرم و عقلانی‌سازی توزیع تمایز گذاشت <span class="cite">(Adorno, 1975/2001, p. 100)</span>. انتقال به موزیک‌ویدئو صریحاً یک <b>بازسازی میان‌وجهی</b> نامیده می‌شود.</p></div>
+  </div>
+</section>
+
+<!-- 5 FORM TO EXPERIENCE -->
+<section class="slide" data-sec="نظریه">
+  <span class="kicker">از فرم تا تجربه</span>
+  <h2>سه سطح پیوند فرم و مواجهه در متن آدورنو</h2>
+  <div class="grid g3">
+    <div class="card pk fadeup d1"><h3>۱. شنیدن: پسرفت و بازشناسی بی‌زحمت</h3>
+      <p><q>ترکیب به‌جای شنونده گوش می‌دهد</q> و واکنش شرطی می‌پرورد <span class="cite">(Adorno, 1941, para. 16)</span>. بازشناسی بی‌زحمت جای شناخت را می‌گیرد؛ «احساس بی‌زحمتی» که توجه را برمی‌انگیزد و فرو می‌نشاند <span class="cite">(para. 33)</span>.</p></div>
+    <div class="card lv fadeup d2"><h3>۲. ادراک: شماتیسم ازپیش‌ساخته</h3>
+      <p>صنعت فرهنگ کار کانتیِ پیوند کثرت حسی با مفهوم را از فاعل می‌ستاند و <q>شماتیسم را به‌مثابه نخستین خدمتش به مشتری عرضه می‌کند</q> <span class="cite">(Horkheimer &amp; Adorno, 1947/2002, p. 98)</span>. جزئیات «کلیشه‌های آماده‌اند».</p></div>
+    <div class="card mt fadeup d3"><h3>۳. فراغت: حواس‌پرتی و بی‌توجهی</h3>
+      <p>سرگرمی ادامه‌ی کار مکانیزه است <span class="cite">(p. 109)</span>؛ چارچوب ذهنی موسیقی عامه‌پسند هم‌زمان حواس‌پرتی و بی‌توجهی است و به شیوه‌ی تولید وابسته است <span class="cite">(Adorno, 1941, para. 29–30)</span>.</p></div>
+  </div>
+  <div class="card bt fadeup d4" style="margin-top:16px"><h3>آنچه رساله برمی‌دارد و آنچه کنار می‌گذارد</h3>
+    <div class="grid g2"><p><b>برمی‌دارد:</b> فرم تکرارشونده ← پیش‌بینی‌پذیری ← پاسخ‌های نزدیک‌به‌هم. این بخش به زبان شناختی ترجمه و در <b>رفتار نگاه</b> مشاهده‌پذیر می‌شود.</p>
+    <p><b>کنار می‌گذارد:</b> جنبه‌ی هنجاری و تاریخی (بی‌ارادگی، فرمانبری، بازگشت به جامعه). این حذف عمدی است و در بحث نظری می‌ماند. همگرایی نگاه هرگز «انفعال» یا «معنای مشترک» خوانده نمی‌شود.</p></div></div>
+</section>
+
+<!-- 6 CRITIQUES -->
+<section class="slide" data-sec="نظریه">
+  <span class="kicker">نقدها، بازسازی‌ها و ادبیات رقیب</span>
+  <h2>آدورنو در برابر سه سنت</h2>
+  <div class="grid g3">
+    <div class="card pk fadeup d1"><h3>مخاطب فعال</h3><p>مناقشه‌ی بنیامین و آدورنو <span class="cite">(Benjamin, 1936/2008; Adorno &amp; Benjamin, 1999)</span>؛ رمزگذاری و رمزگشایی <span class="cite">(Hall, 1980)</span>؛ لذت و مقاومت <span class="cite">(Fiske, 1989)</span>؛ فرهنگ هواداری <span class="cite">(Jenkins, 1992, 2006)</span>؛ نقد موسیقی‌شناختی <span class="cite">(Middleton, 1990; Gendron, 1986; Frith, 1996)</span>.</p>
+      <p class="small"><b>پاسخ رساله:</b> معنا باز است، اما سطح <b>پیش‌معنایی توجه</b> سنجیده نشده؛ RQ6 همگرایی نگاه را از همگرایی معنا جدا می‌کند.</p></div>
+    <div class="card lv fadeup d2"><h3>جامعه‌شناسی تولید فرهنگ</h3><p>از ایدئولوژی به ساختار سازمانی <span class="cite">(Peterson &amp; Berger, 1975; Hirsch, 1972; DiMaggio, 1977; Lopes, 1992; Hesmondhalgh, 2013)</span>.</p>
+      <p class="small"><b>پاسخ رساله:</b> سازوکار صنعتی فرض کمکی است و این‌جا سنجیده نمی‌شود؛ مقایسه با ایندی کره‌ای (سازمان تولید متفاوت) فقط توصیفی است.</p></div>
+    <div class="card mt fadeup d3"><h3>همگنی در داده‌های محاسباتی</h3><p>تکامل موسیقی پاپ <span class="cite">(Serrà et al., 2012; Mauch et al., 2015)</span>؛ تمایز بهینه <span class="cite">(Askin &amp; Mauskapf, 2017)</span>؛ تحلیل فرهنگی <span class="cite">(Manovich, 2020; Bail, 2014; DiMaggio et al., 2013)</span>؛ <span class="cite">Interiano et al., 2018</span>.</p>
+      <p class="small"><b>پاسخ رساله:</b> شاخص همگنی را می‌سنجد؛ گام تازه پیوند آن با <b>رفتار مخاطب</b> است.</p></div>
+  </div>
+  <div class="card sk fadeup d4" style="margin-top:16px"><h3>کی‌پاپ به‌مثابه مورد</h3>
+    <p>نظام تولید آیدل، پلتفرمی‌شدن و هواداری، موزیک‌ویدئو به‌مثابه فرمی که نه تصویر و نه موسیقی در آن اصلی نیست <span class="cite">(K. H. Kim, 2022, p. 112)</span>، نوع‌شناسی محاسباتی تصاویر <span class="cite">(Lee, 2025)</span>، ردیابی چشم در اجرای رقص <span class="cite">(Lee &amp; Kim, 2024)</span>، تقسیم کار گسترده‌ی آهنگسازی <span class="cite">(Lie, 2022; Parc &amp; S. D. Kim, 2020)</span> و بستر مخاطبان ایرانی.</p></div>
+</section>
+
+<!-- 7 CHAIN (interactive) -->
+<section class="slide" data-sec="نظریه" data-init="initChain">
+  <span class="kicker">منطق استنتاج · <span class="en">drag the nodes</span></span>
+  <h2>زنجیره‌ی چهارحلقه‌ای: هر حلقه، پشتوانه‌ای از جنس دیگر</h2>
+  <p class="small">گره‌ها را بکشید. خط‌چین‌های متحرک جهت استنتاج را نشان می‌دهند؛ برچسب‌های صورتی سه «لغزش» ممکن میان حلقه‌ها هستند.</p>
+  <div class="chainwrap" id="chain">
+    <svg id="chainsvg"></svg>
+    <div class="node" data-x="88" data-y="28" style="background:linear-gradient(150deg,#fff,#ffd6ea)"><b>الف. نظری</b><span>کل از پیش داده، جزء جایگزین‌پذیر؛ فرم، مواجهه را سازمان می‌دهد</span><span class="cite">بازسازی متن آدورنو</span></div>
+    <div class="node" data-x="63" data-y="70" style="background:linear-gradient(150deg,#fff,#e4dbff)"><b>ب. عملیاتی</b><span>شباهت نسبی ساختار بصری، نشانگر استانداردسازی نسبی</span><span class="cite">تعریف عملیاتی، روایی سازه</span></div>
+    <div class="node" data-x="37" data-y="28" style="background:linear-gradient(150deg,#fff,#d4f7ea)"><b>ج. شناختی</b><span>فرم تکرارشونده الگو می‌سازد؛ بیننده می‌آموزد و پیش‌بینی می‌کند</span><span class="cite">اصل پیوندی؛ سنجیده نمی‌شود</span></div>
+    <div class="node" data-x="12" data-y="70" style="background:linear-gradient(150deg,#fff,#d9edff)"><b>د. رفتاری</b><span>پیش‌بینی‌پذیری بیشتر ↔ نگاه سازمان‌یافته‌تر میان بینندگان</span><span class="cite">ردیابی چشم؛ پیامد اصلی</span></div>
+  </div>
+  <div class="grid g3 small">
+    <div><b class="readout">لغزش ۱</b> یکی‌گرفتن شباهت محاسباتی با «صنعتی‌بودن»</div>
+    <div><b class="readout">لغزش ۲</b> جهش از «مخاطب منفعل» به «نگاه همگرا» بدون استدلال صریح</div>
+    <div><b class="readout">لغزش ۳</b> نسبت‌دادن هر همگرایی به نظریه، با وجود برجستگی، حرکت و مرکزگرایی <span class="cite">(Mital et al., 2011; Smith &amp; Mital, 2013)</span></div>
+  </div>
+</section>
+
+<!-- 8 COGNITIVE BRIDGE -->
+<section class="slide" data-sec="نظریه">
+  <span class="kicker">پل شناختی</span>
+  <h2>چرا ساختار مشترک باید به نگاه مشترک برسد؟</h2>
+  <div class="steps">
+    <div class="step fadeup d1"><span class="n">۱</span><h3>یادگیری آماری</h3><p class="small">نوزاد هشت‌ماهه آماره‌های انتقال را بی‌آموزش صریح فرا می‌گیرد <span class="cite">(Saffran et al., 1996)</span>؛ یادگیری آماری سازوکار «فرهنگ‌پذیری سبکی» است <span class="cite">(Pearce, 2018)</span>.</p></div>
+    <div class="step fadeup d2"><span class="n">۲</span><h3>انتظار و پیش‌بینی</h3><p class="small">«انتظار شیرین» <span class="cite">(Huron, 2006)</span>؛ پردازش پیش‌بینانه: مغز پیوسته پیش‌بینی می‌سازد و خطا را به‌روز می‌کند <span class="cite">(Clark, 2013; Friston, 2010)</span>.</p></div>
+    <div class="step fadeup d3"><span class="n">۳</span><h3>روانی پردازش</h3><p class="small">محرک روان‌تر، تجربه‌ی مثبت‌تر <span class="cite">(Reber et al., 2004)</span>؛ اثر مواجهه‌ی صرف <span class="cite">(Zajonc, 1968)</span>. هم‌ارز <b>ساختاری</b> بازشناسی بی‌زحمت، نه هم‌ارز هنجاری.</p></div>
+    <div class="step fadeup d4" style="background:linear-gradient(150deg,#fff,#ffe1f0)"><span class="n">۴</span><h3>توجه پیش‌بینانه</h3><p class="small">بینندگانی که الگوی مشترک آموخته‌اند به نقاط پیش‌بینی‌پذیر مشابه نگاه می‌کنند ← <b>همگرایی نگاه</b>. کم‌پشتوانه‌ترین حلقه و همان چیزی که آزموده می‌شود.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card lv fadeup d4"><h3>ادبیات ردیابی چشم در تصویر پویا</h3><p class="small">هم‌زمانی توجه در فیلم <span class="cite">(Smith, 2012; Loschky et al., 2015; Mital et al., 2011)</span>؛ صدا هم‌زمانی را افزایش می‌دهد ولی در مواد تدوین‌شده تصویر غالب است <span class="cite">(Batten &amp; Smith, 2018)</span>؛ گرایش مرکزی <span class="cite">(Tatler, 2007)</span>.</p></div>
+    <div class="card mt fadeup d5"><h3>مرز ادعا</h3><p class="small">زنجیره‌ی شناختی <b>فرض کمکی</b> است و در این رساله سنجیده نمی‌شود. آشنایی ویژگی بیننده است و استانداردسازی ویژگی محصول؛ طرح، بینندگان را ثابت نگه می‌دارد و محصولات درون یک ژانر را مقایسه می‌کند.</p></div>
+  </div>
+</section>
+
+<!-- 9 RIVALS -->
+<section class="slide" data-sec="نظریه">
+  <span class="kicker">تبیین‌های رقیب ثبت‌شده</span>
+  <h2>همگرایی نگاه دلایل دیگری هم دارد</h2>
+  <div class="grid g4">
+    <div class="card pk fadeup d1"><h3>برجستگی و سطح پایین</h3><p class="small">حرکت، کنتراست، چهره و مرکز قاب نگاه را می‌کشند <span class="cite">(Mital et al., 2011)</span>. <b>تدبیر:</b> H1b با کنترل روشنایی، کنتراست، حرکت و برش در بازه‌های یک‌ثانیه‌ای.</p></div>
+    <div class="card lv fadeup d2"><h3>برجستگی به‌مثابه فرم</h3><p class="small">در کی‌پاپ برجستگی تصادفی نیست و ابزار صنعت برای هدایت توجه است؛ کنترل کامل آن ممکن است خود سازوکار را حذف کند. پس ضعیف‌شدن رابطه با کنترل‌ها H1a را باطل نمی‌کند.</p></div>
+    <div class="card mt fadeup d3"><h3>تخصص و آشنایی</h3><p class="small"><span class="cite">(Gegenfurtner et al., 2011; Brams et al., 2019)</span>؛ چهره‌های آشنا نگاه را جذب می‌کنند <span class="cite">(Thomas et al., 2018)</span>. <b>تدبیر:</b> آشنایی پس از هر قطعه ثبت و متغیر کمکی می‌شود.</p></div>
+    <div class="card bt fadeup d4"><h3>بدن جنسی‌شده</h3><p class="small">نگاه به بخش‌های جنسی‌شده‌ی بدن می‌رود و می‌ماند <span class="cite">(Gervais et al., 2013)</span>. <b>تدبیر:</b> تقابل مردانه‌ی تمیزتر، «ناحیه‌ی تقریبی زیر چهره»، گزارش جداگانه‌ی دو قطعه‌ی زنانه‌ی پایین.</p></div>
+  </div>
+</section>
+
+<!-- 10 RQs -->
+<section class="slide" data-sec="پرسش‌ها">
+  <span class="kicker">پرسش‌های پژوهش</span>
+  <h2>شش پرسش در سه جفت</h2>
+  <table class="t fadeup d1">
+    <tr><th style="width:4.5em">کد</th><th>پرسش</th><th style="width:12em">جایگاه</th></tr>
+    <tr><td class="num">RQ1</td><td>نقد صنعت فرهنگ آدورنو چه رابطه‌ای میان محصولات از حیث فرم برقرار می‌کند و چه پیامدی برای مواجهه دارد؟</td><td><span class="pill">نظری</span></td></tr>
+    <tr><td class="num">RQ2</td><td>شباهت ساختاری بصری میان موزیک‌ویدئوهای کی‌پاپ چگونه توزیع شده، کدام محصولات به الگوی مشترک نزدیک‌ترند و این نزدیکی بر کدام ویژگی‌ها تکیه دارد؟</td><td><span class="pill ok">محصول · پاسخ داده شد</span></td></tr>
+    <tr><td class="num">RQ3</td><td>آیا قطعه‌های پراستانداردتر با همگرایی نگاه بیشتر میان بینندگان همراه‌اند؟</td><td><span class="pill mid">برآورد اصلی · اثبات مفهوم</span></td></tr>
+    <tr><td class="num">RQ4</td><td>آیا رابطه با کنترل روشنایی، کنتراست، حرکت و برش برقرار می‌ماند؟</td><td><span class="pill mid">ثانویه</span></td></tr>
+    <tr><td class="num">RQ5</td><td>تکرار درون یک ویدئو در تصویر و صدا چه نسبتی با استانداردسازی میان محصولات دارد؟</td><td><span class="pill ok">مکمل · پاسخ داده شد</span></td></tr>
+    <tr><td class="num">RQ6</td><td>آیا همگرایی نگاه با همگرایی معنایی در گزارش مخاطبان همراه است؟</td><td><span class="pill mid">اکتشافی</span></td></tr>
+  </table>
+</section>
+
+<!-- 11 HYPOTHESES -->
+<section class="slide" data-sec="پرسش‌ها">
+  <span class="kicker">فرضیه‌ها</span>
+  <h2>سه فرضیه‌ی رفتاری و یک قاعده‌ی داوری ثبت‌شده</h2>
+  <div class="grid g3">
+    <div class="card pk fadeup d1"><h3><span class="tag">H1a</span> اصلی</h3><p>در تماشای سمعی‌بصری عادی، قطعه‌های کورسی پراستانداردتر <b>مازاد همگرایی</b> نگاه بیشتری پدید می‌آورند.</p><p class="small">فقط درباره‌ی همین ۸ قطعه؛ مقایسه‌ی دو دسته، نه رابطه‌ی پیوسته؛ رابطه، نه علت.</p></div>
+    <div class="card lv fadeup d2"><h3><span class="tag">H1b</span> ثانویه</h3><p>رابطه پس از کنترل روشنایی، کنتراست، حرکت و برش (بازه‌های یک‌ثانیه‌ای، بدون نیم‌ثانیه‌ی پس از برش) دیده می‌شود.</p><p class="small">ماندن رابطه یعنی «با این کنترل‌ها توضیح داده نشد»؛ بازه‌ها مستقل نیستند؛ در صورت برازش‌نشدن مدل کامل، نامعین.</p></div>
+    <div class="card mt fadeup d3"><h3><span class="tag">H1c</span> ثانویه</h3><p>در ۱۲ قطعه (۸ کی‌پاپ + ۴ ایندی) روی مقیاس مشترک، مازاد همگرایی با شاخص قطعه بالا می‌رود.</p><p class="small">ایندی نقطه‌ی مرجع بیرونی است تا «نبود اثر» از «استاندارد بودن کل نظام» جدا شود.</p></div>
+  </div>
+  <table class="t fadeup d4" style="margin-top:16px">
+    <tr><th>الگوی نتیجه</th><th>داوری</th><th>نتیجه‌ی مجاز</th><th>نتیجه‌ی غیرمجاز</th></tr>
+    <tr><td>تفاضل درون‌فردی مثبت، CI بالای صفر</td><td><span class="pill ok">سازگار با H1a</span></td><td>در این نمونه‌ی کوچک و این ۸ قطعه، قطعه‌های پراستاندارد با همگرایی بیشتر همراه بودند</td><td>اثبات انفعال، ادعای علّی، تعمیم</td></tr>
+    <tr><td>برآورد صفر یا منفی</td><td><span class="pill no">ناسازگار</span></td><td>با این عملیاتی‌سازی شاهدی دیده نشد</td><td>رد نظریه‌ی صنعت فرهنگ</td></tr>
+    <tr><td>مثبت ولی CI شامل صفر</td><td><span class="pill mid">نامعین</span></td><td>برآورد و دامنه گزارش می‌شود</td><td>تفسیر به سود هر طرف</td></tr>
+    <tr><td>مشاهده از خط پایه‌ی درهم‌ریخته بالاتر نیست</td><td><span class="pill mid">بی‌داوری</span></td><td>همگرایی از گرایش مرکزی جدا نشده</td><td>هر داوری درباره‌ی H1a</td></tr>
+  </table>
+</section>
+
+<!-- 12 ARCHITECTURE -->
+<section class="slide" data-sec="روش">
+  <span class="kicker">معماری پژوهش</span>
+  <h2>دو مطالعه، یک زنجیره</h2>
+  <div class="steps">
+    <div class="step fadeup d1"><span class="n">۱</span><h3>پیکره</h3><p class="small">۱۰۵ موزیک‌ویدئو (۷۷ زن، ۲۸ مرد)، ۲۰۱۸ تا ۲۰۲۶؛ ۳۳ ایندی از ۳۰ هنرمند</p></div>
+    <div class="step fadeup d2"><span class="n">۲</span><h3>شاخص بصری</h3><p class="small">InternVideo2، مرجع متوازن، ۴ نسخه‌ی حساسیت</p></div>
+    <div class="step fadeup d2"><span class="n">۳</span><h3>MIR و تکرار</h3><p class="small">۱۶ شاخص صوتی، خودشباهتی، نامزد کورس</p></div>
+    <div class="step fadeup d3"><span class="n">۴</span><h3>اعتبار و روایی</h3><p class="small">E1، E2، اشباع، کدگذاری انسانی، V1</p></div>
+    <div class="step fadeup d4"><span class="n">۵</span><h3>محرک‌ها</h3><p class="small">۸ کورس کی‌پاپ + ۴ ایندی، ۲۰ ثانیه</p></div>
+    <div class="step fadeup d5" style="background:linear-gradient(150deg,#fff,#ffe1f0)"><span class="n">۶</span><h3>ردیابی نگاه</h3><p class="small">برخط، وبکم، حدود ۳۰ نفر معتبر</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card lv fadeup d3"><h3>موضع پارادایمی</h3><p class="small">واقع‌گرایی انتقادی: سازه‌ی نظری مستقیم مشاهده نمی‌شود و از راه نشانگرهای ناقص با فرض‌های کمکی صریح ردگیری می‌شود.</p></div>
+    <div class="card mt fadeup d4"><h3>سه منزلت تحلیل</h3><p class="small"><b>برآوردی</b> (H1a)، <b>ثانویه</b> (H1b، H1c، V1) و <b>اکتشافی</b> (MIR، زمانی، معنایی). منزلت هر تحلیل پیش از داده ثبت شده.</p></div>
+    <div class="card pk fadeup d5"><h3>روایی کاربرد مدل</h3><p class="small">اعتبار خود مدل پیش‌فرض است؛ آنچه وارسی می‌شود روایی کاربرد آن برای این سازه است <span class="cite">(Messick, 1995; Borsboom et al., 2004)</span>.</p></div>
+  </div>
+</section>
+
+<!-- 13 CORPUS -->
+<section class="slide" data-sec="روش" data-init="initCorpus">
+  <span class="kicker">پیکره</span>
+  <h2>نمونه‌گیری هدفمند، پیکره‌ی قفل‌شده پیش از شاخص</h2>
+  <div class="grid g46">
+    <div>
+      <div class="card pk fadeup d1"><h3>معیارهای راهنما</h3><ul class="clean small"><li>گروه‌ها و هنرمندان شناخته‌شده</li><li>حدود ۳۰ میلیون بازدید یوتیوب یا بیشتر</li><li>سال‌های اخیر (معیار راهنما در زمان گردآوری، نه آستانه‌ی وارسی‌شده برای هر ویدئو)</li></ul></div>
+      <div class="card lv fadeup d2" style="margin-top:14px"><h3>چرا هدفمند؟</h3><p class="small">فهرست کاملی از همه‌ی موزیک‌ویدئوهای کی‌پاپ وجود ندارد که بتوان از آن تصادفی نمونه گرفت. پیکره پیش از ساخت شاخص ثابت شد و پس از دیدن نتایج چیزی افزوده یا حذف نشد.</p></div>
+      <div class="card mt fadeup d3" style="margin-top:14px"><h3>پیکره‌ی مرجع ایندی</h3><p class="small">۳۳ ویدئو از ۳۰ هنرمند (۲۰۲۱ تا ۲۰۲۶)؛ ایندی یعنی جایگاهی در ساختار تولید (غیرآیدل، بیرون از نظام کارآموزی)، نه یک ژانر صوتی. ادغام نمی‌شود.</p></div>
+    </div>
+    <div class="card fadeup d2"><h3>توزیع سال انتشار به تفکیک جنسیت</h3><div class="chart" id="yearChart"></div>
+      <div class="legend"><span><i style="background:var(--pink)"></i>زن (۷۷)</span><span><i style="background:var(--sky)"></i>مرد (۲۸)</span><span class="small">· ۸۱ ویدئو از ۲۰۲۲ تا ۲۰۲۴</span></div></div>
+  </div>
+</section>
+
+<!-- 14 PIPELINE + BALANCED (interactive) -->
+<section class="slide" data-sec="روش" data-init="initBalanced">
+  <span class="kicker">شاخص استانداردسازی بصری · <span class="en">live</span></span>
+  <h2>از فریم تا عدد: شاخص متوازن</h2>
+  <div class="steps small" style="margin-bottom:12px">
+    <div class="step"><span class="n">۱</span><b>پنجره‌ی ۸ ثانیه</b><br>گام ۴ ثانیه، ۸ فریم، ۲۲۴×۲۲۴</div>
+    <div class="step"><span class="n">۲</span><b class="en">InternVideo2-CLIP-S</b><br>بردار ۵۱۲بعدی واحد <span class="cite">(Wang et al., 2024)</span></div>
+    <div class="step"><span class="n">۳</span><b>میانگین پنجره‌ها</b><br>بردار ویدئو، شباهت کسینوسی زوجی</div>
+    <div class="step"><span class="n">۴</span><b>مرجع متوازن</b><br><span class="en">I(m) = ½·S<sub>F</sub>(m) + ½·S<sub>M</sub>(m)</span> ← z</div>
+  </div>
+  <div class="grid g64">
+    <div class="card">
+      <div class="ctrl"><label>وزن مرجع زنانه <span class="readout" id="wv">0.50</span></label><input type="range" id="w" min="0" max="1" step="0.01" value="0.5">
+        <button class="btn ghost" id="wRaw">مرجع خام (≈۰٫۷۳)</button><button class="btn ghost" id="wBal">متوازن (۰٫۵۰)</button></div>
+      <div class="chart" id="stripChart"></div>
+      <div class="legend"><span><i style="background:var(--pink)"></i>ویدئوی گروه زن</span><span><i style="background:var(--sky)"></i>ویدئوی گروه مرد</span><span class="small">هر نقطه یک ویدئو؛ محاسبه‌ی زنده از ماتریس شباهت</span></div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card pk"><div class="stat" id="dval">0.28</div><div class="statlbl">اختلاف استانداردشده‌ی زن و مرد (d کوهن) در همین وزن</div></div>
+      <div class="card lv small"><b>چرا متوازن؟</b> ۷۳٪ پیکره زنانه است؛ با مرجع خام اکثریت به‌طور مکانیکی «معمولی‌تر» دیده می‌شود. در فصل ۴: d خام <span class="num">1.27</span> ← متوازن <span class="num">0.28</span>. بدون این تصمیم، انتخاب قطعه‌های پراستاندارد عملاً انتخاب ویدئوهای زن می‌شد.</div>
+      <div class="card mt small"><b>عدد مطلق تفسیر نمی‌شود.</b> بازنمایی‌ها در مخروطی باریک جمع‌اند <span class="cite">(Liang et al., 2022)</span>: میانگین شباهت <span class="num">0.855</span> ≈ مربع طول بردار میانگین <span class="num">0.925²</span>. فقط رتبه و z معنا دارد.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 MAP scatter -->
+<section class="slide" data-sec="یافته‌ها" data-init="initMap">
+  <span class="kicker">RQ2 · نقشه‌ی پیکره</span>
+  <h2>فضای شباهت ۱۰۵ ویدئو: دو تیپ و دو سر طیف</h2>
+  <div class="grid g64">
+    <div class="card">
+      <div class="ctrl"><label>برجسته‌سازی ویدئوهای با z بالاتر از <span class="readout" id="zv">-3.20</span></label><input type="range" id="zt" min="-3.2" max="1.5" step="0.05" value="-3.2">
+        <button class="btn ghost" data-g="all">همه</button><button class="btn ghost" data-g="F">فقط زن</button><button class="btn ghost" data-g="M">فقط مرد</button></div>
+      <div class="chart" id="mapChart"></div>
+      <p class="small">مقیاس‌بندی چندبعدی کلاسیک روی فاصله‌ی <span class="en">1 − cosine</span>؛ اندازه‌ی حباب = شاخص متوازن. نشانگر را روی هر حباب ببرید. دو محور نخست حدود ۴۷٪ ساختار را نشان می‌دهند و بخش زیادی دیده نمی‌شود.</p>
+    </div>
+    <div>
+      <table class="t small"><tr><th>رتبه</th><th>ویدئو</th><th>z</th></tr>
+        <tr><td>۱</td><td class="en">aespa · Supernova</td><td class="num">+1.45</td></tr>
+        <tr><td>۲</td><td class="en">BABYMONSTER · CHOOM</td><td class="num">+1.38</td></tr>
+        <tr><td>۳</td><td class="en">NMIXX · O.O</td><td class="num">+1.23</td></tr>
+        <tr><td>۴</td><td class="en">aespa · Armageddon</td><td class="num">+1.23</td></tr>
+        <tr><td>۵</td><td class="en">NMIXX · DASH</td><td class="num">+1.22</td></tr>
+        <tr><td colspan="3" style="text-align:center">⋯</td></tr>
+        <tr><td>۱۰۱</td><td class="en">BABYMONSTER · I LIKE IT</td><td class="num">−2.28</td></tr>
+        <tr><td>۱۰۲</td><td class="en">BTS · Take Two</td><td class="num">−2.38</td></tr>
+        <tr><td>۱۰۳</td><td class="en">V · FRI(END)S</td><td class="num">−2.87</td></tr>
+        <tr><td>۱۰۴</td><td class="en">NewJeans · Super Shy</td><td class="num">−3.01</td></tr>
+        <tr><td>۱۰۵</td><td class="en">KISS OF LIFE · Sticky</td><td class="num">−3.06</td></tr></table>
+      <div class="card lv small" style="margin-top:12px"><b>E3 · دو تیپ:</b> انسجام درون زن <span class="num">0.881</span>، درون مرد <span class="num">0.868</span>، میان دو گروه <span class="num">0.814</span>. ولی نرخ برش، چهره، کلوزآپ و روشنایی تقریباً برابرند؛ تمایز از ویژگی‌های ساده نمی‌آید و ممکن است بازتاب ظاهر اجراکنندگان باشد.</div>
+      <div class="card pk small" style="margin-top:12px">یک گروه می‌تواند هر دو سر را داشته باشد: BABYMONSTER در رتبه‌ی ۲ و ۱۰۱. شاخص ویژگی <b>ویدئو</b> است، نه گروه.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 VALIDITY CHECKS -->
+<section class="slide" data-sec="یافته‌ها" data-init="initChecks">
+  <span class="kicker">E1 و E2 · اعتبار محاسباتی</span>
+  <h2>شاخص چیزی جز آنچه باید، نمی‌سنجد؟</h2>
+  <div class="grid g2">
+    <div class="card"><h3>E1 · تبیین‌های رقیب ساده (قاعده: |rho| کمتر از ۰٫۳۰)</h3><div class="chart" id="e1Chart"></div>
+      <p class="small">همبستگی شاخص با تکرار درون ویدئو عملاً صفر است: شاخص همان تمایزی را حفظ می‌کند که آدورنو میان <b>تکرار درون قطعه</b> و <b>طرح مشترک میان قطعه‌ها</b> می‌گذارد.</p></div>
+    <div class="card"><h3>E2 · پایداری در برابر تعریف شاخص (قاعده: rho ≥ ۰٫۶۰)</h3><div class="chart" id="e2Chart"></div>
+      <p class="small">نسخه‌ی سطح پنجره (<span class="num">0.603</span>) درست در مرز است. هفت نسخه در گزارش اکتشافی عملاً یک بعد داشتند (بزرگ‌ترین مقدار ویژه <span class="num">6.60</span> از ۷). پایداری فقط درون یک مدل بازنمایی نشان داده شده است.</p></div>
+  </div>
+</section>
+
+<!-- 17 SATURATION (interactive) -->
+<section class="slide" data-sec="یافته‌ها" data-init="initSat">
+  <span class="kicker">اشباع پیکره · <span class="en">live resampling</span></span>
+  <h2>چرا ۱۰۵؟ رتبه‌بندی از حدود ۵۰ ویدئو پایدار است</h2>
+  <div class="grid g2">
+    <div class="card"><h3>نتیجه‌ی ثبت‌شده (۵۰۰ نمونه در هر اندازه)</h3><div class="chart" id="satChart"></div>
+      <div class="legend"><span><i style="background:var(--lav)"></i>میانه</span><span><i style="background:var(--pink)"></i>صدک ۲٫۵</span><span><i style="background:#bbb"></i>آستانه‌ی ۰٫۹۰</span></div>
+      <p class="small">قاعده‌ی از پیش ثابت: کوچک‌ترین اندازه‌ای که صدک ۲٫۵ آن دست‌کم ۰٫۹۰ باشد. در ۳۰ ویدئو <span class="num">0.897</span> (زیر مرز)، در ۵۰ ویدئو <span class="num">0.947</span>. ماندن در ده‌تای بالا: ۸۰٪ ← ۸۸٪ ← ۹۳٪ ← ۹۵٪.</p></div>
+    <div class="card"><h3>خودتان امتحان کنید</h3>
+      <div class="ctrl"><label>اندازه‌ی پیکره‌ی مرجع <span class="readout" id="nv">50</span></label><input type="range" id="sn" min="15" max="100" step="1" value="50"><button class="btn" id="srun">۱۵۰ قرعه</button></div>
+      <div class="chart" id="satHist"></div>
+      <p class="small" id="satOut">هر قرعه: زیرنمونه‌ی تصادفی نقش پیکره‌ی مرجع را می‌گیرد، شاخص متوازن هر ۱۰۵ ویدئو دوباره ساخته و همبستگی رتبه‌ای آن با شاخص کامل محاسبه می‌شود.</p></div>
+  </div>
+</section>
+
+<!-- 18 RELIABILITY (draggable threshold) -->
+<section class="slide" data-sec="یافته‌ها" data-init="initAlpha">
+  <span class="kicker">کدگذاری انسانی · <span class="en">drag the threshold</span></span>
+  <h2>پایایی دو کدگذار مستقل روی ۶ ویدئوی مشترک</h2>
+  <div class="grid g64">
+    <div class="card"><div class="chart" id="alphaChart"></div><p class="small">خط آستانه را بکشید؛ آستانه‌ی ثبت‌شده <span class="num">0.67</span> است <span class="cite">(Krippendorff)</span>. <span id="alphaOut" class="readout"></span></p></div>
+    <div class="grid" style="align-content:start">
+      <div class="card lv small"><b>طرح:</b> دو کدگذار مستقل، ۳۰ ویدئو از دو سر و میانه‌ی توزیع، دفترچه‌ی کد نسخه‌ی ۴، کدگذاری کور نسبت به شاخص.</div>
+      <div class="card pk small"><b>انحراف گزارش‌شده:</b> مرحله‌ی آموزش (۳ ویدئوی تمرینی و گفت‌وگو درباره‌ی تعریف‌ها) انجام نشد.</div>
+      <div class="card bt small"><b>شیوع بالا:</b> لباس‌های متعدد و کارت عنوان: آلفا ۰ با ۸۳٪ توافق؛ ژست جمعی: محاسبه‌نشدنی. این عناصر در پیکره عملاً ثابت‌اند.</div>
+      <div class="card mt small"><b>پیامد:</b> قاب‌بندی جنسی‌شده، حرکت شاخص و نمای نزدیک تکی از استدلال کمّی کنار می‌روند و فقط اکتشافی‌اند.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 V1 -->
+<section class="slide" data-sec="یافته‌ها" data-init="initV1">
+  <span class="kicker">V1 · روایی همگرا</span>
+  <h2>شواهد اولیه و محدود برای روایی همگرا</h2>
+  <div class="grid g64">
+    <div class="card"><h3>همبستگی رتبه‌ای شاخص با سنجه‌های انسانی (۳۰ ویدئو)</h3><div class="chart" id="v1Chart"></div>
+      <p class="small">نقطه = برآورد؛ میله = فاصله‌ی اطمینان ۹۵٪ بوت‌استرپ (برای دو سنجه‌ی پایین گزارش نشده). خط‌چین صورتی = آستانه‌ی ثبت‌شده‌ی <span class="num">0.30</span>.</p></div>
+    <div class="grid" style="align-content:start">
+      <div class="card pk"><div class="stat">.36</div><div class="statlbl">انطباق با قالب · CI <span class="num">[.00, .65]</span> · <span class="num">p = .051</span><br>از آستانه می‌گذرد، اما ضعیف</div></div>
+      <div class="card lv small"><b>سه قید:</b> CI پهن با حد پایین نزدیک صفر؛ نمونه از دو سر و میانه آمده و همبستگی را بزرگ‌تر نشان می‌دهد؛ فقط با مقوله‌های پایا <span class="num">0.28</span>.</div>
+      <div class="card mt small"><b>صورت‌بندی:</b> شاخص بصری <span class="hl2">بخشی از قالب اجرای آیدل را که انسان می‌بیند می‌سنجد، اما با آن یکی نیست.</span> کدگذاران قالبی‌بودن را بیشتر با «حال‌وهوا» داوری کرده‌اند، شاخص به اسکلت اجرا حساس‌تر است.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 TERTILES -->
+<section class="slide" data-sec="یافته‌ها" data-init="initTert">
+  <span class="kicker">اسکلت یا سطح؟</span>
+  <h2>اسکلت اجرا همراه شاخص پله‌پله بالا می‌رود</h2>
+  <div class="grid g64">
+    <div class="card"><div class="ctrl"><button class="btn on" data-t="el">عناصر (۰ تا ۱)</button><button class="btn ghost" data-t="sh">سهم‌ها و داوری‌ها</button></div>
+      <div class="chart" id="tertChart"></div>
+      <div class="legend"><span><i style="background:var(--sky)"></i>سه‌ک پایین</span><span><i style="background:var(--butter)"></i>میانه</span><span><i style="background:var(--pink)"></i>بالا</span><span class="small">ردیف‌های ستاره‌دار پایایی کافی ندارند</span></div></div>
+    <div class="grid" style="align-content:start">
+      <div class="card pk small"><b>سر بالا:</b> هر ده ویدئو رقص گروهی در کورس و بریک رقص دارند. تمایز در رنگ و فضا جست‌وجو می‌شود: «فضای اداری و سرد و سفید»، «آخرالزمانی و تکنولوژیک». یک کدگذار درباره‌ی یکی از پراستانداردترین‌ها: <q>تمایزی ندارد</q>.</div>
+      <div class="card sk small"><b>سر پایین:</b> بی‌قالب نیست (۶٫۷۵ عنصر از ۸)؛ تفاوت در وزن عناصر است: رقص کمتر، داستان بیشتر، مکان واقعی بیشتر. «انگار اصلاً کی‌پاپ نیست».</div>
+      <div class="card lv small"><b>خوانش:</b> «الگوی توصیفی سازگار با شبه‌فردیت‌سازی»: میان دو سر تفاوت در خود اسکلت است؛ درون سر بالا اسکلت ثابت می‌ماند و تمایز به سطح می‌رود.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 BODY -->
+<section class="slide" data-sec="یافته‌ها">
+  <span class="kicker">یافته‌ی غیرمنتظره · فرضیه، نه نتیجه</span>
+  <h2>بدن به‌جای قالب؟</h2>
+  <div class="grid g3">
+    <div class="card pk fadeup d1"><div class="stat">−.37</div><div class="statlbl">همبستگی قاب‌بندی جنسی‌شده با شاخص · <span class="num">p = .047</span></div></div>
+    <div class="card lv fadeup d2"><div class="stat">.9 → .2</div><div class="statlbl">میانگین قاب‌بندی جنسی‌شده در ده‌تای پایین زنانه در برابر ده‌تای بالا</div></div>
+    <div class="card bt fadeup d3"><div class="stat">α = .40</div><div class="statlbl">پایایی همین مقوله: زیر آستانه؛ پس فقط فرضیه</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card mt fadeup d3"><h3>خوانش محتوایی</h3><p class="small">ویدئوی زنانه‌ای که از قالب اجرای گروهی استودیویی فاصله می‌گیرد، جذابیت را از راه بدن تأمین می‌کند: بدن به‌مثابه <b>راهبرد جایگزین جلب توجه</b>، نه بخشی از قالب.</p></div>
+    <div class="card sk fadeup d4"><h3>خوانش روش‌شناختی</h3><p class="small">در جفت زنانه‌ی پایین، سطح شاخص و قاب‌بندی بدن کاملاً هم‌پوشان‌اند؛ اثرشان جداشدنی نیست. شاخص در این جفت تا حدی «استودیو در برابر مکان واقعی» را می‌سنجد. جفت مردانه تقابل تمیزتر است.</p></div>
+  </div>
+</section>
+
+<!-- 22 INDIE -->
+<section class="slide" data-sec="یافته‌ها" data-init="initIndie">
+  <span class="kicker">E6 · کالیبره‌کردن با ایندی کره‌ای</span>
+  <h2>عدد ۰٫۸۵ با یک نقطه‌ی مرجع معنا پیدا می‌کند</h2>
+  <div class="grid g46">
+    <div class="grid" style="align-content:start">
+      <div class="card"><h3>انسجام درونی (۳۰ ویدئو، از هر گروه یکی)</h3><div class="chart" id="cohChart"></div>
+        <p class="small">در همه‌ی زیرمجموعه‌ها کی‌پاپ منسجم‌تر بود (احتمال <span class="num">1.000</span>). هیچ ویدئوی ایندی از ویدئوی میانه‌ی کی‌پاپ کی‌پاپ‌گونه‌تر نیست.</p></div>
+      <div class="card lv small"><b>تفکیک‌پذیری نامتقارن:</b> دقت متوازن <span class="num">0.77</span> (خط پایه <span class="num">0.50</span>)؛ ایندی ۱۰۰٪ درست، کی‌پاپ فقط ۵۳٪. قرارداد کی‌پاپ <b>ناحیه‌ای متمرکز</b> است، نه مرزی انحصاری.</div>
+    </div>
+    <div class="card"><h3>کدام ویژگی‌ها دو پیکره را جدا می‌کنند؟ (d کوهن، کی‌پاپ منهای ایندی)</h3><div class="chart" id="featChart"></div>
+      <p class="small">رنگ پررنگ: معنادار پس از اصلاح هولم. تدوین تند (۳۴٫۳ در برابر ۱۴٫۶ برش در دقیقه)، اجرای گروهی و چهره‌محوری. ایندی مرجعی توصیفی است، نه گروه کنترل.</p></div>
+  </div>
+</section>
+
+<!-- 23 REPETITION/TIME/E5 -->
+<section class="slide" data-sec="یافته‌ها">
+  <span class="kicker">RQ5 · E4 · E5</span>
+  <h2>استانداردسازی بدون تکرار، بدون روند زمانی روشن</h2>
+  <div class="grid g3">
+    <div class="card pk fadeup d1"><h3>RQ5 · تکرار ≠ استانداردسازی</h3><div class="stat">.001</div><div class="statlbl">همبستگی تکرار بصری درون ویدئو با شاخص</div>
+      <p class="small">ویدئو می‌تواند درون خود متنوع باشد و هم‌زمان با الگوی مشترک منطبق. تکرار، ابزار «پلاگینگ» است؛ استانداردسازی، طرح مشترک میان آثار <span class="cite">(Adorno, 1941)</span>.</p></div>
+    <div class="card lv fadeup d2"><h3>E4 · یخ‌زدن قاعده‌ها؟</h3><div class="stat">−.097</div><div class="statlbl">شیب سالانه (واحد z) در مدل آمیخته با اثر تصادفی گروه · <span class="num">p = .166</span></div>
+      <p class="small">E4 تأیید نشد. نبود افزایش با اثبات ثبات یکی نیست؛ بیشتر ویدئوها از ۲۰۲۲ تا ۲۰۲۴‌اند. شاید قاعده‌ها پیش از دوره‌ی پیکره «یخ زده‌اند».</p></div>
+    <div class="card mt fadeup d3"><h3>E5 · نوع‌وارگی ویژگی‌ها</h3><div class="stat">.296</div><div class="statlbl">همبستگی شاخص با نزدیکی به مرکز پیکره در ویژگی‌های ساده · <span class="num">p = .002</span></div>
+      <p class="small">هم‌جهت و متوسط؛ شاخص به ویژگی‌های ساده تقلیل‌پذیر نیست. همبستگی با <b>مقدار</b> ویژگی‌ها همه ضعیف‌اند (|rho| کمتر از ۰٫۲۴).</p></div>
+  </div>
+</section>
+
+<!-- 24 MIR mapping -->
+<section class="slide" data-sec="یافته‌ها">
+  <span class="kicker">MIR · منطق</span>
+  <h2>نگاشت سازه‌های آدورنو به شاخص‌های موسیقایی</h2>
+  <p class="small">صدا به‌صورت تک‌کاناله ۲۲۰۵۰ هرتز، گام نیم‌ثانیه، با کتابخانه‌ی متن‌باز <span class="en">librosa</span> <span class="cite">(McFee et al., 2015; Müller, 2015)</span>؛ به‌جای ویژگی‌های اختصاصی اسپاتیفای <span class="cite">(Nie, 2025)</span>. ژانر برساخته‌ای اجتماعی است <span class="cite">(Lena &amp; Peterson, 2008)</span> و کروما بر نظام تنال غربی تکیه دارد.</p>
+  <table class="t fadeup d1">
+    <tr><th>سازه</th><th>شاخص</th><th>جهت استانداردتر</th><th>قید</th></tr>
+    <tr><td>استانداردسازی ریتمیک</td><td>تمپو، نظم ضرب، قدرت آغازه‌ها</td><td>نظم بیشتر، تمپوی نزدیک به میانه</td><td>گروو را نمی‌سنجد؛ خطای دو برابر/نصف تمپو</td></tr>
+    <tr><td>طرح‌وارگی هارمونیک</td><td>وضوح کلید <span class="cite">(Krumhansl, 1990)</span>، آکورد با قالب ۲۴ سه‌صدا <span class="cite">(Fujishima, 1999)</span>، آنتروپی</td><td>آنتروپی کمتر، پیشرفت‌های رایج بیشتر</td><td>برآورد قالبی آکورد پرخطاست؛ «غنا» خوانده نمی‌شود</td></tr>
+    <tr><td>فرم و جایگزین‌پذیری بخش‌ها</td><td>مرز بخش با منحنی تازگی <span class="cite">(Foote, 2000)</span></td><td>طول بخش‌های یکنواخت‌تر</td><td>بند و کورس تا حدی قرارداد ژانر است</td></tr>
+    <tr><td>تکرار</td><td>بخش‌های بازگشتی در ماتریس خودشباهتی <span class="cite">(Foote, 1999)</span></td><td>تکرار بیشتر</td><td>تکرار درون آهنگ ≠ شباهت میان آهنگ‌ها</td></tr>
+    <tr><td>ساختار آهنگ</td><td>زمان نخستین کورس (نامزد ماشینی)</td><td>کورس زودتر</td><td>سنجه‌ی پسرفت شنیدن یا پلاگینگ نیست</td></tr>
+    <tr><td>استانداردسازی تولید</td><td>دامنه‌ی دینامیک، پراکندگی بلندی</td><td>فشردگی بیشتر</td><td>به مسترینگ فایل منتشرشده وابسته است</td></tr>
+    <tr><td>شبه‌فردیت‌سازی</td><td>نوع‌وارگی اسکلت منهای نوع‌وارگی رنگ صدا</td><td>اسکلت معمول، سطح متمایز</td><td>نمایه‌ی اکتشافی</td></tr>
+  </table>
+</section>
+
+<!-- 25 MIR results -->
+<section class="slide" data-sec="یافته‌ها" data-init="initMir">
+  <span class="kicker">E7 و E8 · اکتشافی</span>
+  <h2>صدا تصویری یکدست به سود آدورنو نمی‌دهد</h2>
+  <div class="grid g64">
+    <div class="card"><div class="ctrl"><button class="btn on" data-s="orig">ترتیب سازه</button><button class="btn ghost" data-s="d">مرتب بر اساس d</button></div>
+      <div class="chart" id="mirChart"></div>
+      <div class="legend"><span><i style="background:var(--mint)"></i>هم‌جهت با آدورنو</span><span><i style="background:#d6cfe3"></i>بی‌تفاوت</span><span><i style="background:var(--butter)"></i>تفسیرطلب</span><span><i style="background:var(--pink)"></i>مخالف (ظاهری)</span></div></div>
+    <div class="grid" style="align-content:start">
+      <div class="card mt small"><b>هم‌جهت:</b> کورس در کی‌پاپ زودتر می‌آید (ثانیه‌ی ۶۱ در برابر ۱۰۴، <span class="num">d = −0.93</span>)؛ ضربه‌ها برجسته‌ترند.</div>
+      <div class="card pk small"><b>مخالف ظاهری:</b> آکوردهای تخمینی بیشتر و آنتروپی بالاتر. سه ملاحظه: کروما در میکس‌های چندلایه‌ی الکترونیکی آکورد کاذب می‌شمارد؛ آدورنو هرگز نگفت استاندارد یعنی ساده؛ ترکیب ژانری و تقسیم کار آهنگسازی.</div>
+      <div class="card lv small"><b>E8:</b> شاخص صوتی متوازن و بصری همراه نیستند (<span class="num">rho = −0.079</span>، <span class="num">p = .42</span>). یکدستی صوتی کی‌پاپ حتی کمتر از ایندی است (<span class="num">0.022</span> در برابر <span class="num">0.126</span>): یکسانی در تصویر، تنوع در صدا؟</div>
+    </div>
+  </div>
+</section>
+
+<!-- 26 STIMULI scale -->
+<section class="slide" data-sec="محرک‌ها" data-init="initStim">
+  <span class="kicker">انتخاب محرک‌ها</span>
+  <h2>دوازده قطعه‌ی کورس روی یک مقیاس مشترک</h2>
+  <div class="card"><div class="chart" id="stimChart"></div>
+    <div class="legend"><span><i style="background:var(--pink)"></i>کی‌پاپ بالا</span><span><i style="background:var(--sky)"></i>کی‌پاپ پایین</span><span><i style="background:var(--mint)"></i>ایندی</span><span class="small">اندازه‌ی حباب = برش در دقیقه · شکل: ● زن ◆ مرد · مقیاس: شباهت متوازن قطعه به ۱۰۵ ویدئوی کامل، به واحد z سطح ویدئو (همه منفی؛ فقط ترتیب و فاصله تفسیر می‌شود)</span></div></div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card pk small"><b>قاعده:</b> ۲۰ ثانیه از آغاز نخستین کورس کامل (تأیید با گوش‌دادن)؛ حذف قطعه‌های دارای متن روی تصویر یا برش غیرموسیقایی؛ از هر خانه‌ی جنسیت × سطح دو قطعه.</div>
+    <div class="card lv small"><b>بازنگری پیش از داده:</b> هم‌ترازکردن برش حذف شد، چون کم‌استانداردترین کورس‌ها کمترین برش را دارند (۰ تا ۹ در برابر ۳۰ تا ۵۰)؛ هم‌ترازی سطح پایین را از بین می‌برد. برش در H1b کنترل آماری می‌شود.</div>
+    <div class="card mt small"><b>ایندی:</b> دو قطعه‌ی پرشباهت و دو قطعه‌ی کم‌شباهت به کی‌پاپ تا دامنه‌ی H1c پیوسته شود. ترتیب نمایش با مربع لاتین ویلیامز <span class="cite">(Williams, 1949)</span>.</div>
+  </div>
+</section>
+
+<!-- 27 STIMULI codebook heat -->
+<section class="slide" data-sec="محرک‌ها" data-init="initHeat">
+  <span class="kicker">هشت محرک با دفترچه‌ی کد</span>
+  <h2>شاخص و داوری انسانی کجا هم‌خوان‌اند، کجا نه؟</h2>
+  <div class="grid g64">
+    <div class="card"><div class="chart" id="heatChart"></div><p class="small">رنگ = مقدار نسبت به بیشینه‌ی هر ستون. نشانگر را روی خانه‌ها ببرید.</p></div>
+    <div class="grid" style="align-content:start">
+      <div class="card pk small"><b>چهار قطعه‌ی بالا</b> اسکلت کامل اجرای آیدل دارند.</div>
+      <div class="card sk small"><b>جفت مردانه‌ی پایین</b> (V، BTS): بی‌رقص هماهنگ، قالبی‌بودن ۱. شاخص و داوری انسانی هم‌خوان‌اند و قاب‌بندی جنسی در هر دو سطح کم است ← <span class="hl2">تقابل تمیزتر</span>.</div>
+      <div class="card bt small"><b>جفت زنانه‌ی پایین</b> (BABYMONSTER، KISS OF LIFE): رقص کامل، ولی تماماً در مکان واقعی (صحنه‌ی ساختگی ۰) و بیشترین قاب‌بندی جنسی (۲) ← <span class="hl">در هم‌آمیخته</span>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 PROCEDURE -->
+<section class="slide" data-sec="ردیابی نگاه">
+  <span class="kicker">مطالعه‌ی اثبات مفهوم ردیابی نگاه</span>
+  <h2>روند یک جلسه‌ی ده‌دقیقه‌ای (سایت نسخه‌ی ۱.۸.۳)</h2>
+  <div class="steps">
+    <div class="step fadeup d1"><span class="n">۱</span><h3>رضایت</h3><p class="small">بزرگسالان ایرانی ۱۸+؛ بینایی طبیعی یا لنز؛ بدون عینک</p></div>
+    <div class="step fadeup d1"><span class="n">۲</span><h3>پرسش‌های پایه</h3><p class="small">سن، جنسیت، بینایی، مصرف کی‌پاپ، هواداری</p></div>
+    <div class="step fadeup d2"><span class="n">۳</span><h3>هندسه‌ی تماشا</h3><p class="small">چانه‌ی مجازی: کارت بانکی و نقطه‌ی کور <span class="cite">(Li et al., 2020)</span></p></div>
+    <div class="step fadeup d2"><span class="n">۴</span><h3>کالیبراسیون</h3><p class="small">۱۷ نقطه × ۵ فریم؛ اعتبارسنجی ۳ نقطه؛ خطای بیش از ۴° ← تکرار (حداکثر ۳)</p></div>
+    <div class="step fadeup d3"><span class="n">۵</span><h3>۱۲ قطعه × ۲۰ ثانیه</h3><p class="small">صلیب تثبیت ۲ ثانیه، صدا با هدفون، بلندی یکسان، ۱۰۸۰p بی‌برش</p></div>
+    <div class="step fadeup d3"><span class="n">۶</span><h3>پس از هر قطعه</h3><p class="small">آشنایی با آهنگ و گروه، خوشایندی، یک جمله برداشت (RQ6)</p></div>
+    <div class="step fadeup d4"><span class="n">۷</span><h3>پایان</h3><p class="small">قرعه‌کشی اختیاری: شماره جدا، با کلید تصادفی، بدون زمان و کد</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card lv small fadeup d3"><b>ابزار:</b> <span class="en">RealEye WebcamEyeTracker Light Open 1.1.0</span>؛ تصویر دوربین از رایانه خارج نمی‌شود؛ نرخ مؤثر ۱۵ تا ۳۰ هرتز، ثبت زمان فریم با <span class="en">requestVideoFrameCallback</span>.</div>
+    <div class="card mt small fadeup d4"><b>رانش:</b> میانه‌ی نگاه در ۱۲۰۰ میلی‌ثانیه‌ی پایانی صلیب منهای مرکز صفحه از نمونه‌های همان قطعه کم می‌شود؛ حساسیت بدون این اصلاح.</div>
+    <div class="card pk small fadeup d5"><b>چرا وبکم؟</b> دقت حدود ۱٫۴ درجه در مقایسه‌ی هم‌زمان با EyeLink، فقط حدود نیم درجه بدتر؛ مبادله‌ی دقت با تماشای طبیعی و نمونه‌ی متنوع‌تر.</div>
+  </div>
+</section>
+
+<!-- 29 OUTCOME schematic -->
+<section class="slide" data-sec="ردیابی نگاه" data-init="initGaze">
+  <span class="kicker">پیامد · مازاد همگرایی</span>
+  <h2>همگرایی بیش از آنچه شانس و گرایش مرکزی می‌سازد</h2>
+  <div class="grid g64">
+    <div class="card"><span class="schem">شماتیک؛ داده نیست</span>
+      <div class="ctrl"><label>هم‌سویی نگاه‌ها <span class="readout" id="gv">0.50</span></label><input type="range" id="gk" min="0" max="1" step="0.01" value="0.5"></div>
+      <canvas id="gazeCanvas" style="width:100%;aspect-ratio:16/9;border-radius:16px;background:linear-gradient(135deg,#2b2140,#3b2a55)"></canvas>
+      <p class="small">هر نقطه نگاه یک بیننده‌ی فرضی؛ ابر صورتی نقشه‌ی اجماع دیگران. با کشیدن دستگیره، هم‌سویی تغییر می‌کند و NSS شماتیک پایین تصویر جابه‌جا می‌شود.</p></div>
+    <div class="grid" style="align-content:start">
+      <div class="card pk small"><b>۱.</b> هر قطعه به بازه‌های یک‌ثانیه‌ای؛ نقشه‌ی چگالی هر فرد با گاوسی (σ اصلی ۴ درجه، نه کوچک‌تر از خطای اندازه‌گیری).</div>
+      <div class="card lv small"><b>۲.</b> نگاه هر فرد با نقشه‌ی اجماع <b>بقیه</b> (بدون خودش) با متریک NSS سنجیده می‌شود.</div>
+      <div class="card mt small"><b>۳.</b> خط پایه‌ی درهم‌ریخته‌ی شخص‌محور: نگاه همان فرد در ۵۰۰ بازه‌ی تصادفی از ۱۱ قطعه‌ی دیگر، با همان اجماع <span class="cite">(Tatler, 2007)</span>.</div>
+      <div class="card bt small"><b>مازاد = مشاهده − خط پایه.</b> گرایش مرکزی و عادت‌های عمومی نگاه از هر دو کم می‌شوند.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 30 ANALYSIS PLAN -->
+<section class="slide" data-sec="ردیابی نگاه">
+  <span class="kicker">برنامه‌ی تحلیل · نوتبوک آماده پیش از داده</span>
+  <h2>یک تحلیل اصلی، دو ثانویه، پنج حساسیت</h2>
+  <div class="grid g3">
+    <div class="card pk fadeup d1"><h3>H1a · درون‌فردی</h3><p class="small">برای هر نفر: میانگین مازاد در ۴ قطعه‌ی بالا منهای ۴ قطعه‌ی پایین. میانگین تفاضل‌ها، CI ۹۵٪ بوت‌استرپ (نمونه‌گیری هم‌زمان از افراد و قطعه‌ها) و شمار تفاضل‌های مثبت.</p></div>
+    <div class="card lv fadeup d2"><h3>H1b و H1c · مدل آمیخته</h3><p class="small">عرض از مبدأ تصادفی برای فرد و قطعه <span class="cite">(Judd et al., 2012; Barr et al., 2013)</span>. جایگزین ثبت‌شده: بدون اثر تصادفی قطعه، با برچسب «دقت احتمالاً بیش‌برآورد». سلول 7b: نسخه‌ی سطح قطعه.</p></div>
+    <div class="card mt fadeup d3"><h3>تحلیل‌های اکتشافی</h3><p class="small">رابطه‌ی پنجره‌به‌پنجره درون هر قطعه؛ همگرایی معنایی جمله‌های برداشت با مدل چندزبانه <span class="cite">(Reimers &amp; Gurevych, 2020)</span>؛ آشنایی و هواداری توصیفی.</p></div>
+  </div>
+  <div class="card bt fadeup d4" style="margin-top:16px"><h3>حساسیت‌های H1a (افزوده پیش از دیدن داده)</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="pill">بدون هندسه‌ی پیش‌فرض</span><span class="pill">دست‌کم ۸ نمونه در ثانیه</span><span class="pill">حذف ۰٫۵ ثانیه پس از برش</span><span class="pill">بدون اصلاح رانش</span><span class="pill">فقط تثبیت‌ها (I-DT)</span><span class="pill">خطای بیشینه و افقی/عمودی هر نفر</span><span class="pill">اشباع شرکت‌کننده (سلول 6b)</span></div></div>
+  <div class="card sk fadeup d5" style="margin-top:14px"><h3>پنج شرط کفایت پیش از هر داوری</h3><p class="small">دست‌کم ۲۵ نفر معتبر · خطای اعتبارسنجی در محدوده · پایایی دونیمه‌ی متریک ≥ ۰٫۵۰ · فاصله‌ی دست‌کم یک انحراف معیار میان دو دسته‌ی شاخص · مشاهده آشکارا بالاتر از خط پایه، بی‌آن‌که به سقف رسیده باشد.</p></div>
+</section>
+
+<!-- 31 PRECISION (interactive) -->
+<section class="slide" data-sec="ردیابی نگاه" data-init="initPrec">
+  <span class="kicker">حجم نمونه · <span class="en">drag N</span></span>
+  <h2>منطق دقت برآورد، نه توان آزمون</h2>
+  <div class="grid g64">
+    <div class="card"><div class="ctrl"><label>تعداد شرکت‌کننده‌ی معتبر <span class="readout" id="Nv">30</span></label><input type="range" id="N" min="10" max="100" step="1" value="30"></div>
+      <div class="chart" id="precChart"></div>
+      <p class="small">نیم‌پهنای CI ۹۵٪ اثر درون‌فردی در واحد dz ≈ <span class="en">2/√N</span>. توان به شمار محرک و بیننده هر دو وابسته است <span class="cite">(Westfall et al., 2014)</span>؛ حجم نمونه با محدودیت منابع توجیه می‌شود <span class="cite">(Lakens, 2022)</span>.</p></div>
+    <div class="grid" style="align-content:start">
+      <div class="card pk"><div class="stat" id="hwv">±0.37</div><div class="statlbl">نیم‌پهنای بازه در این N</div></div>
+      <div class="card lv small"><b>قاعده‌ی توقف (ثبت‌شده):</b> ۳۰ شرکت‌کننده‌ی معتبر، یا ۴۵ فراخوانده، یا سه ماه؛ هر کدام زودتر. کفایت: دست‌کم ۲۵.</div>
+      <div class="card mt small"><b>اشباع شرکت‌کننده:</b> زیرنمونه‌های k = ۱۰، ۱۵، ۲۰، … هر کدام ۴۰ بار؛ پایدار از کوچک‌ترین k که صدک ۱۰ همبستگی نیم‌رخ مازاد ≥ ۰٫۹۰ باشد. <b>نتیجه در انتظار داده.</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 32 PREREG / ETHICS -->
+<section class="slide" data-sec="ردیابی نگاه">
+  <span class="kicker">پیش‌ثبت، داده و اخلاق</span>
+  <h2>تصمیم‌ها پیش از داده قفل شده‌اند</h2>
+  <div class="grid g3">
+    <div class="card pk fadeup d1"><h3>پیش‌ثبت</h3><p class="small">OSF Registries، ۲۱ مهر ۱۴۰۵؛ پروژه‌ی <span class="en">osf.io/hr6x5</span>؛ کلید قطعه‌ها تحت محدودیت انتشار. شاخص، محرک‌ها، متریک، خط پایه، قاعده‌ی داوری، قاعده‌ی توقف و جایگزین مدل آمیخته ثبت شده‌اند.</p></div>
+    <div class="card lv fadeup d2"><h3>بازتولیدپذیری</h3><p class="small">نسخه‌ی مدل با شناسه‌ی commit، نسخه‌ی کتابخانه‌ها، SHA-256 فایل‌ها؛ بررسی هم‌خوانی بردارها (کمینه‌ی شباهت ≥ ۰٫۹۹۵). نوتبوک‌های مستند محصول و نگاه.</p></div>
+    <div class="card mt fadeup d3"><h3>محرمانگی</h3><p class="small">کلید قطعه‌ها و نمره‌ها نزد پژوهشگر؛ شماره‌ی قرعه‌کشی جدا و غیرقابل پیوند با داده‌ی نگاه و پس از قرعه‌کشی پاک می‌شود؛ داده‌ی فردی به هیچ شرکت‌کننده‌ای نشان داده نمی‌شود.</p></div>
+  </div>
+  <div class="card bt fadeup d4" style="margin-top:16px"><h3>انحراف‌های گزارش‌شده</h3><ul class="clean small"><li>مرحله‌ی آموزش کدگذاران انجام نشد.</li><li>خطای تشخیص چهره به تفکیک جنسیت محاسبه نمی‌شود (نیازمند برچسب‌زنی دستی چهره‌ها).</li><li>هم‌ترازی برش در انتخاب محرک‌ها پیش از داده کنار گذاشته شد و با کنترل آماری جایگزین شد.</li></ul></div>
+</section>
+
+<!-- 33 LIMITS -->
+<section class="slide" data-sec="جمع‌بندی">
+  <span class="kicker">مرز ادعا</span>
+  <h2>آنچه این رساله نمی‌گوید</h2>
+  <div class="grid g2">
+    <div class="card pk fadeup d1"><ul class="clean small">
+      <li>همگرایی نگاه = انفعال یا معنای مشترک <b>نیست</b>.</li>
+      <li>نتیجه‌ی H1a درباره‌ی همین ۸ قطعه است؛ رابطه است، نه علت. برش، رقص، مکان واقعی و قاب‌بندی همراه سطح شاخص تغییر می‌کنند.</li>
+      <li>عدد <span class="num">0.36</span>ی V1 به کل پیکره تعمیم داده نمی‌شود؛ هر نتیجه‌ی نگاه مشروط به همین روایی محدود است.</li>
+      <li>اشباع حدود ۵۰ ویدئو فقط درباره‌ی همین پیکره و همین معیارهاست.</li></ul></div>
+    <div class="card lv fadeup d2"><ul class="clean small">
+      <li>پایداری شاخص فقط درون یک مدل بازنمایی (InternVideo2) نشان داده شده؛ کی‌پاپ بخش کوچکی از داده‌ی آموزشی مدل‌های عمومی است.</li>
+      <li>«دو تیپ» ممکن است بازتاب ظاهر اجراکنندگان باشد.</li>
+      <li>نتایج صوتی و MIR اکتشافی‌اند.</li>
+      <li>سازوکار صنعتی و زنجیره‌ی شناختی فرض کمکی‌اند و سنجیده نمی‌شوند.</li>
+      <li>ایرانی‌بودن ویژگی نمونه است، نه متغیر توضیحی.</li></ul></div>
+  </div>
+</section>
+
+<!-- 34 STATUS -->
+<section class="slide" data-sec="جمع‌بندی" data-init="initStatus">
+  <span class="kicker">وضعیت کنونی</span>
+  <h2>سطح محصول کامل است؛ گردآوری نگاه در جریان است</h2>
+  <div class="chart" id="statusChart"></div>
+  <div class="card pk" style="margin-top:12px;text-align:center"><b>هیچ نتیجه‌ای از داده‌ی نگاه هنوز وجود ندارد.</b> <span class="small">فصل ۵ اسکلت دارد و پس از رسیدن به قاعده‌ی توقف با اجرای نوتبوک نگاه پر می‌شود.</span></div>
+</section>
+
+<!-- 35 REFERENCES -->
+<section class="slide" data-sec="جمع‌بندی">
+  <span class="kicker">منابع کلیدی</span>
+  <h2>منابع</h2>
+  <div class="grid g3 small en" style="direction:ltr;text-align:left">
+    <div class="card pk"><b>Critical theory</b><br>Adorno, T. W. (1941). On popular music.<br>Horkheimer, M., &amp; Adorno, T. W. (1947/2002). Dialectic of Enlightenment.<br>Adorno, T. W. (1954). How to look at television.<br>Adorno, T. W. (1962/1976). Introduction to the Sociology of Music.<br>Adorno, T. W. (1975/2001). Culture industry reconsidered.<br>Benjamin, W. (1936/2008).<br>Hall, S. (1980) · Fiske, J. (1989) · Jenkins, H. (1992, 2006)<br>Middleton, R. (1990) · Gendron, B. (1986) · Frith, S. (1996)<br>Peterson &amp; Berger (1975) · Hirsch (1972) · DiMaggio (1977) · Lopes (1992) · Hesmondhalgh (2013)</div>
+    <div class="card lv"><b>Cognition &amp; eye movements</b><br>Saffran et al. (1996) · Pearce (2018) · Huron (2006)<br>Clark (2013) · Friston (2010) · Reber et al. (2004) · Zajonc (1968)<br>Mital et al. (2011) · Smith (2012) · Smith &amp; Mital (2013)<br>Loschky et al. (2015) · Batten &amp; Smith (2018) · Tatler (2007)<br>Gegenfurtner et al. (2011) · Brams et al. (2019) · Thomas et al. (2018)<br>Gervais et al. (2013) · Li et al. (2020) · Duchowski (2017) · Wang (2021)<br><b>K-pop</b> · Lee (2025) · Lee &amp; Kim (2024) · K. H. Kim (2022) · Lie (2022) · Parc &amp; S. D. Kim (2020)</div>
+    <div class="card mt"><b>Computation &amp; method</b><br>Wang et al. (2024) InternVideo2 · Liang et al. (2022)<br>McFee et al. (2015) librosa · Müller (2015) · Foote (1999, 2000)<br>Krumhansl (1990) · Fujishima (1999) · Nie (2025) · Lena &amp; Peterson (2008)<br>Serrà et al. (2012) · Mauch et al. (2015) · Askin &amp; Mauskapf (2017) · Manovich (2020)<br>Meehl (1990) · Messick (1995) · Borsboom et al. (2004) · McLevey (2022)<br>Lakens (2022) · Westfall et al. (2014) · Judd et al. (2012) · Barr et al. (2013)<br>Williams (1949) · Reimers &amp; Gurevych (2020) · Kaiser (1958)</div>
+  </div>
+</section>
+
+<!-- 36 END -->
+<section class="slide" data-sec="جمع‌بندی">
+  <div style="min-height:100%;display:grid;place-items:center;text-align:center;position:relative">
+    <div class="cover-orb bob" style="width:30vmin;height:30vmin;left:50%;top:50%;margin:-15vmin 0 0 -15vmin;opacity:.55;background:radial-gradient(circle at 30% 30%,#fff,#ffb6dc 40%,#b9a3ff)"></div>
+    <div style="position:relative">
+      <h1>سپاس از توجه شما</h1>
+      <p class="lead" style="margin:auto">پرسش، نقد و پیشنهاد اساتید، به‌ویژه درباره‌ی <span class="hl">روایی شاخص</span>، <span class="hl2">تبیین‌های رقیب</span> و <span class="hl3">قاعده‌ی داوری</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<nav id="nav"><button class="navb" id="nextB" aria-label="بعدی">‹</button><div id="dots"></div><span id="count"></span><button class="navb" id="prevB" aria-label="قبلی">›</button></nav>
+
+<script>
+const MV=__MV__;
+const SIM=__SIM__; // flat 105x105, rounded
+const N0=MV.length;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const FA='۰۱۲۳۴۵۶۷۸۹';
+const fa=(x,d=2)=>{let s=(typeof x==='number')?x.toFixed(d):String(x);return s.replace(/-/g,'−').replace(/\./g,'٫').replace(/\d/g,c=>FA[c])};
+const C={pink:'#ff7eb9',bubble:'#ffb6dc',lav:'#b9a3ff',mint:'#7fe3c4',sky:'#8ccaff',butter:'#ffd86e',ink:'#3a2758',ink2:'#6c5a8a',grid:'rgba(58,39,88,.10)',peach:'#ffb199'};
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function mk(id,w,h){const box=document.getElementById(id);box.innerHTML='';const s=el('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'xMidYMid meet'},box);
+  const defs=el('defs',{},s);const g=el('radialGradient',{id:id+'gl',cx:'30%',cy:'30%',r:'70%'},defs);el('stop',{offset:'0%','stop-color':'#fff','stop-opacity':.9},g);el('stop',{offset:'100%','stop-color':'#fff','stop-opacity':0},g);return s}
+const tip=$('#tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=e.clientX,y=e.clientY;tip.style.left=Math.min(innerWidth-tip.offsetWidth-10,x+14)+'px';tip.style.top=(y+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+function hov(node,html){node.addEventListener('mousemove',e=>showTip(e,typeof html==='function'?html():html));node.addEventListener('mouseleave',hideTip);
+  node.addEventListener('touchstart',e=>{showTip(e.touches[0],typeof html==='function'?html():html);setTimeout(hideTip,1800)},{passive:true})}
+function txt(s,x,y,t,o={}){const e=el('text',Object.assign({x,y},o),s);e.textContent=t;return e}
+function lin(s,x1,y1,x2,y2,o={}){return el('line',Object.assign({x1,y1,x2,y2},o),s)}
+function animIn(nodes,attr,to,dur=900,delayStep=40){nodes.forEach((n,i)=>{n.style.transition=`all ${dur}ms cubic-bezier(.2,.8,.2,1) ${i*delayStep}ms`;requestAnimationFrame(()=>requestAnimationFrame(()=>to(n,i)))})}
+function sim(i,j){return SIM[i*N0+j]}
+function rank(a){const idx=a.map((v,i)=>[v,i]).sort((x,y)=>x[0]-y[0]);const r=new Array(a.length);let i=0;while(i<idx.length){let j=i;while(j+1<idx.length&&idx[j+1][0]===idx[i][0])j++;for(let k=i;k<=j;k++)r[idx[k][1]]=(i+j)/2;i=j+1}return r}
+function pearson(a,b){const n=a.length;let ma=0,mb=0;for(let i=0;i<n;i++){ma+=a[i];mb+=b[i]}ma/=n;mb/=n;let sab=0,sa=0,sb=0;for(let i=0;i<n;i++){const x=a[i]-ma,y=b[i]-mb;sab+=x*y;sa+=x*x;sb+=y*y}return sab/Math.sqrt(sa*sb)}
+const spear=(a,b)=>pearson(rank(a),rank(b));
+const isF=MV.map(d=>d.g==='F');
+function balIndex(w,ref){ // ref: array of indices used as reference corpus
+  const out=new Array(N0);
+  for(let m=0;m<N0;m++){let sf=0,nf=0,sm=0,nm=0;for(const j of ref){if(j===m)continue;const v=sim(m,j);if(isF[j]){sf+=v;nf++}else{sm+=v;nm++}}
+    out[m]=w*(nf?sf/nf:0)+(1-w)*(nm?sm/nm:0)}return out}
+function zs(a){const n=a.length,m=a.reduce((x,y)=>x+y)/n,sd=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(n-1));return a.map(v=>(v-m)/sd)}
+const ALL=[...Array(N0).keys()];
+
+/* ---------- deck ---------- */
+const slides=$$('.slide');let cur=0;const inited=new Set();
+const dots=$('#dots');
+slides.forEach((s,i)=>{const b=document.createElement('button');b.title=s.dataset.sec||'';if(i===0||slides[i-1].dataset.sec!==s.dataset.sec)b.classList.add('sec');b.onclick=()=>go(i);dots.appendChild(b)});
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===n);s.classList.toggle('prev',i<n)});
+  cur=n;$$('#dots button').forEach((b,i)=>b.classList.toggle('on',i===n));$('#count').textContent=fa(n+1,0)+' / '+fa(slides.length,0);
+  history.replaceState(null,'','#'+(n+1));const f=slides[n].dataset.init;if(f&&window[f]){const fi=!inited.has(n);setTimeout(()=>window[f](fi),380);inited.add(n)}hideTip()}
+$('#nextB').onclick=()=>go(cur+1);$('#prevB').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+  if(['ArrowLeft','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+  if(['ArrowRight','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);
+  if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
+let tx=null,ty=null;addEventListener('touchstart',e=>{if(e.target.closest('input,.node,.chart'))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));tx=null});
+/* parallax tilt */
+addEventListener('mousemove',e=>{const s=slides[cur];if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const rx=(e.clientY/innerHeight-.5)*-2.2,ry=(e.clientX/innerWidth-.5)*2.6;s.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`});
+slides.forEach(s=>s.addEventListener('transitionend',()=>{if(!s.classList.contains('active'))s.style.transform=''}));
+const _go=go;go=function(n){slides.forEach(s=>s.style.transform='');_go(n)};
+
+/* ---------- background bubbles ---------- */
+(function(){const cv=$('#fx'),ctx=cv.getContext('2d');let W,H,B=[];const cols=['255,126,185','185,163,255','127,227,196','140,202,255','255,216,110'];
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'}rs();addEventListener('resize',rs);
+for(let i=0;i<26;i++)B.push({x:Math.random(),y:Math.random(),r:8+Math.random()*46,v:.00012+Math.random()*.0004,p:Math.random()*6,c:cols[i%5]});
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function f(t){ctx.clearRect(0,0,W,H);for(const b of B){if(!red){b.y-=b.v;if(b.y<-.1){b.y=1.1;b.x=Math.random()}}
+  const x=(b.x+Math.sin(t/3000+b.p)*.015)*W,y=b.y*H,r=b.r*devicePixelRatio;const g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);
+  g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(.35,`rgba(${b.c},.22)`);g.addColorStop(1,`rgba(${b.c},.05)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.2*devicePixelRatio;ctx.stroke()}
+  if(!red)requestAnimationFrame(f)}requestAnimationFrame(f)})();
+
+/* ---------- generic chart pieces ---------- */
+function axisY(s,x0,x1,y,ymin,ymax,ticks,fmt=v=>fa(v,2)){const g=el('g',{class:'ax'},s);for(const t of ticks){const yy=y(t);lin(g,x0,yy,x1,yy,{stroke:C.grid});txt(g,x0-8,yy+4,fmt(t),{'text-anchor':'end'})}return g}
+
+/* chain */
+function initChain(){const wrap=$('#chain'),svg=$('#chainsvg'),nodes=$$('#chain .node');
+  function pos(){const W=wrap.clientWidth,H=wrap.clientHeight;nodes.forEach(n=>{n.style.left=(+n.dataset.x)/100*W+'px';n.style.top=(+n.dataset.y)/100*H+'px'});draw()}
+  function draw(){svg.innerHTML='';const W=wrap.clientWidth,H=wrap.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const P=nodes.map(n=>[(+n.dataset.x)/100*W,(+n.dataset.y)/100*H]);const labels=['لغزش ۱','لغزش ۲','لغزش ۳'];const cs=[C.pink,C.lav,C.mint];
+    for(let i=0;i<3;i++){const [x1,y1]=P[i],[x2,y2]=P[i+1];const mx=(x1+x2)/2,my=(y1+y2)/2-40;
+      el('path',{d:`M${x1},${y1} Q${mx},${my} ${x2},${y2}`,fill:'none',stroke:'#fff','stroke-width':12,'stroke-linecap':'round',opacity:.7},svg);
+      el('path',{d:`M${x1},${y1} Q${mx},${my} ${x2},${y2}`,fill:'none',stroke:cs[i],'stroke-width':4,class:'flow','stroke-linecap':'round'},svg);
+      const lx=(x1+2*mx+x2)/4,ly=(y1+2*my+y2)/4;el('rect',{x:lx-30,y:ly-14,width:60,height:28,rx:14,fill:'#fff',stroke:C.pink,'stroke-width':2},svg);
+      const t=el('text',{x:lx,y:ly+4,'text-anchor':'middle','font-size':11,'font-weight':800,fill:C.pink,'font-family':'Vazirmatn,Tahoma'},svg);t.textContent=labels[i]}}
+  nodes.forEach(n=>{n.onpointerdown=e=>{n.setPointerCapture(e.pointerId);const r=wrap.getBoundingClientRect();
+    n.onpointermove=ev=>{n.dataset.x=Math.max(8,Math.min(92,(ev.clientX-r.left)/r.width*100));n.dataset.y=Math.max(12,Math.min(88,(ev.clientY-r.top)/r.height*100));pos()};
+    n.onpointerup=()=>{n.onpointermove=null}}});
+  pos();if(!wrap._rs){wrap._rs=1;addEventListener('resize',pos)}}
+
+/* corpus years */
+function initCorpus(){const s=mk('yearChart',520,300);const yrs=[...new Set(MV.map(d=>d.y))].sort();const L=50,R=505,T=20,Bt=260;
+  const cnt=yrs.map(y=>({y,f:MV.filter(d=>d.y===y&&d.g==='F').length,m:MV.filter(d=>d.y===y&&d.g==='M').length}));const mx=Math.max(...cnt.map(c=>c.f+c.m));
+  const ymax=Math.ceil(mx/5)*5;const yS=v=>Bt-(v/ymax)*(Bt-T);axisY(s,L,R,yS,0,ymax,[0,ymax/2,ymax],v=>fa(v,0));
+  const bw=(R-L)/yrs.length;cnt.forEach((c,i)=>{const x=L+i*bw+bw*.18,w=bw*.64;
+    const rf=el('rect',{x,y:Bt,width:w,height:0,rx:8,fill:C.pink},s),rm=el('rect',{x,y:Bt,width:w,height:0,rx:8,fill:C.sky},s);
+    animIn([rf],'',n=>{n.setAttribute('y',yS(c.f));n.setAttribute('height',Bt-yS(c.f))},900);
+    setTimeout(()=>animIn([rm],'',n=>{n.setAttribute('y',yS(c.f+c.m));n.setAttribute('height',yS(c.f)-yS(c.f+c.m))},700),300+i*40);
+    txt(s,x+w/2,Bt+20,fa(c.y,0),{'text-anchor':'middle'});const tt=txt(s,x+w/2,yS(c.f+c.m)-6,fa(c.f+c.m,0),{'text-anchor':'middle','font-weight':800,fill:C.ink});
+    const hit=el('rect',{x:L+i*bw,y:T,width:bw,height:Bt-T,fill:'transparent'},s);hov(hit,`<b>${fa(c.y,0)}</b><br>زن: ${fa(c.f,0)} · مرد: ${fa(c.m,0)}`)})}
+
+/* balanced live */
+let stripDots=null;
+function initBalanced(first){const s=mk('stripChart',640,240);const L=30,R=620,mid=120;
+  const g=el('g',{},s);lin(s,L,mid+70,R,mid+70,{stroke:C.grid});[-3,-2,-1,0,1,2].forEach(v=>{});
+  // y jitter by gender rows
+  stripDots=MV.map((d,i)=>{const c=el('circle',{cx:(L+R)/2,cy:d.g==='F'?mid-35:mid+35,r:6.5,fill:d.g==='F'?C.pink:C.sky,opacity:.85,stroke:'#fff','stroke-width':1.5},g);
+    c.style.transition='cx .7s cubic-bezier(.2,.8,.2,1)';hov(c,()=>`<b class="en">${d.a} · ${d.s}</b><br>${d.g==='F'?'زن':'مرد'} · ${fa(d.y,0)}<br>z در این وزن: <b>${fa(c._z||0)}</b>`);return c});
+  txt(s,R,mid-60,'زن',{'text-anchor':'end','font-weight':800,fill:C.pink});txt(s,R,mid+70-6,'مرد',{'text-anchor':'end','font-weight':800,fill:C.sky});
+  const ax=el('g',{},s);[-3,-2,-1,0,1,2].forEach(v=>{const x=L+(v+3.6)/(6)*(R-L);lin(ax,x,20,x,mid+80,{stroke:C.grid,'stroke-dasharray':'3 5'});txt(ax,x,mid+100,fa(v,0),{'text-anchor':'middle'})});
+  txt(s,(L+R)/2,mid+122,'شاخص (z)',{'text-anchor':'middle',fill:C.ink2});
+  const mF=el('line',{y1:mid-60,y2:mid-10,stroke:C.pink,'stroke-width':4,'stroke-linecap':'round'},s),mM=el('line',{y1:mid+10,y2:mid+60,stroke:'#4aa3ef','stroke-width':4,'stroke-linecap':'round'},s);
+  [mF,mM].forEach(l=>l.style.transition='all .7s');
+  const jit=MV.map((d,i)=>((i*37)%23-11)*1.9);
+  function upd(w){const raw=balIndex(w,ALL),z=zs(raw);const X=v=>L+(Math.max(-3.6,Math.min(2.4,v))+3.6)/6*(R-L);
+    stripDots.forEach((c,i)=>{c._z=z[i];c.setAttribute('cx',X(z[i]));c.setAttribute('cy',(isF[i]?mid-35:mid+35)+jit[i])});
+    const fz=z.filter((_,i)=>isF[i]),mz=z.filter((_,i)=>!isF[i]);const mean=a=>a.reduce((x,y)=>x+y)/a.length;const sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
+    const sp=Math.sqrt(((fz.length-1)*sd(fz)**2+(mz.length-1)*sd(mz)**2)/(fz.length+mz.length-2));const d=(mean(fz)-mean(mz))/sp;
+    mF.setAttribute('x1',X(mean(fz)));mF.setAttribute('x2',X(mean(fz)));mM.setAttribute('x1',X(mean(mz)));mM.setAttribute('x2',X(mean(mz)));
+    $('#dval').textContent=(d<0?'−':'')+Math.abs(d).toFixed(2);$('#wv').textContent=(+w).toFixed(2)}
+  const r=$('#w');r.oninput=()=>upd(+r.value);$('#wRaw').onclick=()=>{r.value=(77/105).toFixed(2);upd(77/105)};$('#wBal').onclick=()=>{r.value=.5;upd(.5)};
+  setTimeout(()=>upd(+r.value),60)}
+
+/* map */
+function initMap(){const s=mk('mapChart',640,380);const xs=MV.map(d=>d.x),ys=MV.map(d=>d.v);const pad=40;
+  const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
+  const X=v=>pad+(v-xmin)/(xmax-xmin)*(640-2*pad),Y=v=>380-pad-(v-ymin)/(ymax-ymin)*(380-2*pad);
+  lin(s,pad,380-pad,640-pad,380-pad,{stroke:C.grid});lin(s,pad,pad,pad,380-pad,{stroke:C.grid});
+  txt(s,640-pad,380-pad+22,'بعد ۱',{'text-anchor':'end'});txt(s,pad+4,pad-10,'بعد ۲',{});
+  const order=MV.map((d,i)=>i).sort((a,b)=>MV[a].z-MV[b].z);
+  const circ=[];order.forEach((i,k)=>{const d=MV[i];const r=4+(d.z+3.2)*2.4;
+    const c=el('circle',{cx:320,cy:190,r:0,fill:d.g==='F'?C.pink:C.sky,'fill-opacity':.55,stroke:'#fff','stroke-width':1.6},s);
+    const gl=el('circle',{cx:320,cy:190,r:0,fill:`url(#mapChartgl)`},s);
+    circ[i]={c,gl,r};c.style.transition=gl.style.transition=`all 1s cubic-bezier(.2,.9,.25,1.2) ${k*8}ms`;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{[c,gl].forEach(n=>{n.setAttribute('cx',X(d.x));n.setAttribute('cy',Y(d.v))});c.setAttribute('r',r);gl.setAttribute('r',r*.8)}));
+    hov(c,`<b class="en">${d.a} · ${d.s}</b><br>${d.g==='F'?'گروه زن':'گروه مرد'} · ${fa(d.y,0)}<br>شاخص متوازن z = <b>${fa(d.z)}</b>`)});
+  let gsel='all';
+  function upd(){const t=+$('#zt').value;$('#zv').textContent=t.toFixed(2);MV.forEach((d,i)=>{const on=(gsel==='all'||d.g===gsel);const hi=d.z>=t;
+    circ[i].c.setAttribute('fill-opacity',on?(hi?.95:.18):.04);circ[i].c.setAttribute('stroke',hi&&on?C.ink:'#fff');circ[i].c.setAttribute('stroke-width',hi&&on?2:1.4)})}
+  $('#zt').oninput=upd;$$('#mapChart').forEach(()=>{});document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gsel=b.dataset.g;$$('[data-g]').forEach(x=>x.classList.toggle('on',x===b));upd()});setTimeout(upd,1200)}
+
+/* horizontal bars generic */
+function hbars(id,items,{min=-1,max=1,thr=null,thrLabel='',w=560,fmt=v=>fa(v,3),drag=null,rowH=34}={}){
+  const T=16,h=T+items.length*rowH+30;const s=mk(id,w,h);const L=Math.min(210,w*.38),R=w-40;const X=v=>L+(v-min)/(max-min)*(R-L);
+  [min,(min+max)/2,max].concat(min<0&&max>0?[0]:[]).forEach(v=>{lin(s,X(v),T-4,X(v),h-26,{stroke:v===0?'rgba(58,39,88,.35)':C.grid});txt(s,X(v),h-8,fa(v,2),{'text-anchor':'middle'})});
+  const bars=items.map((it,i)=>{const y=T+i*rowH;txt(s,L-10,y+rowH/2+4,it.label,{'text-anchor':'end',fill:C.ink,'font-size':12.5});
+    const x0=X(Math.max(min,Math.min(0,max))),r=el('rect',{x:x0,y:y+6,width:0,height:rowH-12,rx:9,fill:it.color||C.lav},s);
+    const v=el('text',{x:x0,y:y+rowH/2+4,'font-weight':800,fill:C.ink,'font-size':12},s);v.textContent=fmt(it.v);
+    hov(r,`<b>${it.label}</b><br>${it.tip||fmt(it.v)}`);
+    setTimeout(()=>{r.style.transition=v.style.transition=`all .9s cubic-bezier(.2,.8,.2,1)`;const a=X(Math.min(0,it.v)),b=X(Math.max(0,it.v));
+      const a2=min>=0?X(min):a;r.setAttribute('x',min>=0?X(min):a);r.setAttribute('width',Math.max(2,(min>=0?X(it.v):b)-(min>=0?X(min):a)));
+      v.setAttribute('x',it.v>=0?(min>=0?X(it.v):b)+6:X(0)+6);v.setAttribute('text-anchor','start')},60+i*50);return r});
+  let tl=null;if(thr!==null){const g=el('g',{class:drag?'handle':''},s);tl=g;const l=lin(g,0,T-10,0,h-26,{stroke:C.pink,'stroke-width':3,'stroke-dasharray':'7 6'});
+    const k=el('circle',{cx:0,cy:T-10,r:drag?11:0,fill:C.pink,stroke:'#fff','stroke-width':3},g);const lb=txt(g,8,T-14,thrLabel,{fill:C.pink,'font-weight':800});
+    function place(v){g.setAttribute('transform',`translate(${X(v)},0)`);g._v=v}place(thr);
+    if(drag){g.addEventListener('pointerdown',e=>{g.setPointerCapture(e.pointerId);const pt=s.createSVGPoint();
+      g.onpointermove=ev=>{pt.x=ev.clientX;pt.y=ev.clientY;const p=pt.matrixTransform(s.getScreenCTM().inverse());let v=min+(p.x-L)/(R-L)*(max-min);v=Math.max(min,Math.min(max,v));place(v);drag(v,bars)};
+      g.onpointerup=()=>g.onpointermove=null});drag(thr,bars)}}
+  return {s,bars,X}}
+
+function initChecks(){hbars('e1Chart',[{label:'تکرار بصری درون ویدئو',v:.001,color:C.mint},{label:'طول ویدئو',v:-.018,color:C.mint},{label:'تنوع پنجره‌ها',v:-.006,color:C.mint}],{min:-.5,max:.5,thr:.3,thrLabel:'۰٫۳۰',w:560});
+  hbars('e2Chart',[{label:'مرجع خام',v:.835,color:C.lav},{label:'درون‌جنسیتی',v:.872,color:C.lav},{label:'k نزدیک‌ترین (۱۰)',v:.703,color:C.lav},{label:'سطح پنجره',v:.603,color:C.butter}],{min:0,max:1,thr:.6,thrLabel:'۰٫۶۰',w:560})}
+
+/* saturation */
+function lineChart(id,xs,series,{ymin,ymax,thr,w=560,h=330,xlab='',fmt=v=>fa(v,2),yt}){const s=mk(id,w,h);const L=56,R=w-20,T=20,B=h-50;
+  const X=i=>L+i/(xs.length-1)*(R-L),Y=v=>B-(v-ymin)/(ymax-ymin)*(B-T);axisY(s,L,R,Y,ymin,ymax,yt,fmt);
+  xs.forEach((x,i)=>txt(s,X(i),B+20,fa(x,0),{'text-anchor':'middle'}));txt(s,(L+R)/2,B+42,xlab,{'text-anchor':'middle',fill:C.ink2});
+  if(thr!=null){lin(s,L,Y(thr),R,Y(thr),{stroke:'#bbb','stroke-width':2,'stroke-dasharray':'6 6'})}
+  series.forEach((se,k)=>{const d=se.v.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ');const p=el('path',{d,fill:'none',stroke:se.c,'stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'},s);
+    const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition=`stroke-dashoffset 1.4s ease ${k*.25}s`;p.style.strokeDashoffset=0;
+    se.v.forEach((v,i)=>{const c=el('circle',{cx:X(i),cy:Y(v),r:0,fill:'#fff',stroke:se.c,'stroke-width':3},s);setTimeout(()=>{c.style.transition='r .4s';c.setAttribute('r',7)},900+i*120+k*250);
+      hov(c,`<b>${se.n}</b> · n = ${fa(xs[i],0)}<br>${fmt(v)}`)})});return {s,X,Y}}
+function initSat(first){lineChart('satChart',[30,50,70,90],[{n:'میانه',c:C.lav,v:[.969,.985,.992,.997]},{n:'صدک ۲٫۵',c:C.pink,v:[.897,.947,.975,.990]}],
+  {ymin:.85,ymax:1,thr:.9,xlab:'اندازه‌ی پیکره‌ی مرجع (ویدئو)',yt:[.85,.9,.95,1],fmt:v=>fa(v,3)});
+  const full=balIndex(.5,ALL);
+  const sn=$('#sn');sn.oninput=()=>$('#nv').textContent=sn.value;
+  function hist(vals,n){const s=mk('satHist',560,250);const L=40,R=540,T=16,B=210;const lo=.7,hi=1;const bins=30;const cnt=new Array(bins).fill(0);
+    vals.forEach(v=>{let b=Math.floor((v-lo)/(hi-lo)*bins);b=Math.max(0,Math.min(bins-1,b));cnt[b]++});const mx=Math.max(...cnt,1);const bw=(R-L)/bins;
+    [.7,.8,.9,1].forEach(v=>{const x=L+(v-lo)/(hi-lo)*(R-L);txt(s,x,B+20,fa(v,1),{'text-anchor':'middle'})});
+    const tx=L+(.9-lo)/(hi-lo)*(R-L);lin(s,tx,T,tx,B,{stroke:'#bbb','stroke-width':2,'stroke-dasharray':'6 6'});
+    cnt.forEach((c,i)=>{const r=el('rect',{x:L+i*bw+1,y:B,width:bw-2,height:0,rx:4,fill:(lo+(i+.5)/bins*(hi-lo))>=.9?C.mint:C.pink},s);
+      setTimeout(()=>{r.style.transition='all .6s';r.setAttribute('y',B-c/mx*(B-T));r.setAttribute('height',c/mx*(B-T))},20+i*15)});
+    const sorted=[...vals].sort((a,b)=>a-b);const p=q=>sorted[Math.floor(q*(sorted.length-1))];
+    $('#satOut').innerHTML=`n = <b class="readout">${fa(n,0)}</b> · میانه <b class="readout">${fa(p(.5),3)}</b> · صدک ۲٫۵ <b class="readout">${fa(p(.025),3)}</b> → ${p(.025)>=.9?'<span class="pill ok">اشباع</span>':'<span class="pill no">زیر آستانه</span>'}<br><span class="small">رابطه‌ی «مرجع»: همه‌ی ۱۰۵ ویدئو در برابر زیرنمونه به‌عنوان مرجع. هر بار نتیجه کمی فرق می‌کند (۱۵۰ قرعه، نه ۵۰۰).</span>`}
+  function run(){const n=+sn.value;const vals=[];let k=0;$('#srun').disabled=true;
+    (function batch(){for(let t=0;t<15&&k<150;t++,k++){const idx=[...ALL];for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+      const ref=idx.slice(0,n);if(!ref.some(i=>isF[i])||!ref.some(i=>!isF[i])){continue}vals.push(spear(balIndex(.5,ref),full))}
+      hist(vals,n);if(k<150)setTimeout(batch,0);else $('#srun').disabled=false})()}
+  $('#srun').onclick=run;if(first)run()}
+
+/* alpha */
+function initAlpha(){const items=[['رقص گروهی در کورس',1],['میان‌پرده‌ی روایی',1],['سهم رقص هماهنگ',1],['جنسیت اجراکنندگان',1],['سهم صحنه‌ی ساختگی',.94],['سهم خطاب به دوربین',.81],['قالبی‌بودن کلی',.79],['بریک رقص',.69],['قاب‌بندی جنسی‌شده',.40],['حرکت شاخص',.39],['نمای نزدیک تکی',-.22]].map(([label,v])=>({label,v,color:C.lav}));
+  hbars('alphaChart',items,{min:-.4,max:1.1,thr:.67,thrLabel:'آستانه',w:600,fmt:v=>fa(v,2),drag:(t,bars)=>{let k=0;bars.forEach((b,i)=>{const ok=items[i].v>=t;if(ok)k++;b.setAttribute('fill',ok?C.mint:C.pink)});
+    $('#alphaOut').textContent=`آستانه ${fa(t,2)} ← ${fa(k,0)} از ${fa(items.length,0)} مقوله پایا`}})}
+
+/* V1 forest */
+function initV1(){const s=mk('v1Chart',600,280);const L=230,R=580,T=20;const X=v=>L+(v+.2)/(.9)*(R-L);
+  [-.2,0,.2,.4,.6].forEach(v=>{lin(s,X(v),T,X(v),240,{stroke:v===0?'rgba(58,39,88,.4)':C.grid});txt(s,X(v),262,fa(v,1),{'text-anchor':'middle'})});
+  lin(s,X(.3),T-6,X(.3),240,{stroke:C.pink,'stroke-width':2.5,'stroke-dasharray':'7 6'});txt(s,X(.3)+5,T+2,'آستانه',{fill:C.pink,'font-weight':800});
+  const rows=[['انطباق با قالب (V1)',.36,0,.65,C.pink],['فقط مقوله‌های پایا',.28,-.13,.63,C.lav],['شمار عناصر قالب',.26,null,null,C.sky],['داوری کلی قالبی‌بودن',.19,null,null,C.mint]];
+  rows.forEach(([lb,v,lo,hi,c],i)=>{const y=T+30+i*52;txt(s,L-12,y+5,lb,{'text-anchor':'end',fill:C.ink,'font-size':13});
+    if(lo!==null){const l=lin(s,X(v),y,X(v),y,{stroke:c,'stroke-width':6,'stroke-linecap':'round',opacity:.55});setTimeout(()=>{l.style.transition='all 1s';l.setAttribute('x1',X(lo));l.setAttribute('x2',X(hi))},200+i*150)}
+    const p=el('circle',{cx:X(0),cy:y,r:9,fill:c,stroke:'#fff','stroke-width':3},s);setTimeout(()=>{p.style.transition='cx 1s cubic-bezier(.2,.9,.3,1.3)';p.setAttribute('cx',X(v))},100+i*150);
+    hov(p,`<b>${lb}</b><br>rho = ${fa(v)}${lo!==null?`<br>CI [${fa(lo)}, ${fa(hi)}]`:''}`)})}
+
+/* tertiles */
+function initTert(){const sets={el:{lab:['رقص گروهی','حرکت شاخص*','بریک رقص','میان‌پرده‌ی روایی','قاب جنسی‌شده* (÷۲)'],v:[[.7,1,1],[.65,.85,1],[.7,.75,1],[1,.8,.7],[.275,.15,.05]],max:1},
+  sh:{lab:['رقص هماهنگ (۰–۳)','خطاب به دوربین (۰–۳)','صحنه‌ی ساختگی (۰–۳)','عناصر قالب (÷۸×۳)','قالبی‌بودن (÷۵×۳)'],v:[[1.5,1.8,2.4],[2.2,2.35,2.5],[1.5,2.25,2.2],[6.75/8*3,7.15/8*3,7.7/8*3],[3.2/5*3,3.9/5*3,3.8/5*3]],raw:[[1.5,1.8,2.4],[2.2,2.35,2.5],[1.5,2.25,2.2],[6.75,7.15,7.7],[3.2,3.9,3.8]],max:3}};
+  function draw(k){const D=sets[k];const s=mk('tertChart',640,320);const L=40,R=630,T=20,B=250;const Y=v=>B-v/D.max*(B-T);
+    axisY(s,L,R,Y,0,D.max,[0,D.max/2,D.max],v=>fa(v,k==='el'?1:1));const gw=(R-L)/D.lab.length;const cs=[C.sky,C.butter,C.pink],nm=['پایین','میانه','بالا'];
+    D.lab.forEach((lb,i)=>{txt(s,L+gw*i+gw/2,B+22,lb,{'text-anchor':'middle',fill:C.ink,'font-size':11.5});
+      D.v[i].forEach((v,j)=>{const bw=gw*.22,x=L+gw*i+gw*.14+j*(bw+4);const r=el('rect',{x,y:B,width:bw,height:0,rx:7,fill:cs[j]},s);
+        setTimeout(()=>{r.style.transition='all .8s cubic-bezier(.2,.8,.2,1)';r.setAttribute('y',Y(v));r.setAttribute('height',B-Y(v))},50+i*90+j*60);
+        const rv=D.raw?D.raw[i][j]:(k==='el'&&i===4?v*2:v);hov(r,`<b>${lb}</b><br>${nm[j]}: ${fa(rv,2)}`)})})}
+  $$('[data-t]').forEach(b=>b.onclick=()=>{$$('[data-t]').forEach(x=>{x.classList.toggle('on',x===b);x.classList.toggle('ghost',x!==b)});draw(b.dataset.t)});draw('el')}
+
+/* indie */
+function initIndie(){const s=mk('cohChart',520,220);const L=150,R=500;const X=v=>L+(v-.6)/(.3)*(R-L);
+  [.6,.7,.8,.9].forEach(v=>{lin(s,X(v),10,X(v),170,{stroke:C.grid});txt(s,X(v),192,fa(v,1),{'text-anchor':'middle'})});
+  [['کی‌پاپ',.846,.834,.858,C.pink],['ایندی',.734,.727,.740,C.mint],['میان دو پیکره',.734,null,null,C.lav]].forEach(([lb,v,lo,hi,c],i)=>{const y=40+i*50;
+    txt(s,L-12,y+5,lb,{'text-anchor':'end',fill:C.ink,'font-weight':700});const r=el('rect',{x:X(.6),y:y-12,width:0,height:24,rx:12,fill:c,opacity:.8},s);
+    setTimeout(()=>{r.style.transition='width 1s cubic-bezier(.2,.8,.2,1)';r.setAttribute('width',X(v)-X(.6))},100+i*150);
+    if(lo)lin(s,X(lo),y,X(hi),y,{stroke:C.ink,'stroke-width':3});txt(s,X(v)+8,y+5,fa(v,3),{'font-weight':800,fill:C.ink});hov(r,`<b>${lb}</b><br>${fa(v,3)}${lo?` [${fa(lo,3)}–${fa(hi,3)}]`:''}`)});
+  const F=[['برش در دقیقه',2.49,1],['شمار چهره',1.27,1],['کنتراست',.70,1],['حرکت درون قاب',.69,1],['حرکت دوربین',.48,1],['سهم کلوزآپ',.33,1],['رنگ‌مایه',.30,1],['روشنایی',.29,0],['تکرار بصری',.29,0],['میانه‌ی طول نما',-.40,1]];
+  hbars('featChart',F.map(([l,v,sg])=>({label:l,v,color:sg?(v>0?C.pink:C.sky):'#e2d9ee',tip:`d = ${fa(v)} · ${sg?'معنادار (هولم)':'نامعنادار'}`})),{min:-.6,max:2.6,w:560,fmt:v=>fa(v,2)})}
+
+/* MIR */
+function initMir(){const D=[['تمپو',0,'n'],['نظم ضرب',.08,'n'],['قدرت آغازه‌ها',.69,'y'],['دامنه‌ی دینامیک',-.17,'n'],['تغییر بلندی',-.14,'n'],['وضوح کلید',-.43,'n'],['سهم ماژور',-1.17,'i'],['آکوردهای متمایز',1.14,'o'],['آنتروپی آکورد',.91,'o'],['تغییر آکورد/دقیقه',.91,'i'],['آنتروپی پیشرفت',.68,'n'],['سهم ۴ پیشرفت رایج',-.58,'n'],['بخش در دقیقه',.25,'n'],['نظم طول بخش‌ها',.61,'n'],['تکرار صوتی',-.58,'o'],['زمان نخستین کورس',-.93,'y']];
+  const col={y:C.mint,n:'#d6cfe3',i:C.butter,o:C.pink},nm={y:'هم‌جهت',n:'بی‌تفاوت',i:'تفسیرطلب',o:'مخالف (ظاهری)'};
+  function draw(sort){let a=D.map(([l,v,k])=>({label:l,v,color:col[k],tip:`d = ${fa(v)} · ${nm[k]}`}));if(sort)a.sort((p,q)=>q.v-p.v);hbars('mirChart',a,{min:-1.3,max:1.3,w:600,fmt:v=>fa(v,2),rowH:25})}
+  $$('[data-s]').forEach(b=>b.onclick=()=>{$$('[data-s]').forEach(x=>{x.classList.toggle('on',x===b);x.classList.toggle('ghost',x!==b)});draw(b.dataset.s==='d')});draw(false)}
+
+/* stimuli */
+function initStim(){const S=[['aespa, Supernova','KH','F',.09,39],['TWICE, SET ME FREE','KH','F',.05,39],["Stray Kids, God's Menu",'KH','M',-.89,48],['ZEROBASEONE, GOOD SO BAD','KH','M',-1.23,42],
+  ['Meaningful Stone, Dancing in the rain','IH','F',-3.12,30],['Lee Seung-yoon, Waterfall','IH','M',-4.74,24],['BTS, Take Two','KL','M',-5.90,6],['KISS OF LIFE, Sticky','KL','F',-5.99,0],
+  ['BABYMONSTER, I LIKE IT','KL','F',-6.83,45],['V, FRI(END)S','KL','M',-8.85,9],['Chang Kiha, 부럽지가 않어','IL','M',-9.39,0],['Lang Lee, There is A Wolf','IL','F',-12.54,0]];
+  const s=mk('stimChart',900,270);const L=40,R=870,Y0=130;const X=v=>L+(v+13)/(13.6)*(R-L);
+  lin(s,L,Y0,R,Y0,{stroke:'rgba(58,39,88,.25)','stroke-width':2});[-12,-10,-8,-6,-4,-2,0].forEach(v=>{lin(s,X(v),Y0-6,X(v),Y0+6,{stroke:C.ink2});txt(s,X(v),Y0+26,fa(v,0),{'text-anchor':'middle'})});
+  txt(s,X(-12.9),16,'← کم‌شباهت به پیکره',{fill:C.ink2,'font-weight':700});txt(s,X(.5),16,'پرشباهت به پیکره →',{'text-anchor':'end',fill:C.ink2,'font-weight':700});
+  const col={KH:C.pink,KL:C.sky,IH:C.mint,IL:C.mint};
+  S.forEach(([n,g,sex,z,cuts],i)=>{const up=i%2===0;const y=Y0+(up?-48:48)*(1+(i%4>1?.35:0));const r=6+cuts/5;const x=X(z);
+    const st=lin(s,x,Y0,x,Y0,{stroke:col[g],'stroke-width':2});let shape;
+    if(sex==='F')shape=el('circle',{cx:x,cy:Y0,r,fill:col[g],stroke:'#fff','stroke-width':2.5},s);else shape=el('rect',{x:x-r,y:Y0-r,width:2*r,height:2*r,transform:`rotate(45 ${x} ${Y0})`,fill:col[g],stroke:'#fff','stroke-width':2.5},s);
+    setTimeout(()=>{st.style.transition='all .8s';st.setAttribute('y2',y);shape.style.transition='all .8s cubic-bezier(.2,.9,.3,1.3)';
+      if(sex==='F')shape.setAttribute('cy',y);else{shape.setAttribute('y',y-r);shape.setAttribute('transform',`rotate(45 ${x} ${y})`)}},100+i*90);
+    hov(shape,`<b class="en">${n}</b><br>${{KH:'کی‌پاپ بالا',KL:'کی‌پاپ پایین',IH:'ایندی پرشباهت',IL:'ایندی کم‌شباهت'}[g]} · ${sex==='F'?'زن':'مرد'}<br>شاخص قطعه: ${fa(z)} · برش/دقیقه: ${fa(cuts,0)}`)})}
+
+/* heat */
+function initHeat(){const cols=['عناصر قالب (۸)','رقص هماهنگ (۳)','صحنه‌ی ساختگی (۳)','قالبی‌بودن (۵)','قاب جنسی‌شده (۲)'],mx=[8,3,3,5,2];
+  const R=[['aespa · Supernova','بالا',[8,2,2,4,0]],['TWICE · SET ME FREE','بالا',[8,2,3,4,1]],["Stray Kids · God's Menu",'بالا',[6,2,1,3,0]],['ZEROBASEONE · GOOD SO BAD','بالا',[8,2,2,5,0]],
+    ['BABYMONSTER · I LIKE IT','پایین',[8,3,0,5,2]],['KISS OF LIFE · Sticky','پایین',[5,3,0,2,2]],['V · FRI(END)S','پایین',[4,0,1,1,1]],['BTS · Take Two','پایین',[2,0,2,1,0]]];
+  const s=mk('heatChart',640,420);const L=210,T=60,cw=(630-L)/5,rh=42;
+  cols.forEach((c,j)=>txt(s,L+cw*j+cw/2,T-14,c,{'text-anchor':'middle',fill:C.ink,'font-size':11.5,'font-weight':700}));
+  R.forEach(([n,lv,v],i)=>{const y=T+i*rh+(i>=4?14:0);txt(s,L-10,y+rh/2+4,n,{'text-anchor':'end',fill:C.ink,'font-size':12});
+    v.forEach((x,j)=>{const t=x/mx[j];const c=j===4?`rgba(255,126,185,${.12+t*.8})`:`rgba(185,163,255,${.12+t*.8})`;
+      const r=el('rect',{x:L+cw*j+3,y:y+3,width:cw-6,height:rh-6,rx:12,fill:c,opacity:0},s);setTimeout(()=>{r.style.transition='opacity .6s';r.setAttribute('opacity',1)},i*80+j*40);
+      txt(s,L+cw*j+cw/2,y+rh/2+5,fa(x,0),{'text-anchor':'middle','font-weight':800,fill:C.ink});hov(r,`<b class="en">${n}</b> (${lv})<br>${cols[j]}: ${fa(x,0)}`)})});
+  txt(s,8,T+rh*2,'بالا',{fill:C.pink,'font-weight':900});txt(s,8,T+rh*6+14,'پایین',{fill:'#4aa3ef','font-weight':900})}
+
+/* gaze schematic */
+let gazeRAF=null;
+function initGaze(){const cv=$('#gazeCanvas');const ctx=cv.getContext('2d');const dpr=devicePixelRatio||1;
+  function size(){cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr}size();
+  const n=24;const P=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),ox:Math.random(),oy:Math.random()}));let t0=performance.now();
+  if(gazeRAF)cancelAnimationFrame(gazeRAF);
+  function f(t){if(!slides[cur].contains(cv)){gazeRAF=null;return}const k=+$('#gk').value;$('#gv').textContent=k.toFixed(2);const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+    const tt=(t-t0)/1000;const tx=.5+.25*Math.sin(tt*.6),ty=.45+.18*Math.sin(tt*.9+1);
+    // consensus blob
+    const g=ctx.createRadialGradient(tx*W,ty*H,0,tx*W,ty*H,(.08+(1-k)*.35)*W);g.addColorStop(0,'rgba(255,126,185,.75)');g.addColorStop(1,'rgba(255,126,185,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // center bias faint
+    const cb=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,.3*W);cb.addColorStop(0,'rgba(140,202,255,.18)');cb.addColorStop(1,'rgba(140,202,255,0)');ctx.fillStyle=cb;ctx.fillRect(0,0,W,H);
+    let nss=0;P.forEach((p,i)=>{p.ox+=(Math.random()-.5)*.02;p.oy+=(Math.random()-.5)*.02;p.ox=Math.min(.95,Math.max(.05,p.ox));p.oy=Math.min(.95,Math.max(.05,p.oy));
+      const jx=(Math.sin(tt*3+i)*.02),jy=(Math.cos(tt*2.6+i*1.7)*.02);const gx=k*(tx+jx)+(1-k)*p.ox,gy=k*(ty+jy)+(1-k)*p.oy;p.x+=(gx-p.x)*.12;p.y+=(gy-p.y)*.12;
+      const d=Math.hypot(p.x-tx,p.y-ty);nss+=Math.exp(-d*d/.02);
+      ctx.beginPath();ctx.arc(p.x*W,p.y*H,6*dpr,0,7);ctx.fillStyle='rgba(255,255,255,.95)';ctx.fill();ctx.lineWidth=2*dpr;ctx.strokeStyle='rgba(185,163,255,.9)';ctx.stroke()});
+    nss=nss/n;const base=.06;ctx.fillStyle='rgba(255,255,255,.9)';ctx.font=`${13*dpr}px Vazirmatn,Tahoma`;ctx.textAlign='left';
+    ctx.fillText(`schematic  observed ${nss.toFixed(2)}  ·  shuffled baseline ${base.toFixed(2)}  ·  surplus ${(nss-base).toFixed(2)}`,12*dpr,H-14*dpr);
+    gazeRAF=requestAnimationFrame(f)}gazeRAF=requestAnimationFrame(f)}
+
+/* precision */
+function initPrec(){const s=mk('precChart',600,300);const L=50,R=580,T=20,B=250;const X=n=>L+(n-10)/90*(R-L),Y=v=>B-v/.7*(B-T);
+  axisY(s,L,R,Y,0,.7,[0,.2,.4,.6],v=>fa(v,1));[10,25,30,45,60,80,100].forEach(n=>txt(s,X(n),B+20,fa(n,0),{'text-anchor':'middle'}));
+  const rect=el('rect',{x:X(25),y:T,width:X(45)-X(25),height:B-T,fill:'rgba(127,227,196,.18)',rx:10},s);txt(s,(X(25)+X(45))/2,T+16,'محدوده‌ی برنامه (۲۵ تا ۴۵)',{'text-anchor':'middle',fill:'#2f9c7c','font-weight':700});
+  let d='';for(let n=10;n<=100;n++)d+=(n===10?'M':'L')+X(n)+','+Y(2/Math.sqrt(n));const p=el('path',{d,fill:'none',stroke:C.lav,'stroke-width':4},s);
+  const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.2s';p.style.strokeDashoffset=0;
+  [[15,.52],[25,.40],[30,.37],[45,.30],[100,.20]].forEach(([n,v])=>{const c=el('circle',{cx:X(n),cy:Y(v),r:5,fill:'#fff',stroke:C.lav,'stroke-width':2.5},s);hov(c,`N = ${fa(n,0)} → ±${fa(v)}`)});
+  const g=el('g',{class:'handle'},s);const vl=lin(g,0,T,0,B,{stroke:C.pink,'stroke-width':2,'stroke-dasharray':'5 5'});const k=el('circle',{cx:0,cy:0,r:12,fill:C.pink,stroke:'#fff','stroke-width':3},g);
+  const lb=txt(g,14,-14,'',{fill:C.pink,'font-weight':900});
+  const Nr=$('#N');function upd(n){const hw=2/Math.sqrt(n);g.setAttribute('transform',`translate(${X(n)},0)`);k.setAttribute('cy',Y(hw));lb.setAttribute('y',Y(hw)-14);lb.textContent='±'+fa(hw);
+    $('#Nv').textContent=n;$('#hwv').textContent='±'+hw.toFixed(2);Nr.value=n}
+  Nr.oninput=()=>upd(+Nr.value);g.addEventListener('pointerdown',e=>{g.setPointerCapture(e.pointerId);const pt=s.createSVGPoint();g.onpointermove=ev=>{pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(s.getScreenCTM().inverse());upd(Math.round(Math.max(10,Math.min(100,10+(q.x-L)/(R-L)*90))))};g.onpointerup=()=>g.onpointermove=null});upd(+Nr.value)}
+
+/* status */
+function initStatus(){const st=[['پیکره و فراداده',1],['بازنمایی و تحلیل اکتشافی',1],['بردار پنجره‌ها و هم‌خوانی',1],['شاخص متوازن و اثر میانگین‌گیری',1],['ویژگی‌های خودکار و MIR',1],['بازبینی آغاز کورس (۱۶ ویدئو)',1],['کدگذاری انسانی ۳۰ ویدئو',1],['پیکره‌ی مرجع ایندی',1],['انتخاب ۱۲ قطعه',1],['وارسی‌های داوری',1],['پایلوت و پیش‌ثبت (۲۱ مهر)',1],['گردآوری نگاه (سایت ۱.۸.۳)',.5],['تحلیل نگاه و فصل‌های ۵ و ۶',0]];
+  const s=mk('statusChart',1000,250);const L=40,R=960,Y0=110;const X=i=>R-i/(st.length-1)*(R-L);
+  const base=lin(s,R,Y0,R,Y0,{stroke:'rgba(58,39,88,.2)','stroke-width':6,'stroke-linecap':'round'});setTimeout(()=>{base.style.transition='all 1.2s';base.setAttribute('x2',L)},50);
+  const done=lin(s,R,Y0,R,Y0,{stroke:C.mint,'stroke-width':6,'stroke-linecap':'round'});setTimeout(()=>{done.style.transition='all 1.6s';done.setAttribute('x2',X(11))},300);
+  st.forEach(([n,v],i)=>{const c=el('circle',{cx:X(i),cy:Y0,r:0,fill:v===1?C.mint:v>0?C.butter:'#fff',stroke:v===0?C.lav:'#fff','stroke-width':3},s);
+    setTimeout(()=>{c.style.transition='r .5s cubic-bezier(.2,.9,.3,1.6)';c.setAttribute('r',v===.5?16:12)},200+i*110);
+    if(v===.5){const h=el('circle',{cx:X(i),cy:Y0,r:16,fill:'none',stroke:C.butter,'stroke-width':3},s);h.innerHTML='<animate attributeName="r" values="16;30;16" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/>'}
+    const up=i%2===0;const t=txt(s,X(i),up?Y0-30:Y0+40,n,{'text-anchor':'middle',fill:C.ink,'font-size':11.5,'font-weight':700});hov(c,`<b>${fa(i+1,0)}. ${n}</b><br>${v===1?'انجام شده':v>0?'در حال انجام':'در پیش'}`)})}
+
+addEventListener('resize',()=>{const f=slides[cur].dataset.init;if(f&&f!=='initChain'&&f!=='initGaze'&&window[f]){clearTimeout(window._rz);window._rz=setTimeout(()=>window[f](false),250)}});
+go(Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1)));
+</script>
+</body>
+</html>
