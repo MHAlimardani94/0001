@@ -20,4 +20,17 @@ if refs-defs: print('MISSING FOOTNOTE DEFS',refs-defs)
 if defs-refs: print('UNUSED FOOTNOTES',defs-refs)
 PY
 pandoc "$f" -o "$out" --reference-doc=docx/reference-fa.docx
+# make tables right-to-left
+python3 - "$out" <<'PY2'
+import sys,zipfile,shutil,os
+src=sys.argv[1]; tmp=src+'.tmp'
+with zipfile.ZipFile(src) as zin, zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED) as zout:
+    for it in zin.infolist():
+        d=zin.read(it.filename)
+        if it.filename=='word/document.xml':
+            s=d.decode('utf8').replace('<w:tblPr>','<w:tblPr><w:bidiVisual/>')
+            d=s.encode('utf8')
+        zout.writestr(it,d)
+shutil.move(tmp,src)
+PY2
 echo "built $out"
