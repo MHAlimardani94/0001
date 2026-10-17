@@ -10,7 +10,7 @@
 Limited test of Adorno's standardization on 105 official K-pop MVs (35 acts, 77 F / 28 M, 2018-2026): visual index = InternVideo2-CLIP-S (commit 1f9fca1), 8 s windows / 4 s stride, gender-balanced similarity, z (operational label until V1); MIR audio side; Korean indie reference corpus (33/30, descriptive); human content analysis (V1 validity + qualitative); online webcam eye-tracking proof of concept.
 
 ## Latest files (sources in docs_src/*.txt, build with build_docx.py)
-- Plan_19_PhD_Adorno_Kpop.docx; Chapter1_Introduction_v5, Chapter2_Theory_v5, Chapter3_Method_v8, Chapter4_Product_Findings_v5 (.docx); OSF_Preregistration_v2.docx — REGISTERED 2026-10-13 on OSF Registries (project https://osf.io/hr6x5), clip_key embargoed.
+- Plan_19_PhD_Adorno_Kpop.docx; Chapter1_Introduction_v5, Chapter2_Theory_v5, Chapter3_Method_v8, Chapter4_Product_Findings_v6 (.docx); OSF_Preregistration_v2.docx — REGISTERED 2026-10-13 on OSF Registries (project https://osf.io/hr6x5), clip_key embargoed.
 - Coding: Coding_Manual_v3, Coding_Protocol_Researcher_v3, coding_coder1.xlsx (V01-V18 + V31-V35), coding_coder2.xlsx (V01-V06 shared + V19-V30); 4 new columns performers_gender, sexualized_framing, typicality_1to5, typicality_reason.
 - Notebooks: KPOP_Product_Analysis_v2_0_LOCAL.ipynb (product side; cells 11c reviewer checks, 12b K-pop clips, 12d indie clips C9-C12 + one-scale index -> tables/eyetracking_selection_12.xlsx); KPOP_Gaze_Analysis_v1.ipynb (gaze analysis, 13 cells, run by the user once in test mode on pilot data up to cell 13 without errors).
 - Site: deliverables/site/index.html version kpop-video-et-1.8 (save_worker.js unchanged, rate.html = blind rating page). indie_chorus.xlsx (indie candidates).
@@ -133,3 +133,8 @@ For the epistemological chapter: complex realism, metaphor, interdisciplinarity.
 ## 2026-10-17: coding received
 - Both coders returned Video_level complete (coder1 23 rows + a note row; coder2 18). Training sheets EMPTY (training step skipped). Approx alpha on V01-V06: group_dance 1, narrative 1, sync 1, gender 1, built_set .95, camera .85, typicality .82, dance_break .69, signature .39, sexualized .44, outfits 0, title_card 0, solo_closeups -.22, formation undefined (all 1). n=6 only.
 - Cell 18 now drops non-V## rows and coerces codes to numeric.
+
+## 2026-10-17: results integrated (Ch4 v6)
+- Saturation: rho_reference p2.5 = .897 (30), .947 (50) → saturated at ~50. §4-3-1.
+- Reliability §4-3-2; V1 rho=.36 [.00,.65] p=.051 (meets .30); reliable-only sensitivity .28 [−.13,.63]; typicality .19; elements .26. §4-3-3.
+- Tertile comparison + qualitative notes §4-3-4; sexualized_framing vs index rho=−.37 p=.047 (alpha .40, hypothesis only). §4-14 pending section removed.
