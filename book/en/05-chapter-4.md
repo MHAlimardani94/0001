@@ -16,9 +16,7 @@ Hakimi's answer is clear: property has two boundaries. Within one it is praised;
 
 The key concept of this chapter is *qawam*, a word we met in Chapter 1 in the discussion of the balance that poverty upsets. There Imam al-Sadiq said: “*Qawam* is the middle course.” A second meaning of the word now comes into play. The Quran calls wealth the support of life: “Do not hand over to the feeble-minded your property, which God has made a support (*qiyam*) for you” (Q 4:5). Hakimi also reports from Imam al-Baqir that the dirham and the dinar are a means of ordering the affairs of society.
 
-In Hakimi's reasoning these two meanings of *qawam*, the middle course and the ordering of life, are bound together. Wealth exists to order the life of society, and it does so only as long as it stays within the middle course. This is why Hakimi points out that the well-known hadith of “the armies of reason and ignorance,”[^g-junud-al-aql] transmitted both from Imam al-Sadiq in *al-Kafi* and from Imam Musa al-Kazim[^g-musa-al-kazim] in *Tuhaf al-ʿUqul*, counts accumulation and rivalry in accumulation (*takathur* and *mukathara*) as the opposite of *qawam* and places them among the armies of ignorance.
-
-[^g-musa-al-kazim]: Musa ibn Jaʿfar, known as al-Kazim (“the one who restrains his anger”; d. 799), the seventh Imam of Twelver Shiʿism and the son of Imam al-Sadiq. A large body of ethical and legal reports is transmitted from him.
+In Hakimi's reasoning these two meanings of *qawam*, the middle course and the ordering of life, are bound together. Wealth exists to order the life of society, and it does so only as long as it stays within the middle course. This is why Hakimi points out that the well-known hadith of “the armies of reason and ignorance,”[^g-junud-al-aql] transmitted both from Imam al-Sadiq in *al-Kafi* and from Imam Musa al-Kazim in *Tuhaf al-ʿUqul*, counts accumulation and rivalry in accumulation (*takathur* and *mukathara*) as the opposite of *qawam* and places them among the armies of ignorance.
 
 [^g-junud-al-aql]: The hadith of “the armies of reason and ignorance” (*junud al-ʿaql wa'l-jahl*) lists some seventy-five virtues as the troops of reason and sets each against an opposing vice among the troops of ignorance. It appears in the opening book of *al-Kafi* and, in a related version, in *Tuhaf al-ʿUqul*.
 
@@ -166,7 +164,7 @@ We now come to Hakimi's boldest position in this discussion. Concerning accumula
 
 Hakimi knows that the word carries a heavy charge, and he therefore explains: “When we speak of confiscation, we are neither pursuing personal gain nor taking pleasure in uttering the word; what we mean is its revolutionary and Islamic reality.” He links it to the measure that Imam ʿAli announced on the second day of his caliphate in Medina (Hakimi 1387 SH, 49) [Insert Reference: the text of Imam ʿAli's address on the second day of his caliphate, to which Hakimi alludes but which the thesis does not quote].
 
-To show that this position is not without precedent in today's world either, Hakimi makes a comparison. The capitalist world has itself suffered from the deadly consequences of accumulation and is caught in the fire it lit; to counter this, it imposes heavy taxes on inheritance and the like. Islam, however, as he puts it, saw the solution to this crisis fourteen centuries ago in the elimination of accumulation, and did not tolerate the presence of accumulative wealth in society (Hakimi 1387 SH, 47).
+To show that this position has precedent in the modern world as well, Hakimi makes a comparison. The capitalist world has itself suffered from the deadly consequences of accumulation and is caught in the fire it lit; to counter this, it imposes heavy taxes on inheritance and the like. Islam, however, as he puts it, saw the solution to this crisis fourteen centuries ago in the elimination of accumulation, and did not tolerate the presence of accumulative wealth in society (Hakimi 1387 SH, 47).
 
 This position must be read carefully. It contains three points that the harshness of the word “confiscation” obscures.
 
@@ -233,9 +231,9 @@ The key points of this chapter are as follows:
 [^f4-2]: *al-Kafi*, vol. 5, p. 71.
 [^f4-3]: *al-Kafi*, vol. 5, p. 72, from the sayings of Imam al-Sadiq.
 [^f4-4]: *al-Kafi*, vol. 8, p. 32.
-[^f4-5]: *ʿIlal al-Sharaʾiʿ*, vol. 2, p. 480. *ʿIlal al-Sharaʾiʿ* (The Reasons for the Laws) is a collection by the Shiʿi traditionist Ibn Babawayh, known as al-Shaykh al-Saduq (d. 991), of reports on the reasons behind religious laws.
-[^f4-6]: *ʿUyun Akhbar al-Rida*, vol. 2, p. 92. *ʿUyun Akhbar al-Rida* (The Choicest Reports concerning al-Rida) is a collection by al-Shaykh al-Saduq of reports from and about Imam al-Rida.
-[^f4-7]: *Wasaʾil*, vol. 11, p. 521; *al-Wafi*, vol. 2, p. 62. *Al-Wafi* is a large hadith compilation by Muhsin Fayd Kashani (d. 1680) that brings together the contents of the four canonical Shiʿi hadith collections.
+[^f4-5]: *ʿIlal al-Sharaʾiʿ*, vol. 2, p. 480.
+[^f4-6]: *ʿUyun Akhbar al-Rida*, vol. 2, p. 92.
+[^f4-7]: *Wasaʾil*, vol. 11, p. 521; *al-Wafi*, vol. 2, p. 62.
 [^f4-8]: *Majmuʿat Warram*, p. 10. *Majmuʿat Warram* (Warram's Collection), also known as *Tanbih al-Khawatir*, is a collection of ethical reports and admonitions compiled by Warram ibn Abi Firas (d. 1208).
 [^f4-9]: *Bihar al-Anwar*, vol. 96, pp. 18 and 19; *ʿIlal al-Sharaʾiʿ*, vol. 2, pp. 368 and 369, with slight variation.
 [^f4-10]: *Bihar al-Anwar*, vol. 78, p. 83.

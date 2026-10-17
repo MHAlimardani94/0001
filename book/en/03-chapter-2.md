@@ -74,7 +74,7 @@ Hakimi calls the second layer “the general social (economic and legal) origins
 
 The first origin, and in Hakimi’s logic the most fundamental, is a system built on the drive for more and on opulent indulgence (*itraf*).[^g-itraf] The Quran says: “Rivalry in accumulation has diverted you” (Q 102:1); and of the wrongdoers: “Those who did wrong pursued the opulence in which they were immersed, and they were criminals” (Q 11:116). The report from Imam al-Sadiq with which this chapter opened appears under this same heading.
 
-[^g-itraf]: Opulence (*itraf*) is a life of luxurious excess and the self-indulgence that wealth breeds; the Quran repeatedly associates the opulent (*mutrafun*) with corruption and with opposition to the prophets. This book renders Hakimi’s phrase *nezam-e takathori va etrafi* as “the system of accumulation and opulence,” meaning an order built on unlimited accumulation and luxury consumption.
+[^g-itraf]: Opulence (*itraf*) is a life of luxurious excess and the self-indulgence that wealth breeds; the Quran repeatedly associates the opulent (*mutrafun*) with corruption and with opposition to the prophets. This book renders the Persian phrase *nezam-e takathori va etrafi* as “the system of accumulation and opulence,” meaning an order built on unlimited accumulation and luxury consumption.
 
 ### 2. Consuming Wealth through Wrong and Sin
 
@@ -314,8 +314,8 @@ The key points of this chapter are as follows:
 [^f2-3]: *Tuhaf al-ʿUqul*, 158. *Tuhaf al-ʿUqul* (The Rare Gifts of the Intellects) is a collection of the sayings and counsels of the Prophet and the Imams compiled by Ibn Shuʿba al-Harrani in the fourth/tenth century.
 [^f2-4]: *Tuhaf al-ʿUqul*, 35.
 [^f2-5]: *Tuhaf al-ʿUqul*, 38.
-[^f2-6]: *Ghurar al-Hikam*, 190; *Mustadrak al-Wasaʾil*, vol. 2, p. 644. *Mustadrak al-Wasaʾil* is the supplement to *Wasaʾil al-Shiʿa* compiled by Mirza Husayn al-Nuri (d. 1320/1902), gathering reports the earlier compilation had not included.
-[^f2-7]: *Bihar al-Anwar*, vol. 71, p. 347, citing *al-Khisal*. *Al-Khisal* (The Traits) is a hadith collection by al-Shaykh al-Saduq (Ibn Babawayh, d. 381/991), a leading Imami traditionist of Qom, which arranges reports by the number of traits they mention.
+[^f2-6]: *Ghurar al-Hikam*, 190; *Mustadrak al-Wasaʾil*, vol. 2, p. 644.
+[^f2-7]: *Bihar al-Anwar*, vol. 71, p. 347, citing *al-Khisal*.
 [^f2-8]: *Wasaʾil*, vol. 12, p. 15.
 [^f2-9]: *Tuhaf al-ʿUqul*, 15.
 [^f2-10]: *Wasaʾil*, vol. 6, p. 306.

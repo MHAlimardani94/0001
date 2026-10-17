@@ -46,7 +46,19 @@ The book has three parts. Part I (Chapters 1 and 2) diagnoses poverty: what it d
 
 A reader with little time can read the Introduction, Chapter 6 and the Conclusion. But the book’s argument begins with the diagnosis, and many of the judgments in the final chapters remain incomplete without the premises laid down in the opening chapters.
 
-Two further conventions are observed throughout the book. First, wherever Hakimi’s views are presented, they appear under his name and with a reference to *al-Hayat*; wherever the analysis is the author’s, this too is stated. Second, the hadiths are quoted with their Arabic text and a Persian translation, and the source of each report, as given in *al-Hayat*, appears in a footnote. The citation method is explained in Appendix C.
+Two further conventions are observed throughout the book. First, wherever Hakimi’s views are presented, they appear under his name and with a reference to *al-Hayat*; wherever the analysis is the author’s, this too is stated. Second, the source of each hadith, as given in *al-Hayat*, appears in a footnote. The citation method is explained in Appendix C.
+
+### A Note on the English Edition
+
+This English edition is a full translation of the Persian text. Four conventions apply to it.
+
+First, the Persian edition quotes Quranic verses and hadiths with their Arabic text followed by a Persian translation. In this edition the Arabic is not reproduced. Verses and hadiths are given in new English translations made from the Arabic in light of the Persian, and readers who need the original wording can find it through the references to *al-Hayat* and to the classical collections. Where the argument turns on a particular Arabic word or phrase, that wording is given in transliteration.
+
+Second, Quranic verses are cited by sura and verse number, in the form (Q 35:15).
+
+Third, Arabic and Persian terms are transliterated in a simplified system that marks *ʿayn* (ʿ) and *hamza* (ʾ) but omits long vowels and underdots. Technical terms and titles of works are italicized; personal names and words naturalized in English, such as Quran, hadith, imam, zakat and ulama, are not. Dates of Persian publications are given in the Iranian solar calendar (SH), as in the original.
+
+Fourth, readers of this edition are not assumed to be familiar with Islamic, and particularly Shiʿi, terminology. Explanatory footnotes have therefore been added at the first occurrence of each such term, person, text or institution. These notes are additions to the English edition; they explain and do not argue, and the Glossary at the end of the book gathers the book’s key concepts.
 
 ### Acknowledgments
 

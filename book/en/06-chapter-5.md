@@ -48,9 +48,7 @@ This report deserves reflection because it treats “splitting in half,” which
 
 The hadiths attach reward and punishment to this ladder. Ismaʿil ibn ʿAmmar asked Imam al-Sadiq whether a believer is a mercy for a believer. The Imam said yes: every believer who comes to his brother with a need is a mercy that God has sent to that brother; if the brother meets the need, he has accepted the mercy, and if he turns him away while able to help, he has driven from himself the mercy that God sent him.[^f5-8] Imam al-Sadiq also said that paradise has a gate called “Kindness” (*al-Maʿruf*), through which only the people of kindness enter; and: “By God, the Messenger of God is more gladdened by the meeting of a believer’s need, when news of it reaches him, than the one in need himself.”[^f5-9] (Hakimi 1395 SH, 5:150)
 
-On the other side, Imam al-Sadiq told Abu Harun that God has sworn not to admit the treacherous into His proximity. Abu Harun asked who the treacherous person is. The Imam said: “Whoever withholds a dirham[^g-dirham-dinar] from a believer, or keeps from him anything of the affairs of this world.” He added that God has sworn not to admit three groups into paradise: one who rejects God, one who rejects the Imam of guidance, “or one who withholds the right of a believing person.”[^f5-10] (Hakimi 1395 SH, 5:164)
-
-[^g-dirham-dinar]: The *dirham* (a silver coin) and the *dinar* (a gold coin) were the standard currency of the early Islamic world. Many amounts in Islamic law and in the hadith literature are expressed in these units.
+On the other side, Imam al-Sadiq told Abu Harun that God has sworn not to admit the treacherous into His proximity. Abu Harun asked who the treacherous person is. The Imam said: “Whoever withholds a dirham from a believer, or keeps from him anything of the affairs of this world.” He added that God has sworn not to admit three groups into paradise: one who rejects God, one who rejects the Imam of guidance, “or one who withholds the right of a believing person.”[^f5-10] (Hakimi 1395 SH, 5:164)
 
 This last report sets the withholding of a believer’s right alongside the rejection of God and the rejection of the Imam. The “treachery” that we saw in Chapter 2, in Imam al-Sadiq’s report about failing to help one’s brother, here reaches its peak.
 
@@ -116,9 +114,7 @@ Hakimi opens the discussion with a *hadith qudsi*[^g-hadith-qudsi] narrated by I
 
 That equality in this world is placed alongside knowledge of God in a list of obligations reflects the very link that Hakimi pursues throughout this discussion: divine unity and equality are two sides of one belief.
 
-The Prophet also said: “From the time of Adam to this day, people are like the teeth of a comb. The Arab has no superiority over the non-Arab, nor the red over the black, except through *taqwa*.”[^f5-24][^g-taqwa]
-
-[^g-taqwa]: *Taqwa*, usually rendered as piety or God-consciousness, is the vigilant awareness of God that guards a person against wrongdoing. The Quran makes it the measure of nobility in God’s sight, a theme this chapter returns to among the roots of equality.
+The Prophet also said: “From the time of Adam to this day, people are like the teeth of a comb. The Arab has no superiority over the non-Arab, nor the red over the black, except through *taqwa*.”[^f5-24]
 
 ### Equality in Practice: The Era of Imam ʿAli
 
@@ -178,7 +174,7 @@ To show that equality was also the slogan of uprisings in Islamic history, Hakim
 
 To show that equality is not a secondary principle, Hakimi enumerates twenty-two principles that, in his words, are the roots of equality in Islam (Hakimi 1395 SH, 5:222). The full list of these principles appears in Appendix B. Here we gather them into four groups and expand on the most prominent.
 
-### Group One: Roots in Divine Unity and in the Nature of the Human Being
+### Group One: Theological and Anthropological Roots
 
 **Divine unity.** God is the creator of all, the provider for all and the one who sets the measure of everyone’s provision, and He loves all, as a maker loves what he has made. This belief is not complete unless it becomes manifest in social relations, and one of its most important manifestations is the equality of people in livelihood. In support of this link, Hakimi cites reports that carry equality into the smallest details of conduct. Imam al-Sadiq said: “The Messenger of God used to divide his glances among his companions, looking at this one and at that one equally.”[^f5-35] Imam ʿAli said: “And that you all be equal before me in what is right.”[^f5-36] (Hakimi 1395 SH, 5:223) And when someone told Imam al-Rida that it would have been better to lay a separate spread for the black people, the Imam said: “Hush! The Lord, blessed and exalted, is one; the mother is one; and the father is one.”[^f5-37]
 
@@ -186,17 +182,19 @@ To show that equality is not a secondary principle, Hakimi enumerates twenty-two
 
 **Human dignity.** “We have indeed honored the children of Adam” (Q 17:70). This dignity is not specific to one individual or group; it embraces all the children of Adam, and all must therefore be equal in the enjoyment of blessings (Hakimi 1395 SH, 5:226). Economic arrogance of power (*istikbar*) and disempowerment (*istidʿaf*) are among the greatest causes that strip people of this dignity.
 
-The other principles of this group are **brotherhood in faith**, **the limited capacity of human beings** (human nature is the same in all, and the limit of moderation differs little from one person to another), and **filiation to Islam**. On this last principle, Imam al-Sadiq said: “The people of Islam are the children of Islam. I treat them equally in giving, and their merits are between them and God. I regard them as the sons of one man.”[^f5-39]
+The other principles of this group are **brotherhood in faith**, **the limited capacity of human beings** (human nature is the same in all, and the limit of moderation differs little from one person to another), and **being children of Islam**. On this last principle, Imam al-Sadiq said: “The people of Islam are the children of Islam. I treat them equally in giving, and their merits are between them and God. I regard them as the sons of one man.”[^f5-39]
 
 ### Group Two: Economic and Legal Roots
 
 This group comprises principles we encountered in earlier chapters: **the negation of accumulation** (Chapter 4), **the generalization of the means of livelihood** (Chapter 3), **wealth as *qawam* and the equality of all in it**, **the limitation of ownership** and **the limitation of consumption** in Islamic legislation, ***infaq*** (which pertains to wealth in excess of need), **moderation in livelihood**, and **the rejection of extravagance, squandering and stinting**.
 
-Among these, the principle of **wealth as *qawam*** comes with an explanation that sheds light on the logic of equality. Just as the rich need food, clothing, medicine, housing and a means of transport in their personal and family lives, the poor need all of these too; and just as the children of the rich need health, education and upbringing, so do the children of the poor. The *qawam* of life is therefore not something reserved for one group. The principle of **rejecting extravagance and stinting** says the same thing from the other side: rich and poor alike must live in moderation, the rich without extravagance, and the poor not on a morsel of bread that merely keeps them from death but with the ordinary means of life. “That is what equality means.”
+Among these, the principle of **wealth as *qawam*** comes with an explanation that sheds light on the logic of equality. Just as the rich need food, clothing, medicine, housing and a means of transport in their personal and family lives, the poor need all of these too; and just as the children of the rich need health and education, so do the children of the poor. The *qawam* of life is therefore not something reserved for one group. The principle of **rejecting extravagance and stinting** says the same thing from the other side: rich and poor alike must live in moderation, the rich without extravagance, and the poor not on a morsel of bread that merely keeps them from death but with the ordinary means of life. “That is what equality means.”
 
 ### Group Three: Ethical Roots
 
 **Beneficence** (*ihsan*), in Hakimi’s view, goes beyond justice: it is “to give others their due and not exact one’s own,” to do good without expecting reward, and to strive for the flourishing of other people’s lives. The spread of beneficence in society is among the most powerful forces drawing people toward harmony in the enjoyment of blessings and toward equality (Hakimi 1395 SH, 5:233).
+
+Another principle of this group is **justice**, which Hakimi takes here in the sense of economic balance.
 
 Two other principles of this group define the boundary of equality more precisely. The first is **the negation of privilege-seeking on the basis of *taqwa***. Islam has made *taqwa* the sole criterion of superiority among human beings, but it states firmly that this spiritual superiority must not be turned into a privilege in livelihood and economic life, since that would itself contradict *taqwa*. Equality in Islam is thus, in Hakimi’s words, “the non-intervention of spiritual values in the material domain of livelihood.” The second is **the relation between justice and equality**: justice is not identical with equality, either in concept or in its instances, but the genuine implementation of justice leads those who implement it toward equality.
 
@@ -210,7 +208,7 @@ These two principles clarify a subtle point. Hakimi does not claim that all huma
 
 **The overthrow of disempowerment and of the arrogance of power.** Disempowerment ends only when the arrogance of power is uprooted as well.
 
-Finally, there is **sameness in living**, perhaps the boldest principle on this list. Hakimi defines it as “the necessity of conveying wealth to the poor person until he brings the life of his dependents up to the level of others.” In support he cites Imam al-Sadiq’s words to Abu Basir: “And what he takes from zakat, he should spread among his dependents, until he brings them up to the people.”[^f5-41]
+Finally, there is **parity in living**, perhaps the boldest principle on this list. Hakimi defines it as “the necessity of conveying wealth to the poor person until he brings the life of his dependents up to the level of others.” In support he cites Imam al-Sadiq’s words to Abu Basir: “And what he takes from zakat, he should spread among his dependents, until he brings them up to the people.”[^f5-41]
 
 *Hatta yulhiqahum bi’l-nas*: “until he brings them up to the people.” This expression makes more precise the criterion of adequacy that we saw in Chapter 3. In this report, adequacy is measured against the standard of living of “the people.” The aim of zakat, then, is not only to relieve hunger; it is to bring the poor to a life on a par with that of others.
 
@@ -228,7 +226,7 @@ This chapter has shown that Hakimi formulates religious brotherhood through thre
 
 ***Muwasat*** is a relationship between two brothers: making another a partner from one’s own share of sufficiency, so that both come to stand in the same condition. Its minimum is not keeping for oneself what one’s brother needs more; its middle is brotherly ownership; and its maximum is self-sacrifice, which takes “splitting in half” as its starting point. The hadiths present *muwasat* as a condition of faith, a sign of intellectual maturity and a criterion of religious identity.
 
-**Equality** is a principle on which society is organized: equality in the enjoyment of blessings, despite differences in virtue. Its roots are theological, anthropological, economic, ethical and political, and its ultimate criterion is “sameness in living”: bringing the poor up to the standard of living of the people.
+**Equality** is a principle on which society is organized: equality in the enjoyment of blessings, despite differences in virtue. Its roots are theological, anthropological, economic, ethical and political, and its ultimate criterion is “parity in living”: bringing the poor up to the standard of living of the people.
 
 And ***qist*** is the order of a society in which equality prevails: an order that was the aim of the prophets’ mission, and whose establishment is the duty of the people themselves.
 
@@ -246,7 +244,7 @@ The key points of this chapter are as follows:
 - *Muwasat*, as *Lisan al-ʿArab* defines it, is sharing from one’s share of sufficiency, not from surplus. This distinguishes it from *infaq*.
 - Equality in Islam is a divine obligation, and Imam ʿAli implemented it at the cost of losing supporters.
 - Equality means equality in the enjoyment of blessings, not equality in virtue. Spiritual superiority must not be turned into a privilege in livelihood.
-- The ultimate criterion of equality is “sameness in living”: bringing the poor up to the standard of living of the people (*hatta yulhiqahum bi’l-nas*, “until he brings them up to the people”).
+- The ultimate criterion of equality is “parity in living”: bringing the poor up to the standard of living of the people (*hatta yulhiqahum bi’l-nas*, “until he brings them up to the people”).
 - *Qist* is the aim of the prophets’ mission, and establishing it is the duty of the people themselves. *Muwasat*, equality and *qist* are three rungs of one logic, leading from the individual relationship to the social order.
 
 ## Questions for Reflection

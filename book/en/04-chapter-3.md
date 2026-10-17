@@ -78,9 +78,7 @@ In what sense, then, is decree unequal? Hakimi’s answer comes in his commentar
 
 In Hakimi’s logic, this last group stands in the same position as the others. Just as scholars do not hold their knowledge for themselves, and physicians do not hold their medical knowledge for themselves, so those with an aptitude for acquiring wealth do not hold their wealth for themselves. They must acquire wealth by lawful means and spend it where God and the Prophet have specified, and they have no right to amass wealth or to accumulate on a large scale. Why? Because “it is not the human being who has ownership; wealth is God’s wealth, provision is His provision, and all creatures live on God’s provision.” What the poor ask of the rich, therefore, is wealth that God has placed in the rich person’s possessions, and the rich person is “the intermediary for delivering it to the poor.” Imam ʿAli said exactly this: “God has servants whom He singles out for blessings so that they may benefit His other servants.”[^f3-8]
 
-From here Hakimi reaches a point that is his direct answer to the predestinarian reading. Wealth and affluence are not a sign of virtue. What God has given someone was not given out of respect for that person, and what He has not given someone was not withheld out of disrespect for them.[^f3-9] This is the same statement we heard in Chapter 1, in the discussion of religious isolation, from Imam al-Sadiq to Aban ibn Taghlib:[^g-aban-ibn-taghlib] the rich man’s assumption that God gave him wealth out of respect for him is “a feeble notion and a corrupt delusion.”
-
-[^g-aban-ibn-taghlib]: Aban ibn Taghlib (d. 758) was a Kufan scholar of Quranic recitation, Arabic and hadith, and a prominent companion of Imam al-Sajjad, Imam al-Baqir and Imam al-Sadiq.
+From here Hakimi reaches a point that is his direct answer to the predestinarian reading. Wealth and affluence are not a sign of virtue. What God has given someone was not given out of respect for that person, and what He has not given someone was not withheld out of disrespect for them.[^f3-9] This is the same statement we heard in Chapter 1, in the discussion of religious isolation, from Imam al-Sadiq to Aban ibn Taghlib: the rich man’s assumption that God gave him wealth out of respect for him is “a feeble notion and a corrupt delusion.”
 
 And the verse on favoring in provision? Hakimi cites it not in defense of inequality but among the state-level origins of poverty, under “neglecting equality in the distribution of resources.” Read in full, the verse’s meaning becomes clear: “God has favored some of you over others in provision; yet those who have been favored do not give their provision back to those under their hand, so that they would be equal in it. Do they, then, deny God’s blessing?” (Q 16:71). The verse ends in reproach. Superiority in provision is a fact from which the verse begins; what the verse condemns is the failure to give it back. And it is this very failure to give it back that the verse calls a denial of God’s blessing.
 
@@ -189,10 +187,10 @@ The key points of this chapter are as follows:
 [^f3-5]: *Bihar al-Anwar*, vol. 3, p. 121.
 [^f3-6]: *Bihar al-Anwar*, vol. 3, p. 128.
 [^f3-7]: *Bihar al-Anwar*, vol. 3, pp. 125 and 126, from *Tawhid al-Mufaddal*.
-[^f3-8]: *Safinat al-Bihar*, vol. 2, p. 378. *Safinat al-Bihar* is an alphabetically arranged digest and index of *Bihar al-Anwar* compiled by the Shiʿi scholar ʿAbbas al-Qummi (d. 1940).
+[^f3-8]: *Safinat al-Bihar*, vol. 2, p. 378.
 [^f3-9]: The gist of Imam al-Sadiq’s words to Aban ibn Taghlib; *Tafsir al-ʿAyyashi*, vol. 2, p. 13. *Tafsir al-ʿAyyashi* is an early Shiʿi commentary on the Quran, composed largely of hadiths, by Muhammad ibn Masʿud al-ʿAyyashi (late ninth to early tenth century).
 [^f3-10]: *Wasaʾil*, vol. 6, p. 150; *al-Wafi*, vol. 2, p. 25. *Al-Wafi* is a comprehensive hadith compendium by Muhsin Fayd Kashani (d. 1680) that brings together the contents of the four canonical Shiʿi hadith collections.
-[^f3-11]: *Daʿaʾim al-Islam*, vol. 1, p. 245 (in another edition: 250). *Daʿaʾim al-Islam* is a compendium of law and hadith by al-Qadi al-Nuʿman (d. 974), chief jurist of the Ismaʿili Fatimid state.
+[^f3-11]: *Daʿaʾim al-Islam*, vol. 1, p. 245 (in another edition: 250).
 [^f3-12]: *al-Kafi*, vol. 3, p. 497.
 [^f3-13]: *Usul al-Kafi*, vol. 2, p. 668.
 [^f3-14]: *Qurb al-Isnad*, 51. *Qurb al-Isnad* is a collection of hadiths with short chains of transmission compiled by ʿAbd Allah ibn Jaʿfar al-Himyari (ninth century).

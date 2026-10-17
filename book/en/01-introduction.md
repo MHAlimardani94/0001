@@ -122,7 +122,7 @@ These studies have either read Hakimi’s thought as a whole or developed it in 
 
 This book rests on qualitative library research. Its data were gathered from the Persian translation of volumes 3 to 6 of *al-Hayat* and from other relevant sources through systematic note-taking, and were organized through qualitative content analysis. The aim has been to reconstruct the internal logic of these texts, and, as in any interpretive reading, the reader’s presuppositions are not without effect. A full account of the method is given in Appendix A.
 
-Two conventions for reading this book need stating. First, much of what appears in the chapters is an account of Hakimi’s views, not the author’s judgment. Wherever Hakimi is speaking, this is marked by his name and a reference to *al-Hayat*, and wherever the analysis belongs to this book, this too is stated openly. Second, the hadiths are quoted with their Arabic text and Ahmad Aram’s translation, and the source of each report is given in a footnote in the form in which it appears in *al-Hayat*. The key reports are quoted in full, and the rest are given in translation or by allusion.
+Two conventions for reading this book need stating. First, much of what appears in the chapters is an account of Hakimi’s views, not the author’s judgment. Wherever Hakimi is speaking, this is marked by his name and a reference to *al-Hayat*, and wherever the analysis belongs to this book, this too is stated openly. Second, the hadiths are quoted in translation (in the Persian edition, with their Arabic text and Ahmad Aram’s translation; see “A Note on the English Edition”), and the source of each report is given in a footnote in the form in which it appears in *al-Hayat*. The key reports are quoted in full, and the rest are given in translation or by allusion.
 
 ## A Map of the Book
 
@@ -144,7 +144,7 @@ The book has three parts, and their order is the order of an argument: first we 
 
 [^g-musawat]: Equality (Arabic *musawat*): in Islamic ethics, treating others as one’s equals in sharing the goods of life. In this book it denotes equality in the enjoyment of blessings despite differences in merit, which Hakimi grounds in twenty-two principles (see Chapter 5).
 
-The **Conclusion** returns to the questions of this Introduction, sets out the theoretical and policy implications of this reading, and also assesses its limits. The **Appendices** contain an account of the method, a table of the types of poverty and the principles of equality, and a brief introduction to *al-Hayat*.
+The **Conclusion** returns to the questions of this Introduction, sets out the theoretical and policy implications of this reading, and also assesses its limits. The **Appendices** contain an account of the method, a table of the types of poverty and the principles of equality, and a brief introduction to *al-Hayat* together with the book’s citation conventions.
 
 ## For Instructors and Students
 

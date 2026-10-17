@@ -86,9 +86,7 @@ Hakimi draws a historical principle from the words of Ahmad ibn Fahd al-Hilli,[^
 
 On the basis of this “fixed principle in history and human experience,” Hakimi concludes that religious scholars, preachers of religion and Islamic rulers are obliged to ensure that those who gather around them are the disempowered and the deprived: the very people who in the past were the companions of the prophets and the first to believe in them, and not the amassers of wealth, who were the enemies of the prophets and rose up against them. From this he also derives a political ruling: the scholars and leaders of religion are obliged not to look with favor on, or endorse, social organizations and political parties founded by the wealthy and the aristocracy.
 
-A *hadith qudsi*[^g-hadith-qudsi] supplies the criterion for this duty. God said to Moses: “If you see that you love the destitute and loathe the tyrants, that is the sign of My good pleasure.”[^f6-7] (Hakimi 1395 SH, 4:592)
-
-[^g-hadith-qudsi]: A *hadith qudsi* (“sacred hadith”) is a report that conveys words of God in the first person, transmitted through the Prophet (in Shiʿi collections often by way of the Imams). Such reports are distinct from the Quran: they are not recited as scripture and are handed down through ordinary chains of narrators.
+A *hadith qudsi* supplies the criterion for this duty. God said to Moses: “If you see that you love the destitute and loathe the tyrants, that is the sign of My good pleasure.”[^f6-7] (Hakimi 1395 SH, 4:592)
 
 ### Preachers and Sermonizers: Making the Causes Known
 
@@ -269,7 +267,7 @@ The key points of this chapter are as follows:
 [^f6-4]: *Nahj al-Balagha*, 683; ʿAbduh ed., vol. 2, p. 224.
 [^f6-5]: *Nahj al-Balagha*, 966; ʿAbduh ed., vol. 3, p. 78.
 [^f6-6]: *ʿUddat al-Daʿi*, 111.
-[^f6-7]: *Safinat al-Bihar*, vol. 1, p. 524. *Safinat al-Bihar* is an alphabetically arranged digest and index of *Bihar al-Anwar* compiled by the modern Shiʿi scholar Shaykh ʿAbbas al-Qummi.
+[^f6-7]: *Safinat al-Bihar*, vol. 1, p. 524.
 [^f6-8]: *Bihar al-Anwar*, vol. 77, p. 175, from the book *Aʿlam al-Din*. *Aʿlam al-Din* is a collection of hadith and ethical teachings by the Shiʿi scholar al-Hasan ibn Abi al-Hasan al-Daylami (fourteenth century).
 [^f6-9]: *al-Amali*, Shaykh al-Tusi, vol. 1, p. 6. Shaykh al-Tusi (d. 1067) was one of the founding authorities of Imami Shiʿi hadith and jurisprudence; his *al-Amali* records hadiths he dictated in teaching sessions.
 [^f6-10]: *Makarim al-Akhlaq*, 555. *Makarim al-Akhlaq* is a collection of hadiths on ethics and manners compiled by al-Hasan ibn al-Fadl al-Tabrisi, son of the author of *Majmaʿ al-Bayan*.
