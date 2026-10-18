@@ -29,6 +29,7 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 #stim{width:100vw;height:100vh;object-fit:contain;background:#000;display:none}
 #cross{position:absolute;color:#fff;font-size:48px;font-weight:300;display:none;transform:translate(-50%,-50%);left:50%;top:50%;line-height:1}
 #dot{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;display:none}
+#dot.pulse{animation:dp .9s ease-in-out infinite}@keyframes dp{0%{transform:scale(2.6)}60%,100%{transform:scale(1)}}
 #gate{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 12%;text-align:center;color:#e2e8f0;font-size:20px;line-height:2}#gate b{color:#fff}
 #stageMsg{position:absolute;top:26px;left:8%;right:8%;text-align:center;color:#e2e8f0;font-size:19px;line-height:1.9}
 #rate{position:absolute;inset:0;background:#0b0f14;color:#e5e7eb;display:none;align-items:center;justify-content:center;overflow:auto}
@@ -168,7 +169,7 @@ import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from '
 // ===== settings =====
 const API = 'https://phd-kpop-save.m-h-alimardani94.workers.dev';   // address of the save worker (no trailing slash)
 const CLIPS = ['C1','C2','C3','C4','C5','C6','C7','C8','C9','C10','C11','C12'];        // clips/C1.mp4 ...; levels are in the private key file only
-const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.8.3';
+const CROSS_MS = 2000, PRED_MS = 33, VERSION = 'kpop-video-et-1.8.4';
 // Williams-design balanced Latin square for 8 conditions (first-order carry-over balanced)
 const NC = CLIPS.length, WILLIAMS = [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6];
 const LATIN = Array.from({length: NC}, (_, r) => WILLIAMS.map(c => (c + r) % NC));
@@ -304,7 +305,7 @@ function fitTracker(samples) {
 async function calibrate(pass) {
   const pts = getCalibrationPointsInPixels(getRecommendedPattern(), innerWidth, innerHeight), samples = [];
   for (let i = 0; i < pts.length; i++) {
-    $('stageMsg').textContent = `به نقطه‌ی آبی نگاه کنید (${i + 1} از ${pts.length})`; showDot(pts[i], '#22d3ee'); await sleep(1050);
+    $('stageMsg').textContent = `به نقطه‌ی آبی نگاه کنید (${i + 1} از ${pts.length})`; showDot(pts[i], '#22d3ee'); await sleep(1300);
     for (let k = 0; k < 5; k++) { const im = snap(); if (im) samples.push({image: im, gazeX: pts[i].x, gazeY: pts[i].y}); await sleep(70); }
   }
   hideDot(); $('stageMsg').textContent = 'لحظه‌ای صبر کنید…'; await sleep(50);
@@ -312,8 +313,13 @@ async function calibrate(pass) {
 }
 // quick check: 3 red points at random positions; passes if mean error <= 4 deg (or 200 px without geometry)
 async function check(label) {
-  const W = innerWidth, H = innerHeight, rp = Array.from({length: 3}, () => ({x: Math.round(W * (0.12 + 0.76 * Math.random())), y: Math.round(H * (0.15 + 0.7 * Math.random()))}));
-  const v = await validate(label, rp, '#ef4444', 'حالا به نقطه‌ی قرمز نگاه کنید');
+  const W = innerWidth, H = innerHeight, rp = [];
+  for (let tries = 0; rp.length < 3 && tries < 500; tries++) {   // random, but at least 30% of the screen diagonal apart
+    const q = {x: Math.round(W * (0.12 + 0.76 * Math.random())), y: Math.round(H * (0.15 + 0.7 * Math.random()))};
+    if (rp.every(r => Math.hypot(r.x - q.x, r.y - q.y) >= 0.3 * Math.hypot(W, H))) rp.push(q);
+  }
+  while (rp.length < 3) rp.push({x: Math.round(W * (0.2 + 0.3 * rp.length)), y: Math.round(H * 0.5)});
+  const v = await validate(label, rp, '#ef4444', 'حالا به نقطه‌ی قرمز نگاه کنید', 1600, 10);
   const lim = v.mean_err_deg != null ? v.mean_err_deg <= 4 : v.mean_err_px <= 200;
   v.passed = v.points.length === 3 && lim; return v;
 }
@@ -321,23 +327,44 @@ async function check(label) {
 async function calibrateUntilOK(tag) {
   for (let a = 1; a <= 3; a++) {
     const pts = await calibrate(tag + '_' + a);
-    let why = '';
-    if (!pts.ok) why = 'در بخشی از نقطه‌ها صورت شما در تصویر دوربین دیده نشد.';
-    else { const v = await check(tag + '_check_' + a); if (v.passed) return {pts, v}; why = 'نگاه شما هنوز با دقت کافی روی نقطه‌ها تشخیص داده نمی‌شود.'; }
-    if (a < 3) await gate(`<b>کالیبراسیون دقیق نشد.</b><br>${why}<br>لطفاً: صورت را روشن و کامل جلوی دوربین نگه دارید، عینک را بردارید، سر را ثابت نگه دارید و فقط چشم‌ها را به سمت نقطه ببرید.<br>دوباره به نقطه‌های آبی نگاه می‌کنیم.`, 'تکرار کالیبراسیون');
+    let why = '', code = '', v = null;
+    if (!pts.ok) { code = 'face_lost'; const c = D.calibration[D.calibration.length - 1];
+      why = `در ${c.n_samples ? Math.round(100 * (c.dropped || 0) / c.n_samples) : '؟'}٪ از عکس‌های دوربین صورت شما پیدا نشد.`; }
+    else { v = await check(tag + '_check_' + a); if (v.passed) return {pts, v}; [code, why] = diagnose(v); }
+    const lum = brightness(); D.calibration[D.calibration.length - 1].fail = {code, lum};
+    if (lum != null && lum < 70) why += '<br>تصویر دوربین <b>تاریک</b> است: چراغ اتاق را روشن کنید یا رو به نور بنشینید.';
+    else if (lum != null && lum > 200) why += '<br>تصویر دوربین <b>بیش از حد روشن</b> است: نور شدید یا پنجره نباید پشت سر یا مستقیم روی صورت باشد.';
+    if (a < 3) await gate(`<b>کالیبراسیون دقیق نشد (تلاش ${'۱۲۳'[a - 1]} از ۳).</b><br>${why}<br><span style="font-size:15px">نکته‌های کلی: صورت روشن و کامل جلوی دوربین، بدون عینک، فاصله حدود یک دست تا صفحه، سر ثابت و فقط چشم‌ها به سمت نقطه. نقطه‌ی قرمز چند لحظه می‌تپد و بعد ثابت می‌ماند؛ تا وقتی ناپدید نشده به آن نگاه کنید.</span><br>دوباره به نقطه‌های آبی نگاه می‌کنیم.`, 'تکرار کالیبراسیون');
   }
   return null;
 }
-async function validate(label, pts, color = '#fbbf24', msg = 'به نقطه‌ی زرد نگاه کنید') {
+// mean luminance (0-255) of the current camera frame
+function brightness() { const im = snap(); if (!im) return null; const d = im.data; let s = 0, n = 0; for (let i = 0; i < d.length; i += 64) { s += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; n++; } return n ? s / n : null; }
+// plain-language reason for a failed red-point check (the pass rule itself is unchanged)
+function diagnose(v) {
+  const fa = x => String(x).replace(/\d/g, c => '۰۱۲۳۴۵۶۷۸۹'[c]).replace('.', '٫');
+  const got = v.points.length, err = v.mean_err_deg != null ? `${fa(v.mean_err_deg.toFixed(1))} درجه (حداکثر مجاز ۴ درجه)` : `${fa(Math.round(v.mean_err_px))} پیکسل (حداکثر مجاز ۲۰۰)`;
+  if (got < v.n_targets) return ['no_gaze', `هنگام ${fa(v.n_targets - got)} نقطه از ${fa(v.n_targets)} نقطه‌ی قرمز، صورت یا چشم‌های شما در تصویر دوربین دیده نشد (ممکن است سر از کادر بیرون رفته یا چشم بسته شده باشد).`];
+  const off = Math.hypot(v.offset_x, v.offset_y), ex = v.mean_err_x_px, ey = v.mean_err_y_px;
+  let s = `خطای نگاه ${err} بود.`;
+  if (off > 0.7 * v.mean_err_px) {
+    const dir = Math.abs(v.offset_x) > Math.abs(v.offset_y) ? (v.offset_x > 0 ? 'راست' : 'چپ') : (v.offset_y > 0 ? 'پایین' : 'بالا');
+    return ['shift', s + ` نگاه شما همیشه کمی به سمت <b>${dir}</b> نقطه‌ها برآورد شد؛ این معمولاً یعنی سر بعد از نقطه‌های آبی جابه‌جا شده است. این بار سر را کاملاً ثابت نگه دارید.`];
+  }
+  if (v.precision_px > 0.5 * v.mean_err_px) return ['unstable', s + ' برآورد نگاه شما <b>ناپایدار</b> بود؛ معمولاً به‌خاطر نور کم، تکان سر یا پلک‌زدن زیاد.'];
+  if (ey > 1.5 * ex) return ['vertical', s + ' خطا بیشتر در جهت <b>بالا و پایین</b> است: دوربین را هم‌سطح چشم بگذارید و صورت را کمی بالا بیاورید تا چشم‌ها کامل دیده شوند.'];
+  return ['accuracy', s + ' نگاه شما با دقت کافی روی نقطه‌ها تشخیص داده نشد؛ مطمئن شوید مستقیم به خود نقطه نگاه می‌کنید.'];
+}
+async function validate(label, pts, color = '#fbbf24', msg = 'به نقطه‌ی زرد نگاه کنید', settle = 800, nSamp = 6) {
   const out = [];
   for (let i = 0; i < pts.length; i++) {
-    $('stageMsg').textContent = `${msg} (${i + 1} از ${pts.length})`; showDot(pts[i], color); await sleep(800);
-    const g = []; for (let k = 0; k < 6; k++) { const p = predict(); if (p) g.push(p); await sleep(60); }
+    $('stageMsg').textContent = `${msg} (${i + 1} از ${pts.length})`; showDot(pts[i], color); if (settle > 800) $('dot').classList.add('pulse'); await sleep(settle); $('dot').classList.remove('pulse');
+    const g = []; for (let k = 0; k < nSamp; k++) { const p = predict(); if (p) g.push(p); await sleep(60); }
     if (g.length) { const gx = med(g.map(p => p.x)), gy = med(g.map(p => p.y)); out.push({tx: pts[i].x, ty: pts[i].y, gx, gy, err: Math.hypot(gx - pts[i].x, gy - pts[i].y), sd: Math.hypot(Math.sqrt(avg(g.map(p => (p.x - gx) ** 2))), Math.sqrt(avg(g.map(p => (p.y - gy) ** 2)))), n: g.length}); }
   }
   hideDot();
   const e = out.map(o => o.err), ppd = D.geometry.px_per_deg || D.geometry.px_per_deg_fallback;   // fallback = nominal geometry (flagged in analysis)
-  const v = {label, t: now(), points: out, mean_err_px: avg(e), median_err_px: med(e), max_err_px: e.length ? Math.max(...e) : null,
+  const v = {label, t: now(), settle_ms: settle, n_targets: pts.length, points: out, mean_err_px: avg(e), median_err_px: med(e), max_err_px: e.length ? Math.max(...e) : null,
              mean_err_x_px: avg(out.map(o => Math.abs(o.gx - o.tx))), mean_err_y_px: avg(out.map(o => Math.abs(o.gy - o.ty))),
              offset_x: avg(out.map(o => o.gx - o.tx)), offset_y: avg(out.map(o => o.gy - o.ty)), precision_px: avg(out.map(o => o.sd))};
   if (ppd) { v.mean_err_deg = v.mean_err_px / ppd; v.precision_deg = v.precision_px / ppd; }
