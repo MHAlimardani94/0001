@@ -144,7 +144,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;cur
 .cover-orb{position:absolute;border-radius:50%;filter:blur(.5px);opacity:.9}
 
 .endwrap{min-height:100%;display:flex;align-items:center;justify-content:center;gap:4vw;flex-wrap:wrap}
-.endtxt{max-width:34em}.cat{width:min(320px,42vw);height:auto;overflow:visible}
+.endtxt{max-width:34em}.catgif{width:min(360px,42vw);height:auto;border-radius:24px;box-shadow:0 20px 50px -20px #000}.cat{width:min(320px,42vw);height:auto;overflow:visible}
 .cbody{transform-origin:110px 280px;animation:sway 1.1s ease-in-out infinite alternate}
 .chead{transform-origin:110px 130px;animation:bobh .55s ease-in-out infinite alternate}
 .carmL{transform-origin:60px 195px;animation:armL .55s ease-in-out infinite alternate}
@@ -739,6 +739,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;cur
 <!-- 36 END -->
 <section class="slide" data-sec="جمع‌بندی">
   <div class="endwrap">
+    <img class="catgif" src="cat.gif" alt="گربه‌ی رقصنده" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
     <svg class="cat" viewBox="0 0 220 300" aria-label="گربه‌ی رقصنده">
       <ellipse cx="110" cy="288" rx="62" ry="9" fill="rgba(0,0,0,.35)" class="cshadow"/>
       <g class="cbody">
