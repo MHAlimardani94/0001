@@ -471,10 +471,11 @@ for v in ['lum', 'con', 'mot', 'cuts', 'onset']: B[v + '_z'] = (B[v] - B[v].mean
 H1B = mixed('surplus ~ high + female + lum_z + con_z + mot_z + cuts_z', B)
 H1B_audio = mixed('surplus ~ high + female + lum_z + con_z + mot_z + cuts_z + onset_z', B)
 X = B[['high', 'female', 'lum_z', 'con_z', 'mot_z', 'cuts_z']].dropna().assign(const=1)
-VIF = pd.DataFrame(dict(variable=X.columns, vif=[variance_inflation_factor(X.values, i) for i in range(X.shape[1])])).query('variable != "const"')
+try: VIF = pd.DataFrame(dict(variable=X.columns, vif=[variance_inflation_factor(X.values, i) for i in range(X.shape[1])])).query('variable != "const"')
+except Exception as e: print('VIF could not be computed:', e); VIF = pd.DataFrame(dict(variable=[], vif=[]))
 display(H1B.round(3)); display(VIF.round(2)); print('exploratory, with audio onset strength:'); display(H1B_audio.round(3))
 if len(H1B) and 'high' in H1B.index:
-    r = H1B.loc['high']; vif_hi = VIF.set_index('variable').vif.max() > 5
+    r = H1B.loc['high']; vif_hi = bool(len(VIF)) and VIF.set_index('variable').vif.max() > 5
     print('H1b:', 'indeterminate (high collinearity)' if vif_hi and not r.ci_low > 0 else ('consistent with H1b' if r.ci_low > 0 else 'not consistent with H1b'))
 """)
 
