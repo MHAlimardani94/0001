@@ -1,0 +1,33 @@
+H1: واژه‌نامه فارسی به انگلیسی
+
+| فارسی | انگلیسی |
+| استانداردسازی | standardization |
+| اسکلت اجرا | performance skeleton |
+| اشباع | saturation |
+| اعتبارسنجی | validation |
+| انطباق با قالب | template conformity |
+| بازنمایی | representation |
+| پیش‌ثبت | preregistration |
+| تکرار درون‌محصولی | within-product repetition |
+| تکیه‌گاه چانه مجازی | virtual chinrest |
+| تمایل به مرکز | central bias |
+| خط پایه درهم‌ریخته شخص‌محور | person-based shuffled baseline |
+| دقت تکرارپذیری | precision |
+| ردیابی نگاه مبتنی بر وبکم | webcam eye tracking |
+| روایی همگرا | convergent validity |
+| شاخص استانداردسازی بصری متوازن | balanced visual standardization index |
+| شبه‌فردیت‌سازی | pseudo-individualization |
+| شماتیسم | schematism |
+| صحت | accuracy |
+| صنعت فرهنگ | culture industry |
+| فاصله اطمینان | confidence interval |
+| قاب‌بندی جنسی‌شده | sexualized framing |
+| کالیبراسیون | calibration |
+| کورس | chorus |
+| مازاد همگرایی | convergence surplus |
+| مدل آمیخته | mixed model |
+| ناحیه مورد علاقه | area of interest (AOI) |
+| نوع‌وارگی | typicality |
+| هم‌ریختی | isomorphism |
+| همگرایی معنایی | semantic convergence |
+| همگرایی نگاه | gaze convergence |

@@ -1,5 +1,15 @@
 H1: منابع
 
+H2: منابع فارسی
+
+بیچرانلو، عبدالله، و عزیزی‌همدانی، متین. (۱۴۰۴). هویت‌جویی نوجوانان ایرانی هوادار گروه‌های پاپ کره‌ای به‌مثابه ارتباطات آیینی. *دین و ارتباطات، ۳۲*(۱)، ۴۱۹–۴۵۴.
+
+خیامی، عبدالکریم، و بادین‌فکر، محمدجواد. (۱۴۰۱). برهم‌کنش سبک زندگی و هویت در ساخت خرده‌فرهنگ‌های دیجیتالی جوانان؛ مورد مطالعه هواخواهان ایرانی گروه موسیقی کره‌ای اکسو. *مطالعات فرهنگی و ارتباطات، ۱۸*(۶۶)، ۲۲۵–۲۴۹.
+
+ذکایی، محمدسعید، و عزیزی‌همدانی، متین. (۱۳۹۴). موج کره‌ای در ایران: انگیزه‌ها و آثار اقبال به فرهنگ عامه‌پسند کره‌ای در ایران. *مطالعات رسانه‌های نوین، ۱*(۳)، ۷۷–۱۲۴.
+
+H2: منابع لاتین
+
 Adorno, T. W. (1941). On popular music. *Studies in Philosophy and Social Science, 9*(1), 17–48.
 
 Adorno, T. W. (1954). How to look at television. *The Quarterly of Film, Radio and Television, 8*(3), 213–235. https://doi.org/10.2307/1209731
@@ -92,9 +102,9 @@ Denzin, N. K. (1978). *The research act: A theoretical introduction to sociologi
 
 DiMaggio, P. (1977). Market structure, the creative process, and popular culture: Toward an organizational reinterpretation of mass-culture theory. *Journal of Popular Culture, 11*(2), 436–452. https://doi.org/10.1111/j.0022-3840.1977.00436.x
 
-DiMaggio, P. J., & Powell, W. W. (1983). The iron cage revisited: Institutional isomorphism and collective rationality in organizational fields. *American Sociological Review, 48*(2), 147–160. https://doi.org/10.2307/2095101
-
 DiMaggio, P., Nag, M., & Blei, D. (2013). Exploiting affinities between topic modeling and the sociological perspective on culture: Application to newspaper coverage of U.S. government arts funding. *Poetics, 41*(6), 570–606. https://doi.org/10.1016/j.poetic.2013.08.004
+
+DiMaggio, P. J., & Powell, W. W. (1983). The iron cage revisited: Institutional isomorphism and collective rationality in organizational fields. *American Sociological Review, 48*(2), 147–160. https://doi.org/10.2307/2095101
 
 Dixon, S., Gouyon, F., & Widmer, G. (2004). Towards characterisation of music via rhythmic patterns. In *Proceedings of the 5th International Conference on Music Information Retrieval* (pp. 509–516).
 
@@ -216,8 +226,6 @@ Lakoff, G., & Johnson, M. (2003). *Metaphors we live by*. University of Chicago 
 
 Lazarsfeld, P. F. (1941). Remarks on administrative and critical communications research. *Studies in Philosophy and Social Science, 9*(1), 2–16.
 
-Le Meur, O., & Baccino, T. (2013). Methods for comparing scanpaths and saliency maps: Strengths and weaknesses. Behavior Research Methods, 45(1), 251–266. https://doi.org/10.3758/s13428-012-0226-9
-
 Lee, C. S., & Kuwahara, Y. (2014). "Gangnam Style" as format: When a localized Korean song meets a global audience. In Y. Kuwahara (Ed.), *The Korean Wave: Korean popular culture in global context* (pp. 101–115). Palgrave Macmillan.
 
 Lee, E. (2017). When Korean Wave flows into the Islamic world: Hallyu in Tunisia. In T.-J. Yoon & D. Y. Jin (Eds.), *The Korean Wave: Evolution, fandom, and transnationality* (pp. 163–182). Lexington Books.
@@ -227,6 +235,8 @@ Lee, H. J., & Jin, D. Y. (Eds.). (2019). *K-pop idols: Popular culture and the e
 Lee, M. H. (2025). Visual feature analysis through image typology of K-pop music videos: Clustering through embedding vector extraction (CLIP) and similarity search (FAISS). *Journal of Communication Research, 62*(2), 53–115. https://doi.org/10.22174/jcr.2025.62.2.53
 
 Lee, S., & Kim, J. (2024). A study on visual attention to center positions in K-pop idol groups: With a focus on the third-generation idol group BTS [아이돌그룹 안무의 센터 포지션에 대한 시각적 주의 연구: 3세대 아이돌그룹 방탄소년단을 중심으로]. *Journal of Korea Institute of Product Culture Design* [상품문화디자인학연구], (77), 129–146. https://doi.org/10.18555/kicpd.2024.77.011
+
+Le Meur, O., & Baccino, T. (2013). Methods for comparing scanpaths and saliency maps: Strengths and weaknesses. Behavior Research Methods, 45(1), 251–266. https://doi.org/10.3758/s13428-012-0226-9
 
 Lena, J. C., & Peterson, R. A. (2008). Classification as culture: Types and trajectories of music genres. *American Sociological Review, 73*(5), 697–718. https://doi.org/10.1177/000312240807300501
 
@@ -274,9 +284,9 @@ Mital, P. K., Smith, T. J., Hill, R. L., & Henderson, J. M. (2011). Clustering o
 
 Morris, J. W. (2015). Curation by code: Infomediaries and the data mining of taste. *European Journal of Cultural Studies, 18*(4–5), 446–463. https://doi.org/10.1177/1367549415577387
 
-Murray, N. P., Trotter, B. M., Sandri Heidner, G., Herman, C., & Hunfalvay, M. (2022). Eye tracker outcomes from static, mobile, virtual reality eye tracking devices. In S. Stuart (Ed.), *Eye tracking: Background, methods, and applications* (Neuromethods, Vol. 183, pp. 113–130). Humana. https://doi.org/10.1007/978-1-0716-2391-6
-
 Müller, M. (2015). *Fundamentals of music processing: Audio, analysis, algorithms, applications*. Springer. https://doi.org/10.1007/978-3-319-21945-5
+
+Murray, N. P., Trotter, B. M., Sandri Heidner, G., Herman, C., & Hunfalvay, M. (2022). Eye tracker outcomes from static, mobile, virtual reality eye tracking devices. In S. Stuart (Ed.), *Eye tracking: Background, methods, and applications* (Neuromethods, Vol. 183, pp. 113–130). Humana. https://doi.org/10.1007/978-1-0716-2391-6
 
 Nie, K. (2025). Machine learning of sound and music for sociological research. In C. Borch & J. P. Pardo-Guerra (Eds.), *The Oxford handbook of the sociology of machine learning* (pp. 173–188). Oxford University Press.
 
@@ -287,8 +297,6 @@ Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). The prere
 Oh, C. (2014). The politics of the dancing body: Racialized and gendered femininity in Korean pop. In Y. Kuwahara (Ed.), *The Korean Wave: Korean popular culture in global context* (pp. 53–81). Palgrave Macmillan.
 
 Oh, C. (2017). "Cinderella" in reverse: Eroticizing bodily labor of sympathetic men in K-pop dance practice video. In X. Lin, C. Haywood, & M. Mac an Ghaill (Eds.), *East Asian men: Masculinity, sexuality and desire* (pp. 123–142). Palgrave Macmillan. https://doi.org/10.1057/978-1-137-55634-9_8
-
-Orquin, J. L., & Holmqvist, K. (2018). Threats to the validity of eye-movement research in psychology. Behavior Research Methods, 50(4), 1645–1656. https://doi.org/10.3758/s13428-017-0998-z
 
 Orth, J. (2018). Audiences as detectives: Eye tracking and problem solving in screen mysteries. In T. Dwyer, C. Perkins, S. Redmond, & J. Sita (Eds.), *Seeing into screens: Eye tracking and the moving image* (pp. 154–172). Bloomsbury Academic.
 
@@ -375,5 +383,3 @@ Zajonc, R. B. (1968). Attitudinal effects of mere exposure. *Journal of Personal
 Zhang, H. (2025). Analyzing image data with machine learning. In C. Borch & J. P. Pardo-Guerra (Eds.), *The Oxford handbook of the sociology of machine learning* (pp. 141–154). Oxford University Press.
 
 Zhang, Q., & Negus, K. (2020). East Asian pop music idol production and the emergence of data fandom in China. *International Journal of Cultural Studies, 23*(4), 493–511. https://doi.org/10.1177/1367877920904064
-
-بیچرانلو، عبدالله، و عزیزی‌همدانی، متین. (۱۴۰۴). هویت‌جویی نوجوانان ایرانی هوادار گروه‌های پاپ کره‌ای به‌مثابه ارتباطات آیینی. *دین و ارتباطات، ۳۲*(۱)، ۴۱۹–۴۵۴.
