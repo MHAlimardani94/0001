@@ -164,7 +164,17 @@ button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:#e3e8ed;colo
 })();
 </script>
 <script type="module">
-import {WebcamETLight,getRecommendedPattern,getCalibrationPointsInPixels} from 'https://esm.sh/@realeye-io/webcam-eyetracker-light-open@1.1.0?bundle';
+// The tracking library is loaded dynamically: if its CDN is slow or filtered, the rest of the page (consent, questions) still works.
+let WebcamETLight, getRecommendedPattern, getCalibrationPointsInPixels, libSrc = null;
+const LIB_URLS = ['https://esm.sh/@realeye-io/webcam-eyetracker-light-open@1.1.0?bundle',
+                  'https://cdn.jsdelivr.net/npm/@realeye-io/webcam-eyetracker-light-open@1.1.0/+esm'];
+const libReady = (async () => {
+  for (const u of LIB_URLS) {
+    try { const m = await import(u); ({WebcamETLight, getRecommendedPattern, getCalibrationPointsInPixels} = m); if (WebcamETLight) { libSrc = u; return true; } }
+    catch (e) { console.warn('library load failed', u, e); }
+  }
+  return false;
+})();
 
 // ===== settings =====
 const API = 'https://phd-kpop-save.m-h-alimardani94.workers.dev';   // address of the save worker (no trailing slash)
@@ -261,6 +271,8 @@ $('bCam').onclick = async () => {
     const st = await navigator.mediaDevices.getUserMedia({video: {width: {ideal: 1280}, height: {ideal: 720}, facingMode: 'user'}, audio: false});
     $('cam').srcObject = st; await $('cam').play(); $('cam').style.display = 'block';
     $('camTxt').textContent = 'در حال بارگذاری موتور ردیابی…';
+    if (!(await libReady)) { D.errors.push('library: all CDNs failed'); $('camTxt').textContent = ''; $('setupErr').textContent = 'موتور ردیابی از اینترنت بارگیری نشد. اتصال اینترنت را بررسی کنید (در صورت نیاز با فیلترشکن)، صفحه را تازه کنید و دوباره امتحان کنید.'; return; }
+    D.env.lib_src = libSrc;
     for (const dlg of ['GPU', 'CPU']) {
       try { const t = new WebcamETLight({delegate: dlg, faceDetectorMode: 'landmarker', useLandmarks: true, runningMode: 'VIDEO', minDetectionConfidence: 0.5}); await t.initialize(); tracker = t; D.env.delegate = dlg; break; }
       catch (e) { D.errors.push('init ' + dlg + ': ' + e); }
