@@ -543,10 +543,10 @@ code(r"""
 def aoi_of(clip, t, u, v):
     f = FACES[clip]['faces']; fts = FACES[clip]['ftimes']
     if len(f) == 0 or len(fts) == 0: return 'other'
-    ft = f[:, 0]; tt = fts[np.argmin(np.abs(fts - t))]
-    for _, x, y, w, h, _s in f[ft == tt]:
+    ft = f[:, 0].astype(float); tt = float(fts[np.argmin(np.abs(fts - t))])
+    for _, x, y, w, h, _s in f[np.abs(ft - tt) < 1e-3]:
         if x - .1 * w <= u <= x + 1.1 * w and y - .1 * h <= v <= y + 1.1 * h: return 'face'
-    for _, x, y, w, h, _s in f[ft == tt]:
+    for _, x, y, w, h, _s in f[np.abs(ft - tt) < 1e-3]:
         if x - w <= u <= x + 2 * w and v > y + 1.1 * h: return 'body'
     return 'other'
 GA = G[G.in_video & (G.bin >= 1)].copy()
