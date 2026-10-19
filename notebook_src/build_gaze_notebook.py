@@ -173,6 +173,11 @@ flow = pd.concat([pd.DataFrame([dict(step='sessions recorded', n=len(P))]),
                   pd.DataFrame([dict(step='participants analysed', n=len(INC)), dict(step='trials analysed', n=len(TRI)),
                                 dict(step='trials excluded (of included participants)', n=int((~TR[TR.pid.isin(INC)].trial_ok).sum()))])])
 display(flow)
+# site version per session and the reason recorded for each failed calibration attempt (site 1.8.4 onwards)
+FAILS = pd.DataFrame([dict(pid=d['participant_id'], version=d.get('version'), attempt=c.get('pass'), reason=(c.get('fail') or {}).get('code'), lum=(c.get('fail') or {}).get('lum'))
+                      for d in recs for c in d.get('calibration', []) if c.get('fail')])
+display(P.groupby('version', dropna=False).agg(sessions=('pid', 'size'), included=('included', 'sum'), screened_out=('screened_out', lambda x: x.notna().sum())))
+if len(FAILS): display(FAILS.groupby(['version', 'reason'], dropna=False).size().rename('failed attempts').reset_index())
 
 # --- clip key: index on one scale for all 12, level, gender, corpus ---
 SEL = pd.read_excel(SEL12); KEY = pd.read_excel(CLIP_KEY)
@@ -368,6 +373,9 @@ def fixations(g, disp_deg=1.5, min_dur=0.1):   # I-DT: keep samples inside windo
     return g.loc[keep].copy()
 G_fix = fixations(G)
 H1A += [dict(version=f'fixation samples only (I-DT, 1.5 deg, 100 ms; {len(G_fix) / len(G):.0%} of samples kept)', **h1a(excerpt_level(build(INC, g_source=G_fix))))]
+for ver in sorted(P.loc[P.included, 'version'].dropna().unique()):   # site version (1.8.4 changed only the timing and feedback of the calibration check; pass rule unchanged)
+    pv = P.loc[P.included & (P.version == ver), 'pid'].tolist()
+    H1A += [dict(version=f'site version {ver} only ({len(pv)} participants)', **h1a(excerpt_level(build(pv))) if len(pv) >= 3 else dict(n=len(pv)))]
 H1A = pd.DataFrame(H1A); display(H1A.round(3))
 
 # adequacy conditions (OSF 5.5)
