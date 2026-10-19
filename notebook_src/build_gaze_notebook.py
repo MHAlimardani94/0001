@@ -128,7 +128,7 @@ for d in recs:
     acc_px = vc.get('mean_err_px') if vc else np.nan; prec_px = vc.get('precision_px') if vc else np.nan
     end = next((v for v in vals if v.get('label') == 'end_session'), None); mid = next((v for v in vals if v.get('label') == 'mid_session'), None)
     info = d.get('info') or {}
-    P.append(dict(pid=pid, pilot=bool(d.get('pilot')), version=d.get('version'), screened_out=d.get('screened_out'),
+    P.append(dict(pid=pid, pilot=bool(d.get('pilot')), version=d.get('version'), started=d.get('started'), screened_out=d.get('screened_out'),
                   age=info.get('age'), gender=info.get('gender'), vision=info.get('vision'), kpop_freq=info.get('kpop_freq'), fan=info.get('fan'),
                   ppd=ppd, geometry_nominal=not (g.get('card_plausible') and g.get('dist_plausible')), no_card=bool(g.get('no_card')),
                   view_dist_mm=g.get('view_dist_mm'), acc_px=acc_px, prec_px=prec_px,
@@ -520,6 +520,13 @@ if len(r): print('H1c:', 'consistent with H1c' if r.loc['excerpt_index_z', 'ci_l
 KP = CK.loc[CK.corpus == 'kpop', 'clip'].tolist(); IN = CK.loc[CK.corpus == 'indie', 'clip'].tolist()
 D1 = pd.DataFrame([dict(version='all excerpts', **h1a(ES, KP, IN)), dict(version='without the dark single-dancer clip', **h1a(ES, KP, [c for c in IN if c not in C9]))]).rename(columns={'mean_diff': 'kpop_minus_indie'})
 D1['verdict'] = 'descriptive only'; display(D1.round(3))
+# registered interpretation matrix (ch. 3-9-7): mean surplus of the four groups and the within-person contrasts that place the pattern in a row of the matrix
+IH = CK.loc[(CK.corpus == 'indie') & (CK.level.str.contains('high')), 'clip'].tolist(); IL = [c for c in IN if c not in IH]
+GRP = {'K-pop high': HI, 'K-pop low': LO, 'indie high-similarity': IH, 'indie low-similarity': IL, 'indie (all)': IN}
+MATRIX = pd.DataFrame([dict(group=g, n_clips=len(c), mean_surplus=ES[c].mean(1).mean(), sd_between_persons=ES[c].mean(1).std()) for g, c in GRP.items()])
+CONTR = pd.DataFrame([dict(contrast='K-pop high - K-pop low (= H1a)', **h1a(ES, HI, LO)), dict(contrast='K-pop low - indie', **h1a(ES, LO, IN)),
+                      dict(contrast='K-pop high - indie', **h1a(ES, HI, IN)), dict(contrast='indie high-sim - indie low-sim', **h1a(ES, IH, IL))])
+display(MATRIX.round(3)); display(CONTR.round(3))
 
 m = EL.groupby(['clip', 'corpus', 'level', 'excerpt_index_z']).surplus.agg(['mean', 'sem']).reset_index()
 plt.figure(figsize=(6.5, 4))
@@ -717,6 +724,7 @@ with pd.ExcelWriter(GZ / 'gaze_results.xlsx', engine='xlsxwriter') as xw:
     H1B.reset_index().to_excel(xw, sheet_name='H1b', index=False); VIF.to_excel(xw, sheet_name='H1b_VIF', index=False); H1B_audio.reset_index().to_excel(xw, sheet_name='H1b_audio_explor', index=False)
     H1B_EX.to_excel(xw, sheet_name='H1b_excerpt_level', index=False); H1C_EX.to_excel(xw, sheet_name='H1c_excerpt_level', index=False)
     H1C_T.to_excel(xw, sheet_name='H1c', index=False); D1.to_excel(xw, sheet_name='D1_descriptive', index=False)
+    MATRIX.to_excel(xw, sheet_name='matrix_groups', index=False); CONTR.to_excel(xw, sheet_name='matrix_contrasts', index=False)
     AOI.to_excel(xw, sheet_name='AOI', index=False); AOI_P.to_excel(xw, sheet_name='AOI_participant', index=False)
     FEAT.to_excel(xw, sheet_name='clip_features', index=False)
     for k, v in EXP.items(): v.to_excel(xw, sheet_name=('X_' + k)[:31], index=False)
