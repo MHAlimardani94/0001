@@ -93,7 +93,7 @@ H2: ۲-۳ معضل روش‌شناختی آدورنو: نظریه انتقادی
 
 این شواهد دو موضع را به هم پیوند می‌دهند. آدورنو با هر گونه اندازه‌گیری مخالف نبود؛ مخالفتش با اندازه‌گیری‌ای بود که خود را از نظریه بی‌نیاز می‌داند و فرم و محتوای اثر را به نمره‌های واکنش فرومی‌کاهد. از این منظر، آزمون رساله برای آن‌که در دام تجربه‌گرایی مبتذل نیفتد، چند قید را رعایت می‌کند. شاخص از نظریه برمی‌خیزد، نه از آنچه ابزار در دسترس عرضه می‌کند؛ به همین دلیل شاخص استانداردسازی از رابطه کل و جزء و مفهوم شباهت نسبی آغاز می‌شود، نه از هر ویژگی استخراج‌پذیر. هنر نیز به «بسته محرک» فروکاسته نمی‌شود و اثر در کلیتش، یعنی به‌صورت موزیک‌ویدئوی کامل، بازنمایی می‌شود، نه به‌صورت مجموعه‌ای از ویژگی‌های جدا. سرانجام، ادعا به همان اندازه کوچک می‌ماند که مفهوم ناهمانی ایجاب می‌کند: شاخص یک جنبه از فرم را می‌سنجد، نه کل ابژه را.
 
-در سطح معرفت‌شناختی، رساله بر رئالیسم انتقادی ‎(Bhaskar, 1975/2008; Sayer, 1992; Danermark et al., 2019)‎ تکیه دارد. در این دیدگاه، سازوکارهای اجتماعی گرایش‌هایی پدید می‌آورند که ممکن است در شرایط مشخص با سازوکارهای دیگر خنثی شوند. نتیجه آن‌که نبود اثر در داده لزوماً به معنای ابطال سازوکار نیست و وجود اثر نیز تنها یکی از امکان‌های تبیینی را تقویت می‌کند. از این رو آزمون رساله برای گرایشی توزیعی میان بینندگان و محرک‌ها طراحی شده است، نه برای قانونی که در هر ویدئو و نزد هر بیننده صادق باشد؛ شواهد رفتاری آن نیز تنها به هشت قطعه هدفمند کی‌پاپ (و دوازده قطعه در H1c) مربوط است، و چنان‌که در بخش ۲-۱ آمد، نتیجه را تنها به‌صورت حمایت یا عدم حمایت از پیامدی مشتق گزارش می‌کند.
+فرضیه‌های رساله گرایش‌هایی را صورت‌بندی می‌کنند، نه قانون‌هایی بی‌استثنا: سازوکار استانداردسازی ممکن است در شرایط مشخص با عوامل دیگر خنثی شود. نتیجه آن‌که نبود اثر در داده لزوماً به معنای ابطال سازوکار نیست و وجود اثر نیز تنها یکی از امکان‌های تبیینی را تقویت می‌کند. از این رو آزمون رساله برای گرایشی توزیعی میان بینندگان و محرک‌ها طراحی شده است، نه برای قانونی که در هر ویدئو و نزد هر بیننده صادق باشد؛ شواهد رفتاری آن نیز تنها به هشت قطعه هدفمند کی‌پاپ (و دوازده قطعه در H1c) مربوط است، و چنان‌که در بخش ۲-۱ آمد، نتیجه را تنها به‌صورت حمایت یا عدم حمایت از پیامدی مشتق گزارش می‌کند.
 
 H2: ۲-۴ نقدها، بازسازی‌ها و ادبیات رقیب
 
@@ -351,7 +351,6 @@ Belia, A. P., & Khusyairi, J. A. (2024). Evolving metalcore: Music standardizati
 
 Benjamin, W. (2008). The work of art in the age of its technical reproducibility. In M. W. Jennings, B. Doherty, & T. Y. Levin (Eds.), *The work of art in the age of its technological reproducibility, and other writings on media* (pp. 19–55). Belknap Press of Harvard University Press. (Original work published 1936)
 
-Bhaskar, R. (2008). *A realist theory of science*. Routledge. (Original work published 1975)
 
 Borsboom, D., Mellenbergh, G. J., & van Heerden, J. (2004). The concept of validity. *Psychological Review, 111*(4), 1061–1071. https://doi.org/10.1037/0033-295X.111.4.1061
 
@@ -367,7 +366,6 @@ Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the fut
 
 Cronbach, L. J., & Meehl, P. E. (1955). Construct validity in psychological tests. *Psychological Bulletin, 52*(4), 281–302. https://doi.org/10.1037/h0040957
 
-Danermark, B., Ekström, M., & Karlsson, J. C. (2019). *Explaining society: Critical realism in the social sciences* (2nd ed.). Routledge.
 
 de Certeau, M. (1984). *The practice of everyday life* (S. Rendall, Trans.). University of California Press.
 
@@ -539,7 +537,6 @@ Reber, R., Schwarz, N., & Winkielman, P. (2004). Processing fluency and aestheti
 
 Saffran, J. R., Aslin, R. N., & Newport, E. L. (1996). Statistical learning by 8-month-old infants. *Science, 274*(5294), 1926–1928. https://doi.org/10.1126/science.274.5294.1926
 
-Sayer, A. (1992). *Method in social science: A realist approach* (2nd ed.). Routledge.
 
 Serrà, J., Corral, Á., Boguñá, M., Haro, M., & Arcos, J. L. (2012). Measuring the evolution of contemporary western popular music. *Scientific Reports, 2*, Article 521. https://doi.org/10.1038/srep00521
 
