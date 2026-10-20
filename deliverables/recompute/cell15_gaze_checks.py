@@ -88,7 +88,7 @@ for c in CLIPS:
         es.append(ent(gaussian_filter(m, 2, mode='constant')))
     CONC.append(dict(clip=c, consensus_entropy=np.mean(es)))
 CONC = pd.DataFrame(CONC).merge(CK[['clip', 'excerpt_index_z']], on='clip')
-CONC['mean_surplus'] = ES[CLIPS].mean().reindex(CONC.clip).values
+CONC['mean_surplus'] = ES[CLIPS].mean().reindex(CONC['clip']).values
 ELc = EL.merge(CONC[['clip', 'consensus_entropy']], on='clip'); ELc['ent_s'] = (ELc.consensus_entropy - ELc.consensus_entropy.mean()) / ELc.consensus_entropy.std()
 m_ = mixed('surplus ~ excerpt_index_z + female + ent_s', ELc)
 if len(m_): rows.append(dict(analysis='H1c slope controlling consensus concentration', mean_diff=m_.loc['excerpt_index_z', 'coef'], ci_low=m_.loc['excerpt_index_z', 'ci_low'], ci_high=m_.loc['excerpt_index_z', 'ci_high']))
