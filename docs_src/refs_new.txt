@@ -112,6 +112,8 @@ Doherty, S., & Kruger, J.-L. (2018). The development of eye tracking in empirica
 
 Dorr, M., Martinetz, T., Gegenfurtner, K. R., & Barth, E. (2010). Variability of eye movements when viewing dynamic natural scenes. *Journal of Vision, 10*(10), Article 28. https://doi.org/10.1167/10.10.28
 
+Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., Dehghani, M., Minderer, M., Heigold, G., Gelly, S., Uszkoreit, J., & Houlsby, N. (2021). An image is worth 16x16 words: Transformers for image recognition at scale. In *International Conference on Learning Representations*. https://openreview.net/forum?id=YicbFdNTTy
+
 Dowd, T. J. (2000). Musical diversity and the U.S. mainstream recording market, 1955–1990. *Rassegna Italiana di Sociologia, 41*(2), 223–263.
 
 Duchowski, A. T. (2017). *Eye tracking methodology: Theory and practice* (3rd ed.). Springer.
@@ -265,6 +267,8 @@ Madsen, J., Júlio, S. U., Gucik, P. J., Steinberg, R., & Parra, L. C. (2021). S
 Mahalanobis, P. C. (1936). On the generalized distance in statistics. *Proceedings of the National Institute of Sciences of India, 2*(1), 49–55.
 
 Manovich, L. (2020). *Cultural analytics*. MIT Press.
+
+Maradia, P., Agarwal, A., Bhupathiraju, S., & Vemuri, K. (2025). Framing perception: Exploring camera induced objectification in cinema. *Proceedings of the Annual Meeting of the Cognitive Science Society, 47*. https://doi.org/10.48550/arXiv.2504.10404
 
 Mauch, M., MacCallum, R. M., Levy, M., & Leroi, A. M. (2015). The evolution of popular music: USA 1960–2010. *Royal Society Open Science, 2*(5), Article 150081. https://doi.org/10.1098/rsos.150081
 
