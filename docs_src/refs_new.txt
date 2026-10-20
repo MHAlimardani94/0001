@@ -298,6 +298,8 @@ Oh, C. (2014). The politics of the dancing body: Racialized and gendered feminin
 
 Oh, C. (2017). "Cinderella" in reverse: Eroticizing bodily labor of sympathetic men in K-pop dance practice video. In X. Lin, C. Haywood, & M. Mac an Ghaill (Eds.), *East Asian men: Masculinity, sexuality and desire* (pp. 123–142). Palgrave Macmillan. https://doi.org/10.1057/978-1-137-55634-9_8
 
+Oquab, M., Darcet, T., Moutakanni, T., Vo, H., Szafraniec, M., Khalidov, V., Fernandez, P., Haziza, D., Massa, F., El-Nouby, A., Assran, M., Ballas, N., Galuba, W., Howes, R., Huang, P.-Y., Li, S.-W., Misra, I., Rabbat, M., Sharma, V., … Bojanowski, P. (2023). DINOv2: Learning robust visual features without supervision. *arXiv*. https://doi.org/10.48550/arXiv.2304.07193
+
 Orth, J. (2018). Audiences as detectives: Eye tracking and problem solving in screen mysteries. In T. Dwyer, C. Perkins, S. Redmond, & J. Sita (Eds.), *Seeing into screens: Eye tracking and the moving image* (pp. 154–172). Bloomsbury Academic.
 
 Parc, J., & Kim, S. D. (2020). The digital transformation of the Korean music industry and the global emergence of K-pop. *Sustainability, 12*(18), Article 7790. https://doi.org/10.3390/su12187790
