@@ -54,14 +54,23 @@ try:
                                                                median=np.median(vv), ci_low=np.percentile(vv, 2.5), ci_high=np.percentile(vv, 97.5), share_kpop_more_alike=np.mean(np.array(vv) > 0))])
 except Exception as e: print('visual comparison skipped:', e)
 
-# indie chorus onset checked by ear: step 1 writes a sheet; fill column true_chorus_s (seconds) by listening, save, run this cell again
+# indie chorus onset checked by ear: put the filled indie_chorus_check.xlsx in tables/ (column chorus_start as 1:15 or 75)
 CHK = OUT / 'tables' / 'indie_chorus_check.xlsx'
 if not CHK.exists():
     pd.DataFrame(dict(file_name=MI.file_name, machine_first_hook_s=MI.first_hook_s.round(1), true_chorus_s=np.nan,
                       no_clear_chorus=np.nan, note='')).to_excel(CHK, index=False)
     print('WROTE', CHK, '-> fill true_chorus_s (or 1 in no_clear_chorus), save, run this cell again')
 else:
-    ck = pd.read_excel(CHK); ok = ck.true_chorus_s.notna()
+    ck = pd.read_excel(CHK)
+    def secs(v):   # accepts 75, 75.5 or '1:15'
+        if pd.isna(v) or str(v).strip() == '': return np.nan
+        s_ = str(v).strip().replace('٫', '.')
+        if ':' in s_: m_, x_ = s_.split(':'); return 60 * float(m_) + float(x_)
+        return float(s_)
+    if 'chorus_start' in ck: ck['true_chorus_s'] = ck.chorus_start.map(secs)
+    ck = ck.drop(columns=['machine_first_hook_s'], errors='ignore').merge(MI[['file_name', 'first_hook_s']].rename(columns={'first_hook_s': 'machine_first_hook_s'}), on='file_name', how='left')
+    print('rows not matched to the indie corpus:', int(ck.machine_first_hook_s.isna().sum()))
+    ok = ck.true_chorus_s.notna()
     print('indie songs checked by ear:', int(ok.sum()), 'of', len(ck), '| without a clear chorus:', int(ck.no_clear_chorus.fillna(0).sum()))
     if ok.sum() >= 10:
         ki = MK.first_hook_s.dropna(); iv = ck.loc[ok, 'true_chorus_s']
