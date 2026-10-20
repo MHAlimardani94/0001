@@ -10,7 +10,7 @@ H2: منابع فارسی
 
 H2: منابع لاتین
 
-Adorno, T. W. (1941). On popular music. *Studies in Philosophy and Social Science, 9*(1), 17–48.
+Adorno, T. W. (1941). On popular music (with the assistance of G. Simpson). *Studies in Philosophy and Social Science, 9*(1), 17–48.
 
 Adorno, T. W. (1954). How to look at television. *The Quarterly of Film, Radio and Television, 8*(3), 213–235. https://doi.org/10.2307/1209731
 
@@ -24,13 +24,13 @@ Adorno, T. W. (1981). Transparencies on film (T. Y. Levin, Trans.). *New German 
 
 Adorno, T. W. (1997). *Aesthetic theory* (R. Hullot-Kentor, Trans.). University of Minnesota Press. (Original work published 1970)
 
-Adorno, T. W. (1998). Scientific experiences of a European scholar in America. In H. W. Pickford (Trans.), *Critical models: Interventions and catchwords* (pp. 215–242). Columbia University Press. (Original work published 1969)
+Adorno, T. W. (1998). Scientific experiences of a European scholar in America. In *Critical models: Interventions and catchwords* (H. W. Pickford, Trans.; pp. 215–242). Columbia University Press. (Original work published 1969)
 
 Adorno, T. W. (2001). Culture industry reconsidered (A. G. Rabinbach, Trans.). In J. M. Bernstein (Ed.), *The culture industry: Selected essays on mass culture* (pp. 98–106). Routledge. (Original work published 1967)
 
 Adorno, T. W. (2002). On the fetish-character in music and the regression of listening (S. H. Gillespie, Trans.). In R. Leppert (Ed.), *Essays on music* (pp. 288–317). University of California Press. (Original work published 1938)
 
-Adorno, T. W. (2005). *Minima moralia: Reflections on a damaged life* (E. F. N. Jephcott, Trans.). Verso. (Original work published 1951)
+Adorno, T. W. (2005). *Minima moralia: Reflections on a damaged life* (E. Jephcott, Trans.). Verso. (Original work published 1951)
 
 Adorno, T. W., & Benjamin, W. (1999). *The complete correspondence, 1928–1940* (H. Lonitz, Ed.; N. Walker, Trans.). Harvard University Press.
 
@@ -54,13 +54,13 @@ Bail, C. A. (2014). The cultural environment: Measuring culture with big data. *
 
 Ball, L. J., & Richardson, B. H. (2022). Eye movement in user experience and human–computer interaction research. In S. Stuart (Ed.), *Eye tracking: Background, methods, and applications* (Neuromethods, Vol. 183, pp. 165–183). Humana. https://doi.org/10.1007/978-1-0716-2391-6
 
-Barr, D. J., Levy, R., Scheepers, C., & Tily, H. J. (2013). Random effects structure for confirmatory hypothesis testing: Keep it maximal. Journal of Memory and Language, 68(3), 255–278. https://doi.org/10.1016/j.jml.2012.11.001
+Barr, D. J., Levy, R., Scheepers, C., & Tily, H. J. (2013). Random effects structure for confirmatory hypothesis testing: Keep it maximal. *Journal of Memory and Language, 68*(3), 255–278. https://doi.org/10.1016/j.jml.2012.11.001
 
 Batten, J. P., & Smith, T. J. (2018). Looking at sound: Sound design and the audiovisual influences on gaze. In T. Dwyer, C. Perkins, S. Redmond, & J. Sita (Eds.), *Seeing into screens: Eye tracking and the moving image* (pp. 85–102). Bloomsbury Academic.
 
 Belia, A. P., & Khusyairi, J. A. (2024). Evolving metalcore: Music standardization and commodification in Bad Omens and Bring Me The Horizon. *Jurnal Seni Musik, 13*(2), 138–148.
 
-Benjamin, W. (2008). The work of art in the age of its technical reproducibility. In M. W. Jennings, B. Doherty, & T. Y. Levin (Eds.), *The work of art in the age of its technological reproducibility, and other writings on media* (pp. 19–55). Belknap Press of Harvard University Press. (Original work published 1936)
+Benjamin, W. (2008). The work of art in the age of its technological reproducibility (E. Jephcott & H. Zohn, Trans.). In M. W. Jennings, B. Doherty, & T. Y. Levin (Eds.), *The work of art in the age of its technological reproducibility, and other writings on media* (pp. 19–55). Belknap Press of Harvard University Press. (Original work published 1936)
 
 Bhaskar, R. (2008). *A realist theory of science*. Routledge. (Original work published 1975)
 
@@ -72,11 +72,11 @@ Brams, S., Ziv, G., Levin, O., Spitz, J., Wagemans, J., Williams, A. M., & Helse
 
 Brandt, P. (2025). Machine learning, abduction, and computational ethnography. In C. Borch & J. P. Pardo-Guerra (Eds.), *The Oxford handbook of the sociology of machine learning* (pp. 273–295). Oxford University Press.
 
-Braun, V., & Clarke, V. (2006). Using thematic analysis in psychology. Qualitative Research in Psychology, 3(2), 77–101. https://doi.org/10.1191/1478088706qp063oa
+Braun, V., & Clarke, V. (2006). Using thematic analysis in psychology. *Qualitative Research in Psychology, 3*(2), 77–101. https://doi.org/10.1191/1478088706qp063oa
 
 Broadwell, P., & Tangherlini, T. R. (2021). Comparative K-pop choreography analysis through deep-learning pose estimation across a large video corpus. *Digital Humanities Quarterly, 15*(1). http://www.digitalhumanities.org/dhq/vol/15/1/000506/000506.html
 
-Bruckert, A., Christie, M., & Le Meur, O. (2023). Where to look at the movies: Analyzing visual attention to understand movie editing. Behavior Research Methods, 55(6), 2940–2959. https://doi.org/10.3758/s13428-022-01949-7
+Bruckert, A., Christie, M., & Le Meur, O. (2023). Where to look at the movies: Analyzing visual attention to understand movie editing. *Behavior Research Methods, 55*(6), 2940–2959. https://doi.org/10.3758/s13428-022-01949-7
 
 Bylinskii, Z., Judd, T., Oliva, A., Torralba, A., & Durand, F. (2019). What do different evaluation metrics tell us about saliency models? *IEEE Transactions on Pattern Analysis and Machine Intelligence, 41*(3), 740–757. https://doi.org/10.1109/TPAMI.2018.2815601
 
@@ -124,7 +124,7 @@ Dwyer, T., Perkins, C., Redmond, S., & Sita, J. (2018). Introduction: The blacke
 
 Elaskary, M. (2018). The Korean Wave in the Middle East: Past and present. *Journal of Open Innovation: Technology, Market, and Complexity, 4*(4), Article 51. https://doi.org/10.3390/joitmc4040051
 
-Epstein, S., & Turnbull, J. (2014). Girls' Generation? Gender, (dis)empowerment, and K-pop. In K. H. Kim & Y. Choe (Eds.), The Korean popular culture reader (pp. 314–336). Duke University Press.
+Epstein, S., & Turnbull, J. (2014). Girls' Generation? Gender, (dis)empowerment, and K-pop. In K. H. Kim & Y. Choe (Eds.), *The Korean popular culture reader* (pp. 314–336). Duke University Press.
 
 Fendler, U. (2022). The transmedial aesthetics of K-pop music videos: References to Western film cultures. In A. D. Jackson (Ed.), *The two Koreas and their global engagements* (pp. 161–182). Palgrave Macmillan. https://doi.org/10.1007/978-3-030-90761-7_7
 
@@ -152,11 +152,11 @@ Gervais, S. J., Holland, A. M., & Dodd, M. D. (2013). My eyes are up here: The n
 
 Hall, S. (1980). Encoding/decoding. In S. Hall, D. Hobson, A. Lowe, & P. Willis (Eds.), *Culture, media, language* (pp. 128–138). Hutchinson.
 
-Hasler, D., & Süsstrunk, S. (2003). Measuring colourfulness in natural images. In Proceedings of SPIE 5007, Human Vision and Electronic Imaging VIII (pp. 87–95). https://doi.org/10.1117/12.477378
+Hasler, D., & Süsstrunk, S. (2003). Measuring colourfulness in natural images. In *Proceedings of SPIE 5007, Human Vision and Electronic Imaging VIII* (pp. 87–95). https://doi.org/10.1117/12.477378
 
 Hasson, U., Landesman, O., Knappmeyer, B., Vallines, I., Rubin, N., & Heeger, D. J. (2008). Neurocinematics: The neuroscience of film. *Projections, 2*(1), 1–26. https://doi.org/10.3167/proj.2008.020102
 
-Hayes, A. F., & Krippendorff, K. (2007). Answering the call for a standard reliability measure for coding data. Communication Methods and Measures, 1(1), 77–89. https://doi.org/10.1080/19312450709336664
+Hayes, A. F., & Krippendorff, K. (2007). Answering the call for a standard reliability measure for coding data. *Communication Methods and Measures, 1*(1), 77–89. https://doi.org/10.1080/19312450709336664
 
 Hempel, C. G. (1966). *Philosophy of natural science*. Prentice-Hall.
 
@@ -188,9 +188,9 @@ Jin, D. Y. (2022). Transnational cultural power of BTS: Digital fan activism in 
 
 Jin, D. Y., & Yoon, K. (2016). The social mediascape of transnational Korean pop culture: Hallyu 2.0 as spreadable media practice. *New Media & Society, 18*(7), 1277–1292. https://doi.org/10.1177/1461444814554895
 
-Judd, C. M., Westfall, J., & Kenny, D. A. (2012). Treating stimuli as a random factor in social psychology: A new and comprehensive solution to a pervasive but largely ignored problem. Journal of Personality and Social Psychology, 103(1), 54–69. https://doi.org/10.1037/a0028347
+Judd, C. M., Westfall, J., & Kenny, D. A. (2012). Treating stimuli as a random factor in social psychology: A new and comprehensive solution to a pervasive but largely ignored problem. *Journal of Personality and Social Psychology, 103*(1), 54–69. https://doi.org/10.1037/a0028347
 
-Jung, S. (2011). Korean masculinities and transcultural consumption: Yonsama, Rain, Oldboy, K-pop idols. Hong Kong University Press.
+Jung, S. (2011). *Korean masculinities and transcultural consumption: Yonsama, Rain, Oldboy, K-pop idols*. Hong Kong University Press.
 
 Kaduk, T., Goeke, C., Finger, H., & König, P. (2024). Webcam eye tracking close to laboratory standards: Comparing a new webcam-based system and the EyeLink 1000. *Behavior Research Methods, 56*(5). https://doi.org/10.3758/s13428-023-02237-8
 
@@ -216,13 +216,13 @@ Kim, Y. (2022). Introduction: Popular culture and soft power in the social media
 
 Koo, G. Y. (2020). Riding the Korean Wave in Iran: Cyberfeminism and pop culture among young Iranian women. *Journal of Middle East Women's Studies, 16*(2), 144–164. https://doi.org/10.1215/15525864-8238160
 
-Krippendorff, K. (2019). Content analysis: An introduction to its methodology (4th ed.). SAGE Publications.
+Krippendorff, K. (2019). *Content analysis: An introduction to its methodology* (4th ed.). SAGE Publications.
 
 Krumhansl, C. L. (1990). *Cognitive foundations of musical pitch*. Oxford University Press.
 
 Kullick, P. N., & Petry, J. (2026). From Adorno to 50 Cent: Financialized platform capitalism, Spotify, and the culture industry in the twenty-first century. *Finance and Society, 12*(1), 1–25. https://doi.org/10.1017/fas.2025.10015
 
-Lakens, D. (2022). Sample size justification. Collabra: Psychology, 8(1), 33267. https://doi.org/10.1525/collabra.33267
+Lakens, D. (2022). Sample size justification. *Collabra: Psychology, 8*(1), 33267. https://doi.org/10.1525/collabra.33267
 
 Lakoff, G., & Johnson, M. (2003). *Metaphors we live by*. University of Chicago Press. (Original work published 1980)
 
@@ -238,17 +238,17 @@ Lee, M. H. (2025). Visual feature analysis through image typology of K-pop music
 
 Lee, S., & Kim, J. (2024). A study on visual attention to center positions in K-pop idol groups: With a focus on the third-generation idol group BTS [아이돌그룹 안무의 센터 포지션에 대한 시각적 주의 연구: 3세대 아이돌그룹 방탄소년단을 중심으로]. *Journal of Korea Institute of Product Culture Design* [상품문화디자인학연구], (77), 129–146. https://doi.org/10.18555/kicpd.2024.77.011
 
-Le Meur, O., & Baccino, T. (2013). Methods for comparing scanpaths and saliency maps: Strengths and weaknesses. Behavior Research Methods, 45(1), 251–266. https://doi.org/10.3758/s13428-012-0226-9
+Le Meur, O., & Baccino, T. (2013). Methods for comparing scanpaths and saliency maps: Strengths and weaknesses. *Behavior Research Methods, 45*(1), 251–266. https://doi.org/10.3758/s13428-012-0226-9
 
 Lena, J. C., & Peterson, R. A. (2008). Classification as culture: Types and trajectories of music genres. *American Sociological Review, 73*(5), 697–718. https://doi.org/10.1177/000312240807300501
 
-Leon, A. C., Davis, L. L., & Kraemer, H. C. (2011). The role and interpretation of pilot studies in clinical research. Journal of Psychiatric Research, 45(5), 626–629. https://doi.org/10.1016/j.jpsychires.2010.10.008
+Leon, A. C., Davis, L. L., & Kraemer, H. C. (2011). The role and interpretation of pilot studies in clinical research. *Journal of Psychiatric Research, 45*(5), 626–629. https://doi.org/10.1016/j.jpsychires.2010.10.008
 
 Leung, L. Y.-M. (2017). #Unrequited love in cottage industry? Managing K-pop (transnational) fandom in the social media age. In T.-J. Yoon & D. Y. Jin (Eds.), *The Korean Wave: Evolution, fandom, and transnationality* (pp. 87–108). Lexington Books.
 
 Li, Q., Joo, S. J., Yeatman, J. D., & Reinecke, K. (2020). Controlling for participants' viewing distance in large-scale, psychophysical online experiments using a virtual chinrest. *Scientific Reports, 10*, 904. https://doi.org/10.1038/s41598-019-57204-1
 
-Liang, V. W., Zhang, Y., Kwon, Y., Yeung, S., & Zou, J. (2022). Mind the gap: Understanding the modality gap in multi-modal contrastive representation learning. In Advances in Neural Information Processing Systems 35 (NeurIPS 2022).
+Liang, W., Zhang, Y., Kwon, Y., Yeung, S., & Zou, J. (2022). Mind the gap: Understanding the modality gap in multi-modal contrastive representation learning. In *Advances in Neural Information Processing Systems 35 (NeurIPS 2022)*.
 
 Lie, J. (2015). *K-pop: Popular music, cultural amnesia, and economic innovation in South Korea*. University of California Press.
 
@@ -272,7 +272,7 @@ Maradia, P., Agarwal, A., Bhupathiraju, S., & Vemuri, K. (2025). Framing percept
 
 Mauch, M., MacCallum, R. M., Levy, M., & Leroi, A. M. (2015). The evolution of popular music: USA 1960–2010. *Royal Society Open Science, 2*(5), Article 150081. https://doi.org/10.1098/rsos.150081
 
-McFee, B., Raffel, C., Liang, D., Ellis, D. P. W., McVicar, M., Battenberg, E., & Nieto, O. (2015). librosa: Audio and music signal analysis in Python. In Proceedings of the 14th Python in Science Conference (pp. 18–24). https://doi.org/10.25080/Majora-7b98e3ed-003
+McFee, B., Raffel, C., Liang, D., Ellis, D. P. W., McVicar, M., Battenberg, E., & Nieto, O. (2015). librosa: Audio and music signal analysis in Python. In *Proceedings of the 14th Python in Science Conference* (pp. 18–24). https://doi.org/10.25080/Majora-7b98e3ed-003
 
 McLevey, J. (2022). *Doing computational social science: A practical introduction*. SAGE.
 
@@ -296,7 +296,7 @@ Nie, K. (2025). Machine learning of sound and music for sociological research. I
 
 Nieborg, D. B., & Poell, T. (2018). The platformization of cultural production: Theorizing the contingent cultural commodity. *New Media & Society, 20*(11), 4275–4292. https://doi.org/10.1177/1461444818769694
 
-Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). The preregistration revolution. Proceedings of the National Academy of Sciences, 115(11), 2600–2606. https://doi.org/10.1073/pnas.1708274114
+Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). The preregistration revolution. *Proceedings of the National Academy of Sciences, 115*(11), 2600–2606. https://doi.org/10.1073/pnas.1708274114
 
 Oh, C. (2014). The politics of the dancing body: Racialized and gendered femininity in Korean pop. In Y. Kuwahara (Ed.), *The Korean Wave: Korean popular culture in global context* (pp. 53–81). Palgrave Macmillan.
 
@@ -312,7 +312,7 @@ Parc, J., & Kim, Y. Y. (2020). Analyzing the reasons for the global popularity o
 
 Pearce, M. T. (2018). Statistical learning and probabilistic prediction in music cognition: Mechanisms of stylistic enculturation. *Annals of the New York Academy of Sciences, 1423*(1), 378–395. https://doi.org/10.1111/nyas.13654
 
-Peters, R. J., Iyer, A., Itti, L., & Koch, C. (2005). Components of bottom-up gaze allocation in natural images. Vision Research, 45(18), 2397–2416. https://doi.org/10.1016/j.visres.2005.03.019
+Peters, R. J., Iyer, A., Itti, L., & Koch, C. (2005). Components of bottom-up gaze allocation in natural images. *Vision Research, 45*(18), 2397–2416. https://doi.org/10.1016/j.visres.2005.03.019
 
 Peterson, R. A., & Berger, D. G. (1975). Cycles in symbol production: The case of popular music. *American Sociological Review, 40*(2), 158–173. https://doi.org/10.2307/2094343
 
@@ -328,7 +328,7 @@ Redmond, S., & Sita, J. (2018). Shaping abstractions: Eye tracking experimental 
 
 Reed, M., & Harvey, D. L. (1992). The new science and the old: Complexity and realism in the social sciences. *Journal for the Theory of Social Behaviour, 22*(4), 353–380. https://doi.org/10.1111/j.1468-5914.1992.tb00224.x
 
-Reimers, N., & Gurevych, I. (2020). Making monolingual sentence embeddings multilingual using knowledge distillation. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (pp. 4512–4525). Association for Computational Linguistics.
+Reimers, N., & Gurevych, I. (2020). Making monolingual sentence embeddings multilingual using knowledge distillation. In *Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing* (pp. 4512–4525). Association for Computational Linguistics.
 
 Saffran, J. R., Aslin, R. N., & Newport, E. L. (1996). Statistical learning by 8-month-old infants. *Science, 274*(5294), 1926–1928. https://doi.org/10.1126/science.274.5294.1926
 
@@ -372,13 +372,13 @@ Wang, Z. (2021). *Eye-tracking with Python and Pylink*. Springer. https://doi.or
 
 Wang, Z. (2022). Research on Korean idol-making industry based on culture industry theory. In G. Ali et al. (Eds.), *Proceedings of ISEMSS 2022* (Advances in Social Science, Education and Humanities Research, Vol. 687, pp. 3365–3372). Atlantis Press. https://doi.org/10.2991/978-2-494069-31-2_395
 
-Westfall, J., Kenny, D. A., & Judd, C. M. (2014). Statistical power and optimal design in experiments in which samples of participants respond to samples of stimuli. Journal of Experimental Psychology: General, 143(5), 2020–2045. https://doi.org/10.1037/xge0000014
+Westfall, J., Kenny, D. A., & Judd, C. M. (2014). Statistical power and optimal design in experiments in which samples of participants respond to samples of stimuli. *Journal of Experimental Psychology: General, 143*(5), 2020–2045. https://doi.org/10.1037/xge0000014
 
 Williams, E. J. (1949). Experimental designs balanced for the estimation of residual effects of treatments. *Australian Journal of Scientific Research, Series A, 2*(2), 149–168. https://doi.org/10.1071/CH9490149
 
 Won, Y.-J. (2017). Hallyu: Numerous discourses, one perspective. In T.-J. Yoon & D. Y. Jin (Eds.), *The Korean Wave: Evolution, fandom, and transnationality* (pp. 23–42). Lexington Books.
 
-Wu, W., Peng, H., & Yu, S. (2023). YuNet: A tiny millisecond-level face detector. Machine Intelligence Research, 20(5), 656–665. https://doi.org/10.1007/s11633-023-1423-y
+Wu, W., Peng, H., & Yu, S. (2023). YuNet: A tiny millisecond-level face detector. *Machine Intelligence Research, 20*(5), 656–665. https://doi.org/10.1007/s11633-023-1423-y
 
 Yoon, K. (2017). Global imagination of K-pop: Pop music fans' lived experiences of cultural hybridity. *Popular Music and Society*. Advance online publication. https://doi.org/10.1080/03007766.2017.1292819
 
