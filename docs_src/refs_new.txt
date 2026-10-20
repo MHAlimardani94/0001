@@ -82,6 +82,8 @@ Bylinskii, Z., Judd, T., Oliva, A., Torralba, A., & Durand, F. (2019). What do d
 
 Byrne, D., & Callaghan, G. (2023). *Complexity theory and the social sciences: The state of the art* (2nd ed.). Routledge. https://doi.org/10.4324/9781003213574
 
+Chiossi, F., Haliburton, L., Ou, C., Butz, A., & Schmidt, A. (2023). Short-form videos degrade our capacity to retain intentions: Effect of context switching on prospective memory. In *Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems*. ACM. https://doi.org/10.1145/3544548.3580778
+
 Choi, J., & Maliangkay, R. (Eds.). (2015). *K-pop: The international rise of the Korean music industry*. Routledge. https://doi.org/10.4324/9781315773568
 
 Choi, K.-J. (2019). *The Republic of Korea's public diplomacy strategy: History and current status* (CPD Perspectives, Paper 1). Figueroa Press.
@@ -125,6 +127,8 @@ Dwyer, T., Perkins, C., Redmond, S., & Sita, J. (2018). Introduction: The blacke
 Elaskary, M. (2018). The Korean Wave in the Middle East: Past and present. *Journal of Open Innovation: Technology, Market, and Complexity, 4*(4), Article 51. https://doi.org/10.3390/joitmc4040051
 
 Epstein, S., & Turnbull, J. (2014). Girls' Generation? Gender, (dis)empowerment, and K-pop. In K. H. Kim & Y. Choe (Eds.), *The Korean popular culture reader* (pp. 314–336). Duke University Press.
+
+Faber, M., Krasich, K., Bixler, R. E., Brockmole, J. R., & D'Mello, S. K. (2020). The eye–mind wandering link: Identifying gaze indices of mind wandering across tasks. *Journal of Experimental Psychology: Human Perception and Performance, 46*(10), 1201–1221.
 
 Fendler, U. (2022). The transmedial aesthetics of K-pop music videos: References to Western film cultures. In A. D. Jackson (Ed.), *The two Koreas and their global engagements* (pp. 161–182). Palgrave Macmillan. https://doi.org/10.1007/978-3-030-90761-7_7
 
@@ -253,6 +257,8 @@ Liang, W., Zhang, Y., Kwon, Y., Yeung, S., & Zou, J. (2022). Mind the gap: Under
 Lie, J. (2015). *K-pop: Popular music, cultural amnesia, and economic innovation in South Korea*. University of California Press.
 
 Lie, J. (2022). BTS, the highest stage of K-pop. In Y. Kim (Ed.), *The soft power of the Korean Wave: Parasite, BTS and drama* (pp. 118–128). Routledge.
+
+Lillard, A. S., & Peterson, J. (2011). The immediate impact of different types of television on young children's executive function. *Pediatrics, 128*(4), 644–649. https://doi.org/10.1542/peds.2010-1919
 
 Lizardo, O. (2004). The cognitive origins of Bourdieu's habitus. *Journal for the Theory of Social Behaviour, 34*(4), 375–401. https://doi.org/10.1111/j.1468-5914.2004.00255.x
 
