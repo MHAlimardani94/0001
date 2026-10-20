@@ -1,7 +1,44 @@
-# 15) FURTHER CHECKS of the gaze analysis. Paste as a new cell AFTER cell 14 (revision) of KPOP_Gaze_Analysis_v1_3 and run.
-#     Uses everything from cells 1-14 (recs, P, TR, TRI, S, G, CK, ES, RB, B, EL, FEAT, FACES, h1a, h1a_strat, build, make_G, ...).
+# 15) FURTHER CHECKS of the gaze analysis. Run cells 1-9 first (skip 10-14), then this cell.
+#     Uses everything from cells 1-9 (recs, P, TR, TRI, S, G, CK, ES, RB, B, EL, FEAT, FACES, h1a, h1a_strat, build, make_G, ...).
 #     Writes gaze/checks_results.xlsx. Send me only that file.
 import time, json
+# build() with the mask fix (same as in cell 14), so this cell does not need cell 14
+def build(pids, clips=None, sigma_deg=SIGMA_DEG, sigma_frac=None, bins=range(1, EXC_S), drop_post_cut=False, n_shuffle=N_SHUFFLE,
+          seed=1, min_samples=MIN_SAMPLES, g_source=None, sigma_by_pid=None):
+    clips = clips or CLIPS; G_ = G if g_source is None else g_source
+    g = G_[G_.pid.isin(pids) & G_['clip'].isin(clips) & G_.in_video & G_.bin.isin(list(bins))]
+    if drop_post_cut: g = g[~g.post_cut]
+    cells = {}
+    for (p, c, b), x in g.groupby(['pid', 'clip', 'bin']):
+        if len(x) >= min_samples: cells[(p, c, b)] = (x.u.values, x.v.values)
+    maps = {}
+    for (p, c, b), (u, v) in cells.items():
+        gh = grid_h(c); m = np.zeros((gh, GRID_W))
+        np.add.at(m, (np.minimum((v * gh).astype(int), gh - 1), np.minimum((u * GRID_W).astype(int), GRID_W - 1)), 1)
+        sd_deg = sigma_by_pid.get(p, sigma_deg) if sigma_by_pid else sigma_deg
+        s = sigma_frac * GRID_W if sigma_frac else sd_deg * PPD[p] / RW[(p, c)] * GRID_W
+        m = gaussian_filter(m, s, mode='constant'); maps[(p, c, b)] = m / m.sum()
+    rng = np.random.default_rng(seed); out = []; by_cb, by_p = {}, {}
+    for k in cells: by_p.setdefault(k[0], []).append(k)
+    for (p, c, b) in maps: by_cb.setdefault((c, b), []).append(p)
+    for (c, b), ps in by_cb.items():
+        if len(ps) < 3: continue
+        gh = grid_h(c); tot = sum(maps[(q, c, b)] for q in ps)
+        for p in ps:
+            C = (tot - maps[(p, c, b)]) / (len(ps) - 1); sd = C.std()
+            if sd == 0: continue
+            Z = (C - C.mean()) / sd
+            def nss(u, v): return Z[np.minimum((v * gh).astype(int), gh - 1), np.minimum((u * GRID_W).astype(int), GRID_W - 1)].mean()
+            obs = nss(*cells[(p, c, b)]); pool = [k for k in by_p[p] if k[1] != c]
+            if not pool: continue
+            pm = np.array([nss(*cells[k]) for k in pool]); base = pm[rng.integers(0, len(pm), n_shuffle)].mean()
+            same = [nss(*cells[k]) for k in pool if k[2] == b]
+            cc = np.corrcoef(maps[(p, c, b)].ravel(), C.ravel())[0, 1]
+            out.append((p, c, b, len(cells[(p, c, b)][0]), obs, base, np.mean(same) if same else np.nan, cc))
+    R = pd.DataFrame(out, columns=['pid', 'clip', 'bin', 'n', 'nss', 'base', 'base_same', 'cc'])
+    R['surplus'] = R.nss - R.base; R['surplus_same'] = R.nss - R.base_same
+    return R
+
 t0 = time.time(); CHK = {}
 say = lambda m: print(f'{time.time() - t0:6.0f}s  {m}')
 
