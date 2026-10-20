@@ -73,8 +73,52 @@ def style_run(run, cs=14, lat=12, bold=False, rtl=True, italic=False):
     lang = OxmlElement('w:lang'); lang.set(qn('w:val'), 'en-US'); lang.set(qn('w:bidi'), 'fa-IR'); rPr.append(lang)
 
 
+# ---- footnotes: write {{FN: text}} anywhere in body text ----
+from docx.opc.part import Part as _Part
+from docx.opc.packuri import PackURI as _PackURI
+from docx.oxml import parse_xml as _parse_xml
+_W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+_FN = {'part': None, 'el': None, 'n': 0}
+
+def _fn_part(dp):
+    if _FN['part'] is not None and _FN.get('dp') is dp:
+        return _FN['el']
+    xml = ('<w:footnotes xmlns:w="%s"><w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>'
+           '<w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote></w:footnotes>') % _W
+    part = _Part(_PackURI('/word/footnotes.xml'), 'application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml', xml.encode('utf-8'), dp.package)
+    dp.relate_to(part, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes')
+    _FN.update(part=part, dp=dp, el=_parse_xml(xml), n=0)
+    return _FN['el']
+
+def _fn_flush():
+    if _FN['part'] is not None:
+        from lxml import etree
+        _FN['part']._blob = etree.tostring(_FN['el'], xml_declaration=True, encoding='UTF-8', standalone=True)
+
+def add_footnote(p, text, rtl=True):
+    el = _fn_part(p.part)
+    _FN['n'] += 1; i = _FN['n']
+    bidi = '<w:bidi/>' if rtl else ''
+    rt = '<w:rtl/>' if rtl else ''
+    from xml.sax.saxutils import escape
+    fn = _parse_xml(('<w:footnote xmlns:w="%s" w:id="%d"><w:p><w:pPr>%s<w:jc w:val="both"/></w:pPr>'
+        '<w:r><w:rPr><w:vertAlign w:val="superscript"/>%s</w:rPr><w:footnoteRef/></w:r>'
+        '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="B Nazanin"/>%s<w:sz w:val="20"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve"> %s</w:t></w:r></w:p></w:footnote>')
+        % (_W, i, bidi, rt, rt, escape(text)))
+    el.append(fn)
+    r = _parse_xml('<w:r xmlns:w="%s"><w:rPr><w:vertAlign w:val="superscript"/>%s</w:rPr><w:footnoteReference w:id="%d"/></w:r>' % (_W, rt, i))
+    p._p.append(r)
+
+
 def add_runs(p, text, cs=14, lat=12, bold=False, rtl=True):
     """Text with *italic* spans (APA titles) rendered as italic; everything else plain."""
+    if '{{FN:' in text:
+        for seg in re.split(r'(\{\{FN:.*?\}\})', text):
+            if seg.startswith('{{FN:'):
+                add_footnote(p, seg[5:-2].strip(), rtl)
+            elif seg:
+                add_runs(p, seg, cs, lat, bold, rtl)
+        return
     parts = re.split(r'(\*[^*]+\*)', text)
     for part in parts:
         if not part:
@@ -629,6 +673,7 @@ def build(out):
     for s in doc.sections:
         for part in (s.footer, s.first_page_footer, s.header):
             fix_order(part._element)
+    _fn_flush()
     doc.save(out)
     print('built', out)
 
