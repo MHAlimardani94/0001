@@ -1,5 +1,5 @@
 # 25) DO PARTS BELONG TO THEIR OWN VIDEO? K-pop vs Korean indie (Adorno: interchangeable parts vs parts bound to the whole)
-#     Paste at the END of KPOP_Product_Analysis_v2_2 and run after cells 1-6, 8, 9, 9b, 10, 11 and 14 (needs K, Ii, names, T, OUT).
+#     Paste at the END of KPOP_Product_Analysis_v2_2 and run after cells 1-6, 8, 9, 9b, 10 and 11 (needs K, Ii, names, T, OUT).
 #     Uses only choruses found BY EAR: 16 K-pop choruses (eye-tracking shortlist, written below) and the indie choruses
 #     you filled in tables/indie_chorus_check.xlsx (column chorus_start). No machine chorus is used.
 #     Writes tables/parts_kpop_indie.xlsx. Send me only that file.
