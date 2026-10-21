@@ -212,6 +212,8 @@ Kim, J.-H., Kim, K.-J., Park, B.-T., & Choi, H.-J. (2022). The phenomenon and de
 
 Kim, K. H. (2022). BTS and the world music industry. In Y. Kim (Ed.), *The soft power of the Korean Wave: Parasite, BTS and drama* (pp. 107–117). Routledge.
 
+Kim, S.-Y. (2019). Beauty and the waste: Fashioning idols and the ethics of recycling in Korean pop music videos. *Fashion Theory*. https://doi.org/10.1080/1362704X.2019.1581001
+
 Kim, Y. (2011). Idol republic: The global emergence of girl industries and the commercialization of girl bodies. *Journal of Gender Studies, 20*(4), 333–345. https://doi.org/10.1080/09589236.2011.617604
 
 Kim, Y. (2022). Introduction: Popular culture and soft power in the social media age. In Y. Kim (Ed.), *The soft power of the Korean Wave: Parasite, BTS and drama* (pp. 1–37). Routledge.
@@ -305,6 +307,8 @@ Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). The prere
 Oh, C. (2014). The politics of the dancing body: Racialized and gendered femininity in Korean pop. In Y. Kuwahara (Ed.), *The Korean Wave: Korean popular culture in global context* (pp. 53–81). Palgrave Macmillan.
 
 Oh, C. (2017). "Cinderella" in reverse: Eroticizing bodily labor of sympathetic men in K-pop dance practice video. In X. Lin, C. Haywood, & M. Mac an Ghaill (Eds.), *East Asian men: Masculinity, sexuality and desire* (pp. 123–142). Palgrave Macmillan. https://doi.org/10.1057/978-1-137-55634-9_8
+
+Oh, C. (2023). K-pop dance music video choreography. In S.-Y. Kim (Ed.), *The Cambridge companion to K-pop* (pp. 97–115). Cambridge University Press.
 
 Oquab, M., Darcet, T., Moutakanni, T., Vo, H., Szafraniec, M., Khalidov, V., Fernandez, P., Haziza, D., Massa, F., El-Nouby, A., Assran, M., Ballas, N., Galuba, W., Howes, R., Huang, P.-Y., Li, S.-W., Misra, I., Rabbat, M., Sharma, V., … Bojanowski, P. (2023). DINOv2: Learning robust visual features without supervision. *arXiv*. https://doi.org/10.48550/arXiv.2304.07193
 
