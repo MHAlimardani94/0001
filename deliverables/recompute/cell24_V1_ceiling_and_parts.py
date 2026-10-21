@@ -1,11 +1,13 @@
 # 24) HUMAN CODING vs INDEX with tests that fit the data (ceiling, ties, binary elements)
 #     + Adorno's "interchangeable parts" check and the low-end check (former cell 23).
 #     Paste at the END of KPOP_Product_Analysis_v2_2 and run AFTER cell 18
-#     (needs: V = coding table from cell 18, EL, SH, K, names, fem, S, balanced, zs, T, OUT).
+#     (needs: V = coding table from cell 18c (v5) or 18/18b, and EL, SH, K, names, fem, S, balanced, zs, T, OUT).
+#     Uses whatever codes EL lists: after 18c that is the 9 v5 elements, including el_chorus_same_choreo.
 #     Writes tables/v1_parts.xlsx. Send me only that file.
 from scipy.stats import spearmanr, kendalltau, mannwhitneyu
 OUTX = {}; rng = np.random.default_rng(24)
-CODE = V.copy() if isinstance(V, pd.DataFrame) else globals()['CODE_DF'].copy()
+assert isinstance(V, pd.DataFrame) and set(EL) <= set(V.columns), 'run cell 18c (or 18/18b) right before this cell'
+CODE = V.copy()
 VEC = np.stack([K[x]['v'] for x in names]); VEC = VEC / np.linalg.norm(VEC, axis=1, keepdims=True)
 fem_c = (CODE['gender'].str.lower() == 'female').to_numpy(); ix = CODE['index_balanced_z'].to_numpy(float)
 E = CODE[EL].apply(pd.to_numeric, errors='coerce').to_numpy(float)
