@@ -32,7 +32,8 @@ def v1_of(cols):
     return dict(rho=r, ci_low=np.nanpercentile(bt, 2.5), ci_high=np.nanpercentile(bt, 97.5), p=p, n=len(V))
 reliable = [c for c in EL if REL4.set_index('code').loc[c, 'alpha_all_four'] >= .67]
 V1_4 = pd.DataFrame([dict(version='V1, four-coder means, all 8 elements + 3 shares', **v1_of(EL)),
-                     dict(version=f'V1, four-coder means, only elements reliable across four coders ({len(reliable)})', **(v1_of(reliable) if reliable else {}))])
+                     dict(version=f'V1, four-coder means, only elements reliable across four coders ({len(reliable)})', **(v1_of(reliable) if reliable else {})),
+                     dict(version='V1, only the 4 elements all four experts rated relevant (+ the 3 shares)', **v1_of(['el_group_dance_chorus', 'el_signature_move', 'el_solo_closeups', 'el_title_card']))])
 display(V1_4.round(3))
 with pd.ExcelWriter(OUT / 'tables' / 'coding_four_coders.xlsx', engine='xlsxwriter') as xw:
     REL4.to_excel(xw, sheet_name='reliability', index=False); V1_4.to_excel(xw, sheet_name='V1_four_coders', index=False)
