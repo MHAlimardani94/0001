@@ -1,14 +1,14 @@
-H1: منابع
 
-H2: منابع فارسی
+Borsboom, D., Mellenbergh, G. J., & van Heerden, J. (2004). The concept of validity. *Psychological Review, 111*(4), 1061–1071. https://doi.org/10.1037/0033-295X.111.4.1061
 
-بیچرانلو، عبدالله، و عزیزی‌همدانی، متین. (۱۴۰۴). هویت‌جویی نوجوانان ایرانی هوادار گروه‌های پاپ کره‌ای به‌مثابه ارتباطات آیینی. *دین و ارتباطات، ۳۲*(۱)، ۴۱۹–۴۵۴.
 
-خیامی، عبدالکریم، و بادین‌فکر، محمدجواد. (۱۴۰۱). برهم‌کنش سبک زندگی و هویت در ساخت خرده‌فرهنگ‌های دیجیتالی جوانان؛ مورد مطالعه هواخواهان ایرانی گروه موسیقی کره‌ای اکسو. *مطالعات فرهنگی و ارتباطات، ۱۸*(۶۶)، ۲۲۵–۲۴۹.
+de Certeau, M. (1984). *The practice of everyday life* (S. Rendall, Trans.). University of California Press.
 
-ذکایی، محمدسعید، و عزیزی‌همدانی، متین. (۱۳۹۴). موج کره‌ای در ایران: انگیزه‌ها و آثار اقبال به فرهنگ عامه‌پسند کره‌ای در ایران. *مطالعات رسانه‌های نوین، ۱*(۳)، ۷۷–۱۲۴.
 
-H2: منابع لاتین
+Reimers, N., & Gurevych, I. (2020). Making monolingual sentence embeddings multilingual using knowledge distillation. In *Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing* (pp. 4512–4525). Association for Computational Linguistics.
+
+
+Semmelmann, K., & Weigelt, S. (2018). Online webcam-based eye tracking in cognitive science: A first look. *Behavior Research Methods, 50*(2), 451–465. https://doi.org/10.3758/s13428-017-0913-7
 
 Adorno, T. W. (1941). On popular music (with the assistance of G. Simpson). *Studies in Philosophy and Social Science, 9*(1), 17–48.
 
@@ -62,9 +62,6 @@ Belia, A. P., & Khusyairi, J. A. (2024). Evolving metalcore: Music standardizati
 
 Benjamin, W. (2008). The work of art in the age of its technological reproducibility (E. Jephcott & H. Zohn, Trans.). In M. W. Jennings, B. Doherty, & T. Y. Levin (Eds.), *The work of art in the age of its technological reproducibility, and other writings on media* (pp. 19–55). Belknap Press of Harvard University Press. (Original work published 1936)
 
-
-Borsboom, D., Mellenbergh, G. J., & van Heerden, J. (2004). The concept of validity. *Psychological Review, 111*(4), 1061–1071. https://doi.org/10.1037/0033-295X.111.4.1061
-
 Bourdieu, P. (1977). *Outline of a theory of practice* (R. Nice, Trans.). Cambridge University Press.
 
 Brams, S., Ziv, G., Levin, O., Spitz, J., Wagemans, J., Williams, A. M., & Helsen, W. F. (2019). The relationship between gaze behavior, expertise, and performance: A systematic review. *Psychological Bulletin, 145*(10), 980–1027. https://doi.org/10.1037/bul0000207
@@ -95,16 +92,13 @@ Coutrot, A., Guyader, N., Ionescu, G., & Caplier, A. (2012). Influence of soundt
 
 Cronbach, L. J., & Meehl, P. E. (1955). Construct validity in psychological tests. *Psychological Bulletin, 52*(4), 281–302. https://doi.org/10.1037/h0040957
 
-
-de Certeau, M. (1984). *The practice of everyday life* (S. Rendall, Trans.). University of California Press.
-
 Denzin, N. K. (1978). *The research act: A theoretical introduction to sociological methods*. McGraw-Hill.
 
 DiMaggio, P. (1977). Market structure, the creative process, and popular culture: Toward an organizational reinterpretation of mass-culture theory. *Journal of Popular Culture, 11*(2), 436–452. https://doi.org/10.1111/j.0022-3840.1977.00436.x
 
-DiMaggio, P., Nag, M., & Blei, D. (2013). Exploiting affinities between topic modeling and the sociological perspective on culture: Application to newspaper coverage of U.S. government arts funding. *Poetics, 41*(6), 570–606. https://doi.org/10.1016/j.poetic.2013.08.004
-
 DiMaggio, P. J., & Powell, W. W. (1983). The iron cage revisited: Institutional isomorphism and collective rationality in organizational fields. *American Sociological Review, 48*(2), 147–160. https://doi.org/10.2307/2095101
+
+DiMaggio, P., Nag, M., & Blei, D. (2013). Exploiting affinities between topic modeling and the sociological perspective on culture: Application to newspaper coverage of U.S. government arts funding. *Poetics, 41*(6), 570–606. https://doi.org/10.1016/j.poetic.2013.08.004
 
 Dixon, S., Gouyon, F., & Widmer, G. (2004). Towards characterisation of music via rhythmic patterns. In *Proceedings of the 5th International Conference on Music Information Retrieval* (pp. 509–516).
 
@@ -151,6 +145,12 @@ Gegenfurtner, A., Lehtinen, E., & Säljö, R. (2011). Expertise differences in t
 Gendron, B. (1986). Theodor Adorno meets the Cadillacs. In T. Modleski (Ed.), *Studies in entertainment: Critical approaches to mass culture* (pp. 18–36). Indiana University Press.
 
 Gervais, S. J., Holland, A. M., & Dodd, M. D. (2013). My eyes are up here: The nature of the objectifying gaze toward women. *Sex Roles, 69*(11–12), 557–570. https://doi.org/10.1007/s11199-013-0316-x
+
+H1: منابع
+
+H2: منابع فارسی
+
+H2: منابع لاتین
 
 Hall, S. (1980). Encoding/decoding. In S. Hall, D. Hobson, A. Lowe, & P. Willis (Eds.), *Culture, media, language* (pp. 128–138). Hutchinson.
 
@@ -232,6 +232,8 @@ Lakoff, G., & Johnson, M. (2003). *Metaphors we live by*. University of Chicago 
 
 Lazarsfeld, P. F. (1941). Remarks on administrative and critical communications research. *Studies in Philosophy and Social Science, 9*(1), 2–16.
 
+Le Meur, O., & Baccino, T. (2013). Methods for comparing scanpaths and saliency maps: Strengths and weaknesses. *Behavior Research Methods, 45*(1), 251–266. https://doi.org/10.3758/s13428-012-0226-9
+
 Lee, C. S., & Kuwahara, Y. (2014). "Gangnam Style" as format: When a localized Korean song meets a global audience. In Y. Kuwahara (Ed.), *The Korean Wave: Korean popular culture in global context* (pp. 101–115). Palgrave Macmillan.
 
 Lee, E. (2017). When Korean Wave flows into the Islamic world: Hallyu in Tunisia. In T.-J. Yoon & D. Y. Jin (Eds.), *The Korean Wave: Evolution, fandom, and transnationality* (pp. 163–182). Lexington Books.
@@ -241,8 +243,6 @@ Lee, H. J., & Jin, D. Y. (Eds.). (2019). *K-pop idols: Popular culture and the e
 Lee, M. H. (2025). Visual feature analysis through image typology of K-pop music videos: Clustering through embedding vector extraction (CLIP) and similarity search (FAISS). *Journal of Communication Research, 62*(2), 53–115. https://doi.org/10.22174/jcr.2025.62.2.53
 
 Lee, S., & Kim, J. (2024). A study on visual attention to center positions in K-pop idol groups: With a focus on the third-generation idol group BTS [아이돌그룹 안무의 센터 포지션에 대한 시각적 주의 연구: 3세대 아이돌그룹 방탄소년단을 중심으로]. *Journal of Korea Institute of Product Culture Design* [상품문화디자인학연구], (77), 129–146. https://doi.org/10.18555/kicpd.2024.77.011
-
-Le Meur, O., & Baccino, T. (2013). Methods for comparing scanpaths and saliency maps: Strengths and weaknesses. *Behavior Research Methods, 45*(1), 251–266. https://doi.org/10.3758/s13428-012-0226-9
 
 Lena, J. C., & Peterson, R. A. (2008). Classification as culture: Types and trajectories of music genres. *American Sociological Review, 73*(5), 697–718. https://doi.org/10.1177/000312240807300501
 
@@ -267,6 +267,8 @@ Longino, H. E. (1990). *Science as social knowledge: Values and objectivity in s
 Lopes, P. D. (1992). Innovation and diversity in the popular music industry, 1969 to 1990. *American Sociological Review, 57*(1), 56–71. https://doi.org/10.2307/2096144
 
 Loschky, L. C., Larson, A. M., Magliano, J. P., & Smith, T. J. (2015). What would Jaws do? The tyranny of film and the relationship between gaze and higher-level narrative film comprehension. *PLOS ONE, 10*(11), Article e0142474. https://doi.org/10.1371/journal.pone.0142474
+
+Lynn, M. R. (1986). Determination and quantification of content validity. *Nursing Research, 35*(6), 382–385. https://doi.org/10.1097/00006199-198611000-00017
 
 Madsen, J., Júlio, S. U., Gucik, P. J., Steinberg, R., & Parra, L. C. (2021). Synchronized eye movements predict test scores in online video education. *Proceedings of the National Academy of Sciences, 118*(5), e2016980118. https://doi.org/10.1073/pnas.2016980118
 
@@ -294,9 +296,9 @@ Mital, P. K., Smith, T. J., Hill, R. L., & Henderson, J. M. (2011). Clustering o
 
 Morris, J. W. (2015). Curation by code: Infomediaries and the data mining of taste. *European Journal of Cultural Studies, 18*(4–5), 446–463. https://doi.org/10.1177/1367549415577387
 
-Müller, M. (2015). *Fundamentals of music processing: Audio, analysis, algorithms, applications*. Springer. https://doi.org/10.1007/978-3-319-21945-5
-
 Murray, N. P., Trotter, B. M., Sandri Heidner, G., Herman, C., & Hunfalvay, M. (2022). Eye tracker outcomes from static, mobile, virtual reality eye tracking devices. In S. Stuart (Ed.), *Eye tracking: Background, methods, and applications* (Neuromethods, Vol. 183, pp. 113–130). Humana. https://doi.org/10.1007/978-1-0716-2391-6
+
+Müller, M. (2015). *Fundamentals of music processing: Audio, analysis, algorithms, applications*. Springer. https://doi.org/10.1007/978-3-319-21945-5
 
 Nie, K. (2025). Machine learning of sound and music for sociological research. In C. Borch & J. P. Pardo-Guerra (Eds.), *The Oxford handbook of the sociology of machine learning* (pp. 173–188). Oxford University Press.
 
@@ -326,6 +328,10 @@ Peterson, R. A., & Berger, D. G. (1975). Cycles in symbol production: The case o
 
 Poldrack, R. A. (2006). Can cognitive processes be inferred from neuroimaging data? *Trends in Cognitive Sciences, 10*(2), 59–63. https://doi.org/10.1016/j.tics.2005.12.004
 
+Polit, D. F., & Beck, C. T. (2006). The content validity index: Are you sure you know what's being reported? Critique and recommendations. *Research in Nursing & Health, 29*(5), 489–497. https://doi.org/10.1002/nur.20147
+
+Polit, D. F., Beck, C. T., & Owen, S. V. (2007). Is the CVI an acceptable indicator of content validity? Appraisal and recommendations. *Research in Nursing & Health, 30*(4), 459–467. https://doi.org/10.1002/nur.20199
+
 Prey, R. (2018). Nothing personal: Algorithmic individuation on music streaming platforms. *Media, Culture & Society, 40*(7), 1086–1100. https://doi.org/10.1177/0163443717745147
 
 Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., Krueger, G., & Sutskever, I. (2021). Learning transferable visual models from natural language supervision. In M. Meila & T. Zhang (Eds.), *Proceedings of the 38th International Conference on Machine Learning* (Vol. 139, pp. 8748–8763). PMLR. https://proceedings.mlr.press/v139/radford21a.html
@@ -334,15 +340,9 @@ Reber, R., Schwarz, N., & Winkielman, P. (2004). Processing fluency and aestheti
 
 Redmond, S., & Sita, J. (2018). Shaping abstractions: Eye tracking experimental film. In T. Dwyer, C. Perkins, S. Redmond, & J. Sita (Eds.), *Seeing into screens: Eye tracking and the moving image* (pp. 129–153). Bloomsbury Academic.
 
-
-Reimers, N., & Gurevych, I. (2020). Making monolingual sentence embeddings multilingual using knowledge distillation. In *Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing* (pp. 4512–4525). Association for Computational Linguistics.
-
 Saffran, J. R., Aslin, R. N., & Newport, E. L. (1996). Statistical learning by 8-month-old infants. *Science, 274*(5294), 1926–1928. https://doi.org/10.1126/science.274.5294.1926
 
 Santana, J. J., & Nelson, L. K. (2025). How machine learning is reviving sociological theorization. In C. Borch & J. P. Pardo-Guerra (Eds.), *The Oxford handbook of the sociology of machine learning* (pp. 569–588). Oxford University Press.
-
-
-Semmelmann, K., & Weigelt, S. (2018). Online webcam-based eye tracking in cognitive science: A first look. *Behavior Research Methods, 50*(2), 451–465. https://doi.org/10.3758/s13428-017-0913-7
 
 Serrà, J., Corral, Á., Boguñá, M., Haro, M., & Arcos, J. L. (2012). Measuring the evolution of contemporary western popular music. *Scientific Reports, 2*, Article 521. https://doi.org/10.1038/srep00521
 
@@ -395,3 +395,10 @@ Zajonc, R. B. (1968). Attitudinal effects of mere exposure. *Journal of Personal
 Zhang, H. (2025). Analyzing image data with machine learning. In C. Borch & J. P. Pardo-Guerra (Eds.), *The Oxford handbook of the sociology of machine learning* (pp. 141–154). Oxford University Press.
 
 Zhang, Q., & Negus, K. (2020). East Asian pop music idol production and the emergence of data fandom in China. *International Journal of Cultural Studies, 23*(4), 493–511. https://doi.org/10.1177/1367877920904064
+
+
+بیچرانلو، عبدالله، و عزیزی‌همدانی، متین. (۱۴۰۴). هویت‌جویی نوجوانان ایرانی هوادار گروه‌های پاپ کره‌ای به‌مثابه ارتباطات آیینی. *دین و ارتباطات، ۳۲*(۱)، ۴۱۹–۴۵۴.
+
+خیامی، عبدالکریم، و بادین‌فکر، محمدجواد. (۱۴۰۱). برهم‌کنش سبک زندگی و هویت در ساخت خرده‌فرهنگ‌های دیجیتالی جوانان؛ مورد مطالعه هواخواهان ایرانی گروه موسیقی کره‌ای اکسو. *مطالعات فرهنگی و ارتباطات، ۱۸*(۶۶)، ۲۲۵–۲۴۹.
+
+ذکایی، محمدسعید، و عزیزی‌همدانی، متین. (۱۳۹۴). موج کره‌ای در ایران: انگیزه‌ها و آثار اقبال به فرهنگ عامه‌پسند کره‌ای در ایران. *مطالعات رسانه‌های نوین، ۱*(۳)، ۷۷–۱۲۴.
