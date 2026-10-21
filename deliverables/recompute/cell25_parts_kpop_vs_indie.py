@@ -92,6 +92,32 @@ SW = pd.DataFrame(sw); R['chorus_swap'] = SW
 S1.append(dict(test='share of choruses whose closest match is ANOTHER act\'s chorus (vs own video)',
                kpop_mean=SW[SW.corpus == 'kpop'].nearest_is_other_chorus.mean(), indie_mean=SW[SW.corpus == 'indie'].nearest_is_other_chorus.mean(),
                n_kpop=int((SW.corpus == 'kpop').sum()), n_indie=int((SW.corpus == 'indie').sum())))
+# (3) Is the K-pop/indie gap only "videos with people vs videos without"? Repeat the visual coherence with indie videos that show performers.
+#     Needs tables/indie_composition_filled.xlsx (columns file_name, performer, animation).
+try:
+    comp = pd.read_excel(OUT / 'tables' / 'indie_composition_filled.xlsx')
+    with_perf = {norm(r.file_name) for r in comp.itertuples() if str(r.performer).strip().lower() not in ('no performer', '0', 'nan') and str(r.animation).strip().lower() not in ('yes', '1')}
+    vec = lambda rec: (lambda v: v / np.linalg.norm(v))(np.asarray(rec['v'], float))
+    Vk_ = {x: vec(K[x]) for x in names}; Vi_all = {x: vec(Ii[x]) for x in Ii}; Vi_p = {x: v for x, v in Vi_all.items() if norm(x) in with_perf}
+    def coh_one_per_act(D, n, draws=2000):
+        acts_ = pd.Series({x: art[x] for x in D}); out = []
+        for _ in range(draws):
+            pick = [rng.choice(g.index.to_numpy()) for _, g in acts_.groupby(acts_)]
+            pick = rng.choice(pick, min(n, len(pick)), replace=False); M = np.stack([D[x] for x in pick]); S_ = M @ M.T
+            out.append(S_[np.triu_indices(len(M), 1)].mean())
+        return np.array(out)
+    n_p = len({art[x] for x in Vi_p})
+    ck_, ci_p, ci_a = coh_one_per_act(Vk_, n_p), coh_one_per_act(Vi_p, n_p), coh_one_per_act(Vi_all, n_p)
+    S1 += [dict(test=f'visual coherence, K-pop vs indie WITH performers ({len(Vi_p)} videos, {n_p} acts; one per act, same n)',
+                kpop_mean=np.median(ck_), indie_mean=np.median(ci_p), kpop_minus_indie=np.median(ck_ - ci_p),
+                ci_low_act_boot=np.percentile(ck_ - ci_p, 2.5), ci_high_act_boot=np.percentile(ck_ - ci_p, 97.5), n_kpop=n_p, n_indie=n_p),
+           dict(test=f'visual coherence, K-pop vs ALL indie (same n = {n_p}, for comparison)',
+                kpop_mean=np.median(ck_), indie_mean=np.median(ci_a), kpop_minus_indie=np.median(ck_ - ci_a),
+                ci_low_act_boot=np.percentile(ck_ - ci_a, 2.5), ci_high_act_boot=np.percentile(ck_ - ci_a, 97.5), n_kpop=n_p, n_indie=n_p)]
+    if 'chorus_belonging' in C:
+        C['indie_has_performer'] = [norm(x) in with_perf if c == 'indie' else np.nan for c, x in zip(C.corpus, C.file_name)]
+except FileNotFoundError:
+    print('indie_composition_filled.xlsx not in tables: performer check skipped')
 R['summary'] = pd.DataFrame(S1)
 with pd.ExcelWriter(OUT / 'tables' / 'parts_kpop_indie.xlsx', engine='xlsxwriter') as xw:
     for k_, v_ in R.items(): v_.to_excel(xw, sheet_name=k_[:31], index=False)
