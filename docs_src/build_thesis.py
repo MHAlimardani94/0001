@@ -28,10 +28,8 @@ LATIN = re.compile(r'[A-Za-z]')
 PERSIAN = re.compile(r'[؀-ۿ]')
 LINE = Pt(28.35)  # 1 cm
 
-TITLE_FA = ('آزمون تجربی یک بازسازی محدود از استانداردسازی در نقد صنعت فرهنگ آدورنو: '
-            'استانداردسازی بصری و همگرایی نگاه در موزیک‌ویدئوهای کی‌پاپ')
-TITLE_EN = ('An Empirical Test of a Limited Reconstruction of Standardization in Adorno\'s Critique of the '
-            'Culture Industry: Visual Standardization and Gaze Convergence in K-pop Music Videos')
+TITLE_FA = 'تحلیل محاسباتی‌شناختی گرایش نوجوانان ایرانی به موسیقی کی‌پاپ'
+TITLE_EN = "Computational-Cognitive Analysis of Iranian Teenagers' Tendency toward K-pop Music"
 CHAPTERS = ['ch1_new.txt', 'ch2_new.txt', 'ch3_new.txt', 'ch4_new.txt', 'ch5_new.txt', 'ch6_new.txt']
 
 
@@ -392,7 +390,8 @@ def title_page_fa(doc):
     centred(doc, 'دانشکده ........', bold=True, after=24)
     centred(doc, 'رساله برای دریافت درجه دکتری تخصصی PhD')
     centred(doc, 'رشته جامعه‌شناسی، گرایش ........', after=24)
-    centred(doc, TITLE_FA, cs=18, lat=14, bold=True, after=24)
+    centred(doc, TITLE_FA, cs=18, lat=14, bold=True, after=8)
+    centred(doc, 'تاریخ تصویب: ۱۴۰۲/۰۳/۰۸', after=24)
     centred(doc, 'نگارنده'); centred(doc, '........', after=12)
     centred(doc, 'استاد (اساتید) راهنما'); centred(doc, '........'); centred(doc, '........', after=12)
     centred(doc, 'استاد (اساتید) مشاور'); centred(doc, '........'); centred(doc, '........', after=24)
@@ -467,7 +466,8 @@ def english_title(doc):
     c('[University of Tehran logo]', after=6)
     c('University of Tehran'); c('College of ........'); c('Faculty of ........', after=28)
     c('A Thesis Submitted for the Degree of Doctor of Philosophy in Sociology (........)', after=28)
-    c(TITLE_EN, size=14, bold=True, after=28)
+    c(TITLE_EN, size=14, bold=True, after=8)
+    c('Proposal approved: 29 May 2023', after=28)
     c('by'); c('........', after=16)
     c('Supervisor(s)'); c('........'); c('........', after=16)
     c('Advisor(s)'); c('........'); c('........', after=28)
