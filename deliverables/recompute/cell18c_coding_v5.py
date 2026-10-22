@@ -1,6 +1,9 @@
 # 18c) CODING v5: four coders, all 30 videos, revised manual (v5). Reliability of every code + V1 (three versions).
-#      Run right AFTER cell 18 (needs blind, T, l2n, balanced, zs, krippendorff). Put coding_v5_coder1..4.xlsx in OUT/tables.
+#      Self-contained: run after cell 9L (or 9). Cell 18 is NOT needed. Put coding_v5_coder1..4.xlsx in OUT/tables.
 #      Afterwards V holds the four-coder means, so cells 24 and 25 run on the v5 data. Writes tables/coding_v5_results.xlsx.
+%pip install -q krippendorff
+import krippendorff, unicodedata
+from scipy.stats import spearmanr
 EL = ['el_group_dance_chorus', 'el_chorus_same_choreo', 'el_signature_move', 'el_dance_break', 'el_formation_pose',
       'el_solo_closeups', 'el_many_outfits', 'el_narrative_insert', 'el_title_card']
 SH = ['share_sync_dance', 'share_camera_address', 'share_built_set']
@@ -22,6 +25,12 @@ REL5 = pd.DataFrame([dict(code=c, level=LEVEL[c], alpha_four_coders=ka(c), all_c
                           prevalence_or_mean=float(pd.concat([C5[k][c] for k in C5]).mean())) for c in LEVEL])
 REL5['ok_.67'] = REL5.alpha_four_coders >= .67; display(REL5.round(3))
 
+# code_id -> file_name from the 'videos' sheet of the coding files, matched robustly to the analysed file names
+_nk = lambda x: re.sub(r'[^0-9a-z\uac00-\ud7a3]+', '', unicodedata.normalize('NFC', str(x)).lower())
+_tmap = {_nk(x): x for x in T.file_name}
+blind = pd.read_excel(OUT / 'tables' / 'coding_v5_coder1.xlsx', sheet_name='videos')[['code_id', 'file_name']]
+blind['file_name'] = [_tmap.get(_nk(x), x) for x in blind.file_name]
+print('coded videos matched to the index:', int(blind.file_name.isin(T.file_name).sum()), 'of', len(blind))
 allc = pd.concat([C5[k].reset_index() for k in C5])
 V = allc.groupby('code_id')[EL + SH + ['typicality_1to5', 'sexualized_framing']].mean().reset_index()
 V = V.merge(blind, on='code_id').merge(T[['file_name', 'gender', 'index_balanced_z']], on='file_name')
