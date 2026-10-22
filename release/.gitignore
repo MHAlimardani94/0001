@@ -1,0 +1,47 @@
+# ---- data, media and outputs are never committed ----
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.wav
+*.npz
+*.npy
+*.onnx
+*.json
+*.csv
+*.jpg
+*.png
+*.txt
+!requirements.txt
+
+# spreadsheets: only blank templates may be committed
+*.xlsx
+*.xls
+!templates/*.xlsx
+
+# keys linking blind clip names to levels, participant and contact data
+*key*.xlsx
+clip_key*
+rate_key*
+**/gaze/
+**/manual/
+**/web_clips/
+**/per_video/
+**/eyetracking_clips/
+**/heatmap_videos/
+**/tables/
+**/figures/
+**/smoke_test/
+analysis_*/
+expert_review/
+kpop Corpus/
+Kindie Corp/
+kindie_30/
+new_videos/
+
+# python / jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
