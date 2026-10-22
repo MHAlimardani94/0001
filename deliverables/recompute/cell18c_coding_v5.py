@@ -2,7 +2,7 @@
 #      Self-contained: run after cell 9L (or 9). Cell 18 is NOT needed. Put coding_v5_coder1..4.xlsx in OUT/tables.
 #      Afterwards V holds the four-coder means, so cells 24 and 25 run on the v5 data. Writes tables/coding_v5_results.xlsx.
 %pip install -q krippendorff
-import krippendorff, unicodedata
+import krippendorff, unicodedata, re
 from scipy.stats import spearmanr
 EL = ['el_group_dance_chorus', 'el_chorus_same_choreo', 'el_signature_move', 'el_dance_break', 'el_formation_pose',
       'el_solo_closeups', 'el_many_outfits', 'el_narrative_insert', 'el_title_card']

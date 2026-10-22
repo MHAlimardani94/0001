@@ -2,7 +2,7 @@
 #     Run after cells 1-4. Loads the saved K-pop and indie embeddings and rebuilds the index exactly as cell 9 does
 #     (same functions, same order). No figures, no bootstraps, no MIR.
 from scipy.stats import spearmanr, mannwhitneyu
-import unicodedata
+import unicodedata, re, json
 
 def load_corpus(corpus):
     rows = {}
