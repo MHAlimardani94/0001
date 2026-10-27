@@ -6,11 +6,11 @@ lang: en
 
 # Chapter 7. Utopia on the Horizon: Waiting, the Promised One, and the Duty of the Present
 
-The six preceding chapters followed a path that began with diagnosis and ended with a prescription. Poverty is a death with many faces; its origins lie above all in social and governmental structures; its eradication is a duty of justice, not a voluntary act of beneficence; and this duty is distributed across a network of responsibilities that runs from the state to the neighbor. Every prescription, however, has a horizon. Where does the network of responsibility lead? If the society without poverty is a criterion, what future is it the criterion of?
+The first six chapters moved from diagnosis to prescription. Poverty is a death with many faces; its origins lie above all in social and political structures; ending it is a duty of justice, not an optional kindness; and the duty is spread across a network that runs from the state to the neighbor. But a prescription without a horizon is only a list. Where does the network lead? If the society without poverty is a criterion, of what future is it the measure?
 
-Shiʿi thought has long had an answer to this question: the future belongs to justice, and this future will be realized with the appearance of Imam al-Mahdi, the last Imam from the Prophet’s family. Yet this very answer raises a new question. If a promised figure is to bring universal justice, what is the duty of the present? Does belief in a savior lighten social responsibility and invite the believer to sit and wait? Or does it, on the contrary, make that responsibility heavier?
+Shiʿi thought has long had an answer: the future belongs to justice, and it will arrive with the appearance of Imam al-Mahdi, the last Imam of the Prophet’s family. The answer, however, raises a question of its own. If a promised figure is to bring universal justice, what is the duty of the present? Does belief in a savior lighten social responsibility and invite the believer to sit and wait? Or does it, on the contrary, make that responsibility heavier?
 
-Hakimi’s answer is clear, and he compressed it into a single sentence: “Waiting is a call to refuse, not to accept” (Hakimi 1382 SH, 262). This chapter shows what that sentence means in his thought, what world it depicts, and how it gives the network of responsibility traced in Chapter 6 a historical horizon. Besides *al-Hayat*, the chapter’s main source is Hakimi’s book *Khurshid-e Maghrib* (The Sun in the West),[^g-khurshid-e-maghrib] which he subtitled “Occultation, Waiting, Duty.” The three words of that subtitle are themselves the map of his argument.
+Hakimi compressed his answer into a single sentence: “Waiting is a call to refuse, not to accept” (Hakimi 1382 SH, 262). This chapter unpacks the sentence: what it means in his thought, what world it imagines, and how it gives the network of Chapter 6 a historical horizon. Besides *al-Hayat*, the chapter’s main source is Hakimi’s book *Khurshid-e Maghrib* (The Sun in the West),[^g-khurshid-e-maghrib] which he subtitled “Occultation, Waiting, Duty.” The three words of that subtitle are themselves the map of his argument.
 
 [^g-khurshid-e-maghrib]: *Khurshid-e Maghrib* (The Sun in the West) is Hakimi’s book on the twelfth Imam, subtitled *Ghaybat, entezar, taklif* (Occultation, Waiting, Duty). The title alludes to a tradition that the sun will rise from the west among the signs of the end of time. This chapter uses the twenty-fifth printing (Qom: Dalil-e Ma, autumn 1382 SH).
 
@@ -28,13 +28,13 @@ It is precisely these two doctrines that make the question of this chapter acute
 
 ### Utopia and Waiting
 
-Political thought, from Plato’s *Republic* and al-Farabi’s *Virtuous City*[^g-farabi] to Thomas More’s *Utopia*, has always pictured the ideal society. Utopias, however, have served two different functions. Some have been consoling: a picture of a better world so distant from the real one that it arouses nothing but longing. Others have been mobilizing: a picture that criticizes the existing order and shows the way to transform it.
+Political thought, from Plato’s *Republic* and al-Farabi’s *Virtuous City*[^g-farabi] to Thomas More’s *Utopia*, has always pictured the ideal society. Utopias, however, have done two different kinds of work. Some console: they picture a better world so remote from the real one that it arouses only longing. Others mobilize: they turn the picture against the existing order and point toward its transformation. Ernst Bloch drew the same line between “abstract” utopias of wishful compensation and “concrete” utopias that grasp the real possibilities latent in the present, and Michael Löwy has shown how messianic hope, in Jewish and other traditions, could become a source of political critique (Bloch 1986; Löwy 1992).
 
 [^g-farabi]: Abu Nasr al-Farabi (d. 339/950), the philosopher whose *Mabadiʾ araʾ ahl al-madina al-fadila* (The Principles of the Views of the Inhabitants of the Virtuous City) is the classic Islamic treatment of the ideal political community. Hakimi cites him elsewhere in *Khurshid-e Maghrib* on following the teachings of the earlier Imams during the Imam’s absence.
 
-Shiʿi messianism can take on either function, and both readings have been present in the history of Shiʿism. In the first, which may be called “passive waiting,” the believer remains expectant and leaves the reform of the world entirely to the hidden Imam; since complete justice is impossible without him, striving for justice before his coming is futile or even improper. In the second, “active waiting,” expectation of future justice is exactly what drives the believer to strive for justice in the present.
+Shiʿi messianism can do either kind of work, and both readings run through its history. Scholars of Shiʿism have traced how the doctrine of the Hidden Imam sustained, at different times, both political quietism and revolutionary activism (Sachedina 1981; Arjomand 1984). In the first, which may be called “passive waiting,” the believer remains expectant and leaves the reform of the world entirely to the hidden Imam; since complete justice is impossible without him, striving for justice before his coming is futile or even improper. In the second, “active waiting,” expectation of future justice is exactly what drives the believer to strive for justice in the present.
 
-Hakimi stands squarely with the second reading, and he presses the point so hard that he gives the first a name of its own: “anti-waiting.” Whoever makes peace with oppression in the name of waiting is, in his words, not one who waits but “the opposite of one who waits” (Hakimi 1382 SH, 288).
+Hakimi stands squarely with the second reading. He presses the point so hard that he gives the first a name of its own: “anti-waiting.” Whoever makes peace with oppression in the name of waiting is, in his words, not one who waits but “the opposite of one who waits” (Hakimi 1382 SH, 288).
 
 ## The Promised World: Utopia in the Hadiths
 
@@ -146,7 +146,7 @@ In a section entitled “Mutual aid and cooperation,” Hakimi takes a report fr
 
 Hakimi concludes from this report that the Imam’s general instruction is “the criterion for the various cultural, political and organizational conduct of the Shiʿa in the age of waiting,” and that among these forms of conduct is cooperation and mutual help: “The capable must reach out to the incapable. The rich must attend to the needy. They must lift sorrow from the hearts of the sorrowful and free the needy from need… These things are among the primary duties of the waiting Shiʿa” (Hakimi 1382 SH, 306).
 
-This last sentence is the bridge that joins this chapter to the six before it. Freeing the needy from need, which the earlier chapters called a duty of justice, is here the “primary duty” of the one who waits. Waiting, in this sense, is the network of responsibility itself, with a horizon that gives it direction.
+The sentence joins this chapter to the six before it. Freeing the needy from need, which the earlier chapters called a duty of justice, is here the “primary duty” of the one who waits. Waiting, in this sense, is the network of responsibility itself, with a horizon that gives it direction.
 
 ### Simple Living: Coming Level with the Deprived
 
@@ -198,7 +198,7 @@ The world that the one who waits looks toward is a world in which brotherhood re
 
 Two constraints keep this utopia away from the familiar dangers of messianism: building the final utopia belongs to the Imam alone, and no one may appropriate power in its name; and what is obligatory for the one who waits is justice and mutual aid to the extent of today’s capacity. Utopia, in this reading, is not a refuge for fleeing the present; it is a criterion for judging it.
 
-With this, the argument of the book is complete. Poverty is death; structures of oppression produce it; its eradication is a duty; this duty is distributed across a network of responsibilities; and this network, in Shiʿi thought, faces a horizon in which the society without poverty is no longer a distant ideal but the description of the promised world. The Conclusion draws these threads together.
+The argument of the book is now complete. Poverty is death; structures of oppression produce it; its eradication is a duty; this duty is distributed across a network of responsibilities; and this network, in Shiʿi thought, faces a horizon in which the society without poverty is no longer a distant ideal but the description of the promised world. The Conclusion draws these threads together.
 
 ## Chapter Summary
 
@@ -210,15 +210,6 @@ With this, the argument of the book is complete. Poverty is death; structures of
 * The “primary duties of the waiting Shiʿa,” in Hakimi’s words, are helping the weak and freeing the needy from need; and he sharply criticizes believers in the appearance who take no step to free the masses from “the sultans of the markets.”
 * The messianic horizon gives the network of responsibility a direction, sets a criterion for judging it, and creates hope against despair.
 
-## Questions for Reflection
-
-1. Hakimi draws a line between “waiting” and “anti-waiting.” Compare this line with the concept of utopia in political thought: can every utopia be both consoling and mobilizing? What determines which function prevails?
-
-2. Hakimi holds that founding the worldwide state “belongs to the age of the Greatest Friend of God,” while insisting on the duty to establish *qist* during the occultation. Where does the line between the two lie? Is this line sufficient to prevent the political misuse of messianism?
-
-3. Compare the three traits the report assigns to the Mahdi (severity toward officials, generosity with wealth, mercy to the destitute) with the duties of government in Chapter 6. If these three were taken as criteria for judging a present-day government, what indicators could be proposed for measuring each?
-
-4. Hakimi says that if the waiting society is as it ought to be, waiting is itself “equivalent to deliverance.” Weigh this claim against the idea of “the society without poverty as a criterion” in the Introduction. Can utopia be regarded as present in history gradually, to the extent that *qist* is established?
 
 [^f7-1]: *Al-Ikhtisas*, Shaykh al-Mufid, p. 24; *Wasaʾil al-Shiʿa*, chapters on commerce; *Bihar al-Anwar*, vol. 10; as cited by Hakimi in *Khurshid-e Maghrib*.
 

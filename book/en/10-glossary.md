@@ -58,12 +58,9 @@ This glossary gives the book’s key concepts in alphabetical order, in the sens
 
 ***tafaqquh*** (deep, integrated understanding of religion). Hakimi distinguishes it from “technical jurisprudence” and calls for the economic and social teachings of the hadiths, which are usually classed as “ethical,” to be brought into jurisprudence. (Chapter 3)
 
-***takaful*** (mutual social responsibility). The solidarity and shared responsibility of the members of a society. Imam Musa al-Sadr regarded justice and *takaful* as “two sides of one coin.” (Chapter 5)
+***takaful*** (mutual social responsibility). The solidarity and shared responsibility of the members of a society. Musa al-Sadr regarded justice and *takaful* as “two sides of one coin.” (Chapter 5)
 
 ***takathur*** (accumulation). The drive for more; having much and wanting more. Hakimi regards it as the opposite of *qawam*, and “accumulative wealth” as a condition that must be stopped immediately. In his view, accumulative wealth “has no property-value” (*maliyya*). (Chapter 4)
 
 ***zakat al-batin*** (inner zakat). As opposed to “outward zakat” (the fixed share prescribed by the sharia): not keeping back anything that a brother needs more. Its limit is the other person’s need, not the minimum taxable threshold (*nisab*) of wealth. (Chapters 2 and 5)
 
----
-
-The bibliography of this book will be compiled manually by the researcher, based on the placeholders inserted in the text and with reference to the original sources of the thesis.
