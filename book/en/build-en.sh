@@ -55,7 +55,7 @@ strip() { awk 'NR==1 && /^---$/ {y=1; next} y && /^---$/ {y=0; next} !y' "$1"; }
 printf -- '---\nlang: en\n---\n\n' > "$out"
 strip 00-front.md >> "$out"
 printf '\n\n%s\n\n%s\n\n' "$pb" "$toc" >> "$out"
-for f in 01-introduction.md 02-chapter-1.md 03-chapter-2.md 04-chapter-3.md 05-chapter-4.md 06-chapter-5.md 07-chapter-6.md 08-conclusion.md 09-appendices.md 10-glossary.md; do
+for f in 01-introduction.md 02-chapter-1.md 03-chapter-2.md 04-chapter-3.md 05-chapter-4.md 06-chapter-5.md 07-chapter-6.md 07b-chapter-7.md 08-conclusion.md 09-appendices.md 10-glossary.md; do
   check "$f"
   printf '\n\n%s\n\n' "$pb" >> "$out"; strip "$f" >> "$out"
 done

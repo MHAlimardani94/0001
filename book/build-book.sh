@@ -15,7 +15,7 @@ strip() { awk 'NR==1 && /^---$/ {y=1; next} y && /^---$/ {y=0; next} !y' "$1"; }
 printf -- '---\nlang: fa\n---\n\n' > "$out"
 strip 00-sarafsar.md >> "$out"
 printf '\n\n%s\n\n%s\n\n' "$pb" "$toc" >> "$out"
-for f in 01-moghaddame.md 02-fasl-1.md 03-fasl-2.md 04-fasl-3.md 05-fasl-4.md 06-fasl-5.md 07-fasl-6.md 08-natije.md 09-peyvast.md 10-vazhename.md; do
+for f in 01-moghaddame.md 02-fasl-1.md 03-fasl-2.md 04-fasl-3.md 05-fasl-4.md 06-fasl-5.md 07-fasl-6.md 07b-fasl-7.md 08-natije.md 09-peyvast.md 10-vazhename.md; do
   printf '\n\n%s\n\n' "$pb" >> "$out"
   strip "$f" >> "$out"
 done

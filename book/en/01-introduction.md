@@ -126,7 +126,7 @@ Two conventions for reading this book need stating. First, much of what appears 
 
 ## A Map of the Book
 
-The book has three parts, and their order is the order of an argument: first we must know what the illness is, then why its cure is obligatory, and then on whom the cure falls.
+The book has four parts, and their order is the order of an argument: first we must know what the illness is, then why its cure is obligatory, then on whom the cure falls, and finally toward what horizon the cure is directed.
 
 **Part I, Diagnosis**, deals with what poverty is and what it does to human beings and to society. Chapter 1 (The Greater Death) starts from Imam ʿAli’s expression “Poverty is the greater death” and shows that, in Hakimi’s view, poverty produces six kinds of isolation (familial, social, political, religious, intellectual and cultural, and legal) and five kinds of death: the death of personality, of the body, of talent, of virtue and of faith. Chapter 2 (Where Poverty Comes From) classifies the sources of poverty in three layers, individual, social and governmental, and shows why zakat[^g-zakat] alone cannot overcome many forms of poverty.
 
@@ -141,6 +141,8 @@ The book has three parts, and their order is the order of an argument: first we 
 [^g-hurmat-al-mal]: The inviolability of property (Arabic *hurmat al-mal*): the juristic principle that a person’s property is protected and may not be taken or used without the owner’s consent. Chapter 4 shows that Hakimi treats it as a limited principle whose rationale is the prevention of poverty.
 
 **Part III, The Prescription**, turns to the distribution of responsibilities. Chapter 5 (Brotherhood as an Economic Institution) shows that, in Hakimi’s view, religious brotherhood that does not reach as far as livelihood is no more than a slogan, and reads *muwasat*, equality (*musawat*)[^g-musawat] and *qist* as three steps of a single logic. Chapter 6 (The Network of Responsibility) sets out the duty of each group in turn, from the three branches of government to religious scholars, preachers, the educational system, bazaar merchants, academics, the media and neighbors.
+
+**Part IV, The Horizon**, has a single chapter. Chapter 7 (Utopia on the Horizon) shows that Shiʿi messianism, in Hakimi’s reading, does not lighten social responsibility but makes it heavier: waiting is “a call to refuse,” the age of occultation is a sensitive age of duty, and the promised world is one in which no one needs zakat. Besides *al-Hayat*, this chapter draws on Hakimi’s book *Khurshid-e Maghrib*.
 
 [^g-musawat]: Equality (Arabic *musawat*): in Islamic ethics, treating others as one’s equals in sharing the goods of life. In this book it denotes equality in the enjoyment of blessings despite differences in merit, which Hakimi grounds in twenty-two principles (see Chapter 5).
 

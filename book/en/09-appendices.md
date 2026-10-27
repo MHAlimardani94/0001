@@ -32,7 +32,7 @@ The principal method of the research is qualitative content analysis: the close 
 
 **Unit of analysis.** The unit of analysis is each verse or hadith, together with the heading under which the compilers of *al-Hayat* placed it and the commentary they added to it. As stated in the Introduction, these headings and commentaries are part of the data, because the compiler’s thought becomes visible in them.
 
-**Coding categories.** The main categories of analysis were derived from the research questions: the definition and consequences of poverty, the origins of poverty, the relation between divine decree and provision, the boundaries of wealth, economic brotherhood, and the distribution of responsibility. The structure of the book’s six chapters reflects these categories.
+**Coding categories.** The main categories of analysis were derived from the research questions: the definition and consequences of poverty, the origins of poverty, the relation between divine decree and provision, the boundaries of wealth, economic brotherhood, and the distribution of responsibility. The structure of the book’s first six chapters reflects these categories. Chapter 7, on waiting and messianism, was added in the course of revising the book and draws on Hakimi’s *Khurshid-e Maghrib* in addition to *al-Hayat*.
 
 ### 6. Note-Taking
 
@@ -164,6 +164,8 @@ This book draws on four volumes of the collection:
 ### Citation Conventions
 
 In-text references to *al-Hayat* take the form (Hakimi 1395 SH, 4:615): author, year, volume and page, with the year given in the Iranian solar calendar (SH) and not converted. These references carry the same information as those in the research on which this book is based. The year of the references in that research is 1395 [Insert Reference: the exact year of the printing of the *al-Hayat* translation used; the in-text references give 1395, but the bibliography of the underlying research records 1391].
+
+References in Chapter 7 to *Khurshid-e Maghrib: Ghaybat, entezar, taklif* take the form (Hakimi 1382 SH, page). The copy used is the twenty-fifth printing (Qom: Dalil-e Ma, autumn 1382 SH). Where Hakimi cites a report from the hadith collections in that book, the original source is given in a footnote as he gives it.
 
 One reference is to “Hakimi 1389 SH,” which concerns a work other than the translation of *al-Hayat* [Insert Reference: full details of Hakimi’s 1389 SH work].
 

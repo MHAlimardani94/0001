@@ -8,6 +8,10 @@ This glossary gives the book’s key concepts in alphabetical order, in the sens
 
 ***ahkam wilaʾiyya*** (governmental ordinances; Persian also *ahkam-e hokumati*). Rulings that the Islamic ruler issues on the basis of the interests of society. Hakimi holds that abundant wealth can be scaled back through these rulings when its owner refuses to spend it in the way of God (*infaq*) and society is in need. (Chapter 4)
 
+***faraj*** (deliverance). Relief; in this book, the establishment of universal justice with the appearance of Imam al-Mahdi. The reports call waiting for the deliverance “the most excellent of deeds” and itself a part of the deliverance. (Chapter 7)
+
+***ghayba*** (occultation). The hiddenness of the twelfth Imam. During the Lesser Occultation he remained in contact with his followers through four special deputies; the Greater Occultation followed and continues until his appearance. (Chapter 7)
+
 ***ghena-ye kafafi*** (sufficient wealth). Wealth sufficient for a dignified and fitting life, which makes its owner independent of others and enables them to feed others, spend in the way of God, contribute to public facilities, perform the hajj, raise their children and help their relatives. It is legitimate and praiseworthy. (Chapter 4)
 
 ***ghena-ye takathori*** (accumulative wealth). Having much and wanting more. It must be stopped immediately. (Chapter 4)
@@ -21,6 +25,8 @@ This glossary gives the book’s key concepts in alphabetical order, in the sens
 ***ihsan*** (beneficence). Something that goes beyond justice: to “give others their due and not demand one’s own,” to do good without expecting a reward. One of the principles of equality (*musawat*). (Chapter 5)
 
 ***infaq*** (spending in the way of God). Giving one’s wealth in the way of God. *Infaq* applies to wealth beyond one’s needs, and in this respect it differs from *muwasat*, which comes from one’s share of sufficiency. Hakimi also uses *infaq* in a broad sense: restoring the rights of the deprived and raising their standard of living. (Chapters 4 and 5)
+
+***intizar*** (waiting). Expectation of the appearance of Imam al-Mahdi and the establishment of universal justice. Hakimi calls it “a call to refuse” oppression and “the sensitive age of being present to duty,” and he calls whoever makes peace with oppression in the name of waiting “anti-waiting.” (Chapter 7)
 
 ***inziwaʾ*** (isolation). The poor person’s being cut off from others. Hakimi lists six kinds of isolation: familial and environmental, social, political, religious, intellectual and cultural, and legal; he regards political isolation as the most important of them. (Chapters 1 and 6)
 
@@ -41,6 +47,8 @@ This glossary gives the book’s key concepts in alphabetical order, in the sens
 ***musawat*** (equality). Equality in the enjoyment of blessings despite differences in merit. Hakimi identifies twenty-two principles as its roots, and its ultimate criterion is “parity in living.” (Chapter 5)
 
 ***muwasat*** (sharing one’s own sufficiency). Making another person a partner in one’s wealth out of one’s share of sufficiency, not out of surplus, so that both are in the same condition. The hadiths regard it as a condition of faith, a sign of the maturity of reason and a criterion of religious identity. (Chapter 5)
+
+***al-Qaʾim*** (the one who rises). One of the titles of Imam al-Mahdi. In Shiʿi practice people stand when it is heard, and Hakimi reads this custom as a sign of readiness to rise. (Chapter 7)
 
 ***qaʾim bi'l-qist*** (a society established upon *qist*). A society in which *qist* is upheld. Hakimi holds that the Islamic society is the society established upon *qist*, and that the society established upon *qist* is the society without poverty. (Introduction and Chapter 3)
 

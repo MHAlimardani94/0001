@@ -42,7 +42,7 @@ This book is written for graduate students in fields such as Muslim social scien
 
 ### How to Read This Book
 
-The book has three parts. Part I (Chapters 1 and 2) diagnoses poverty: what it does and where it comes from. Part II (Chapters 3 and 4) lays the foundations: why eliminating poverty is a duty, and what limits wealth has. Part III (Chapters 5 and 6) writes the prescription: how responsibilities are distributed.
+The book has four parts. Part I (Chapters 1 and 2) diagnoses poverty: what it does and where it comes from. Part II (Chapters 3 and 4) lays the foundations: why eliminating poverty is a duty, and what limits wealth has. Part III (Chapters 5 and 6) writes the prescription: how responsibilities are distributed. And Part IV (Chapter 7) shows the horizon: what direction Shiʿi messianism and the doctrine of waiting give to these responsibilities.
 
 A reader with little time can read the Introduction, Chapter 6 and the Conclusion. But the book’s argument begins with the diagnosis, and many of the judgments in the final chapters remain incomplete without the premises laid down in the opening chapters.
 
