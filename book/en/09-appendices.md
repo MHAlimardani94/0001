@@ -165,7 +165,7 @@ This book draws on four volumes of the collection:
 
 In-text references to *al-Hayat* take the form (Hakimi 1395 SH, 4:615): author, year, volume and page, with the year given in the Iranian solar calendar (SH) and not converted. These references carry the same information as those in the research on which this book is based. The year of the references in that research is 1395 [Insert Reference: the exact year of the printing of the *al-Hayat* translation used; the in-text references give 1395, but the bibliography of the underlying research records 1391].
 
-A few references are to “Hakimi 1387 SH” and “Hakimi 1389 SH,” which concern works other than the translation of *al-Hayat* [Insert Reference: full details of Hakimi’s works dated 1387 and 1389].
+One reference is to “Hakimi 1389 SH,” which concerns a work other than the translation of *al-Hayat* [Insert Reference: full details of Hakimi’s 1389 SH work].
 
 Quranic verses are cited by sura number and verse number, in the form (Q 35:15).
 
