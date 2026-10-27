@@ -26,7 +26,7 @@ More important than the existence of this list, however, is the logic that produ
 
 ## The Book’s Argument at a Glance
 
-If the book’s six chapters are reduced to a single chain, the chain runs as follows.
+If the book’s first six chapters are reduced to a single chain, the chain runs as follows; and Chapter 7 showed the horizon this chain faces: a promised world in which no one needs zakat, and a waiting that creates duty rather than inertia.
 
 Poverty is the greater death: it isolates a person in the family, in society, in politics, in religion, in culture and in law, and it kills their character, body, talents, virtue and faith (Chapter 1). This death arises more from the oppression of the rich and the misguided policies of rulers than from the idleness of the poor: “No poor person goes hungry except through what a rich person withholds” (Chapter 2). Nor is it divine decree, since the blessings were created for all and the poor are partners of the rich (Chapter 3). Wealth has boundaries: between poverty and accumulation lies the domain of legitimate wealth, and the inviolability of property exists to repel poverty, not to guard accumulation (Chapter 4). Religious brotherhood that does not reach as far as livelihood is a slogan; it leads from *muwasat* to equality, and from equality to *qist* (Chapter 5). And *qist* is a collective task, responsibility for which is distributed across a network that runs from the government to the neighbor, and on to the poor themselves (Chapter 6).
 
