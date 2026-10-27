@@ -194,7 +194,7 @@ The key points of this chapter are as follows:
 [^f3-12]: *al-Kafi*, vol. 3, p. 497.
 [^f3-13]: *Usul al-Kafi*, vol. 2, p. 668.
 [^f3-14]: *Qurb al-Isnad*, 51. *Qurb al-Isnad* is a collection of hadiths with short chains of transmission compiled by ʿAbd Allah ibn Jaʿfar al-Himyari (ninth century).
-[^f3-15]: *Amali*, vol. 1, p. 309. *Amali* (“Dictations”) is the title of several Shiʿi hadith collections dictated in teaching sessions, among them those of al-Shaykh al-Saduq and al-Shaykh al-Tusi.
+[^f3-15]: *al-Amali*, Shaykh al-Tusi, vol. 1, p. 309. Shaykh al-Tusi (d. 460/1067) was one of the founding authorities of Imami Shiʿi hadith and jurisprudence; his *al-Amali* records hadiths he dictated in teaching sessions.
 [^f3-16]: *Safinat al-Bihar*, vol. 2, p. 327.
 [^f3-17]: *Tuhaf al-ʿUqul*, 140.
 [^f3-18]: *Usul al-Kafi*, vol. 2, p. 373.

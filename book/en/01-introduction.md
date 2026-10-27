@@ -153,7 +153,7 @@ This book has also been written to be read in the classroom. Each chapter opens 
 A reader whose first interest is the question of responsibilities can begin with Part III and return to the earlier parts for the foundations. But the book’s argument begins with diagnosis, and the next chapter opens with the question with which every treatment begins: what does poverty do to human beings?
 
 [^nan]: *al-Kafi*, vol. 5, p. 73, and vol. 6, p. 287. *al-Kafi*, compiled by Muhammad ibn Yaʿqub al-Kulayni (d. 329/941), is the most authoritative of the four canonical Shiʿi hadith collections; its first part, on doctrine, faith and ethics, is known as *Usul al-Kafi*.
-[^kofr]: *al-Kafi*, vol. 3, p. 417.
+[^kofr]: *al-Khisal*, vol. 1, p. 12 (from the Prophet, as transmitted by Imam al-Sadiq); *al-Amali* of Shaykh al-Saduq, p. 262 (from Imam al-Sadiq).
 [^adl]: *Usul al-Kafi*, vol. 1, p. 524.
 [^jaa]: *Nahj al-Balagha*, 1242; ʿAbduh ed., vol. 3, p. 231. *Nahj al-Balagha* (“The Path of Eloquence”) is the collection of sermons, letters and sayings attributed to Imam ʿAli, compiled by al-Sharif al-Radi (d. 406/1015). “ʿAbduh ed.” refers to the edition annotated by the Egyptian scholar and reformer Muhammad ʿAbduh (1849–1905).
 [^zonub]: *Wasaʾil al-Shiʿa*, vol. 6, p. 4. *Wasaʾil al-Shiʿa*, compiled by Muhammad ibn al-Hasan al-Hurr al-ʿAmili (d. 1104/1693), is a large collection of Shiʿi hadiths on legal matters, arranged according to the chapters of jurisprudence; it is cited in this book as *Wasaʾil*.

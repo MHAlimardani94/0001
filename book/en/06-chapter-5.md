@@ -216,7 +216,7 @@ Finally, there is **parity in living**, perhaps the boldest principle on this li
 
 In Hakimi’s logic, equality leads to *qist*. The Quran states the purpose of sending the prophets thus: “And We sent down with them the Book and the Balance so that people might uphold *qist*” (Q 57:25). The translation of this verse given in the thesis on which this book is based brings out a point: “so that people themselves may take charge of implementing *qist*.” The subject of *li-yaquma* (“so that [they] might uphold”) is the people. The Quran does not say that the prophets establish *qist*; it says that the prophets brought the Book and the Balance so that the people themselves would establish *qist*.
 
-And the Prophet, as narrated by Imam Musa al-Kazim, said: “Wretched is a people who do not stand up for God with *qist*. Wretched is a people who kill those who command *qist* among people.”[^f5-42] (Hakimi 1395 SH, 5:241)
+And the Prophet, as narrated by Imam Musa al-Kazim, said: “Wretched is a people who do not stand up for God with *qist*. Wretched is a people who kill those who command *qist* among people.”[^f5-42] (Hakimi 1395 SH, 5:241–242)
 
 This report moves *qist* from the duty of the individual to the duty of a “people.” *Qist* is not something one person, even a ruler, accomplishes alone; it is something a society either does or fails to do. It is here that the discussion of this chapter reaches that of the next. If *qist* is a collective duty, how is that duty divided among the groups of society? Immediately after this report, Hakimi gives a list of the duties of social groups, which Chapter 6 takes up in detail.
 
@@ -286,7 +286,7 @@ The key points of this chapter are as follows:
 [^f5-27]: *Wasaʾil*, vol. 11, p. 81.
 [^f5-28]: *al-Manaqib*, vol. 2, pp. 110 and 111.
 [^f5-29]: *Sharh Nahj al-Balagha*, Ibn Abi al-Hadid, vol. 2, pp. 197 and 198; see also *al-Gharat*, vol. 1, pp. 52 and 53 (Muhaddith Urmawi ed.). *Al-Gharat* (The Raids), by the ninth-century historian Ibrahim ibn Muhammad al-Thaqafi, recounts the raids launched against Imam ʿAli’s territories during his rule.
-[^f5-30]: *Musnad*, vol. 3, p. 37; *Bihar al-Anwar*, vol. 51, pp. 81 and 92. A *musnad* is a hadith collection arranged by the Companion of the Prophet who transmitted each report.
+[^f5-30]: *Musnad* of Ahmad ibn Hanbal, vol. 3, p. 37; *Bihar al-Anwar*, vol. 51, pp. 81 and 92. Ahmad ibn Hanbal (d. 241/855), eponym of the Hanbali school of Sunni law, compiled one of the largest Sunni hadith collections, arranged by the Companion who transmitted each report.
 [^f5-31]: *Bihar al-Anwar*, vol. 52, p. 390.
 [^f5-32]: *al-Murajaʿat*, 192. *Al-Murajaʿat* is a twentieth-century work by the Lebanese Shiʿi scholar ʿAbd al-Husayn Sharaf al-Din, presented as an exchange of letters with a Sunni scholar of al-Azhar on the question of the imamate.
 [^f5-33]: *al-Kafi*, vol. 8, p. 32.

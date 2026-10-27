@@ -353,7 +353,7 @@ The key points of this chapter are as follows:
 [^f2-42]: *Nahj al-Balagha*, 360; ʿAbduh ed., vol. 2, p. 10.
 [^f2-43]: *Nahj al-Balagha*, 114; ʿAbduh ed., vol. 1, p. 80.
 [^f2-44]: *Nahj al-Balagha*, 956; ʿAbduh ed., vol. 3, pp. 73–74.
-[^f2-45]: *Manaqib*, vol. 2 [Insert Reference: the exact location of this report in *Manaqib*; the thesis records it as “Manaqib, verse 2,” which appears to be incorrect]. *Manaqib* (Virtues) is the short title used for several works recording the merits of the Prophet’s family; the title as given does not identify which of them is meant.
+[^f2-45]: *Manaqib*, vol. 2, p. 98. *Manaqib* (Virtues) is the short title used for several works recording the merits of the Prophet’s family; in *al-Hayat* it usually designates *Manaqib Al Abi Talib* by Ibn Shahrashub.
 [^f2-46]: *Nahj al-Balagha*, 996; ʿAbduh ed., vol. 3, pp. 95–96.
 [^f2-47]: *Nahj al-Balagha*, 1019; ʿAbduh ed., vol. 3, p. 112.
 [^f2-48]: *Nahj al-Balagha*, 884; ʿAbduh ed., vol. 3, p. 30.

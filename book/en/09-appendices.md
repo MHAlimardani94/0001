@@ -82,7 +82,7 @@ Hakimi’s list (Hakimi 1395 SH, 5:222). The “Category” column is this book�
 | 3 | Human dignity | Theological and anthropological |
 | 4 | Brotherhood in faith | Theological and anthropological |
 | 5 | The limits of human capacity to make use of blessings | Theological and anthropological |
-| 6 | Rejection of accumulation (the free economy) | Economic and legal |
+| 6 | Negation of accumulation (the free economy) | Economic and legal |
 | 7 | Being children of Islam | Theological and anthropological |
 | 8 | Rejection of seeking and granting privilege | Social and political |
 | 9 | Extending the means of livelihood to all | Economic and legal |

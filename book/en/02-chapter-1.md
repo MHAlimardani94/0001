@@ -241,12 +241,12 @@ The key points of this chapter are as follows:
 [^f1-5]: *Nahj al-Balagha*, 1089; ʿAbduh ed., vol. 3, p. 152.
 [^f1-6]: *Ghurar al-Hikam*, 33. *Ghurar al-Hikam wa Durar al-Kalim* is a collection of short sayings attributed to Imam ʿAli, compiled by ʿAbd al-Wahid al-Amidi.
 [^f1-7]: *Ghurar al-Hikam*, 12.
-[^f1-8]: *Bihar al-Anwar*, 47:72, from *Jamiʿ al-Akhbar*. *Bihar al-Anwar* (Seas of Lights), compiled by Muhammad-Baqir Majlisi (d. 1699), is the largest encyclopedic collection of Shiʿi hadith; *Jamiʿ al-Akhbar* is an earlier Shiʿi hadith collection of disputed authorship.
+[^f1-8]: *Bihar al-Anwar*, vol. 72, p. 47, from *Jamiʿ al-Akhbar*. *Bihar al-Anwar* (Seas of Lights), compiled by Muhammad-Baqir Majlisi (d. 1699), is the largest encyclopedic collection of Shiʿi hadith; *Jamiʿ al-Akhbar* is an earlier Shiʿi hadith collection of disputed authorship.
 [^f1-9]: *Daʿaʾim al-Islam*, 260 and 261. *Daʿaʾim al-Islam* (The Pillars of Islam) is a compendium of law and hadith by al-Qadi al-Nuʿman (d. 974), chief jurist of the Fatimid state.
 [^f1-10]: *Nahj al-Balagha*, 1089; ʿAbduh ed., vol. 3, p. 152.
 [^f1-11]: *Bihar*, vol. 72, p. 47.
 [^f1-12]: *Bihar*, vol. 72, p. 47.
-[^f1-13]: *Bihar al-Anwar*, 47:72, from *Jamiʿ al-Akhbar*.
+[^f1-13]: *Bihar al-Anwar*, vol. 72, p. 47, from *Jamiʿ al-Akhbar*.
 [^f1-14]: *Nahj al-Balagha*, 1092; ʿAbduh ed., vol. 3, p. 153. The edition with Shaykh Muhammad ʿAbduh’s commentary reads *ʿala ahad* (toward someone) instead of *ʿala qawm* (toward a people).
 [^f1-15]: *Ghurar al-Hikam*, 290.
 [^f1-16]: *Nahj al-Balagha*, 716; ʿAbduh ed., vol. 2, p. 245.
