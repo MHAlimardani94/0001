@@ -16,7 +16,7 @@ This chapter unfolds that image. Its question is simple: what does poverty do to
 
 Arabic distinguishes *faqr* from *faqd*, and the distinction is the key to this chapter. *Faqd* is not having something one does not need. *Faqr* is not having something one does need: being deprived of what is necessary to sustain one’s own life and the lives of one’s dependents. Hakimi pushes the definition one step further. People are poor, he holds, when the means their abilities need in order to flourish are missing or scarce. Poverty is then not only a shortage of bread. It is a shortage of whatever a human being needs in order to become what he or she is capable of being.
 
-Dictionaries and encyclopedias each capture part of this picture [Insert Reference: Mojibian, 1390 SH; the source from which the underlying research quotes these definitions, which is not listed in its bibliography]. Dehkhoda defines poverty as lacking the necessities of life.[^g-dehkhoda-moin-munjid] The Moʿin dictionary glosses it as want and need, and defines the poor person, in a mystical register, as one who is in need of the Real [*Haqq*, i.e., God] and carries the humiliation of asking to God’s threshold alone. The *Encyclopaedia Britannica* defines poverty as an insufficiency of goods and services relative to the standard of a given society at a given time; the *Encyclopedia Americana*, as an insufficiency of resources relative to human needs. *Larousse* defines the poor person as one with few resources, little property and little money, or whose production is insufficient. And *al-Munjid*, giving the root meaning of the word, offers a strange image: *faqr* is the pit dug in the ground to plant a sapling.
+Dictionaries and encyclopedias each capture part of this picture (Dehkhoda, *Loghatnameh*, s.v. “faqr”; Moʿin, *Farhang-e Farsi*, s.v. “faqr”; *Encyclopaedia Britannica* and *Encyclopedia Americana*, s.v. “poverty”; *Larousse*, s.v. “pauvre”; *al-Munjid*, s.v. “f-q-r”). Dehkhoda defines poverty as lacking the necessities of life.[^g-dehkhoda-moin-munjid] The Moʿin dictionary glosses it as want and need, and defines the poor person, in a mystical register, as one who is in need of the Real [*Haqq*, i.e., God] and carries the humiliation of asking to God’s threshold alone. The *Encyclopaedia Britannica* defines poverty as an insufficiency of goods and services relative to the standard of a given society at a given time; the *Encyclopedia Americana*, as an insufficiency of resources relative to human needs. *Larousse* defines the poor person as one with few resources, little property and little money, or whose production is insufficient. And *al-Munjid*, giving the root meaning of the word, offers a strange image: *faqr* is the pit dug in the ground to plant a sapling.
 
 [^g-dehkhoda-moin-munjid]: The *Loghatnameh* (Lexicon) of ʿAli-Akbar Dehkhoda (d. 1956) and the *Farhang-e Farsi* (Persian Dictionary) of Mohammad Moʿin (d. 1971) are the standard multivolume reference dictionaries of modern Persian. *Al-Munjid* is a widely used modern Arabic dictionary, first compiled by Louis Maʿluf in the early twentieth century.
 
@@ -40,7 +40,7 @@ The third is **natural poverty**, which arises from scarce or absent natural res
 
 The fourth is **poverty born of greed**. Greed is a form of spiritual poverty and among the worst of the vices. The greedy, rich or poor, find other people’s possessions more beautiful than they are and take no satisfaction in their own.
 
-The fifth is **poverty born of miserliness**: the condition of someone who has the means for a comfortable life but does not live with dignity, and will not spend even what those means would comfortably allow [Insert Reference: Katani Najafabadi, 1387 SH; the source from which the underlying research quotes this section, which is not listed in its bibliography].
+The fifth is **poverty born of miserliness**: the condition of someone who has the means for a comfortable life but does not live with dignity, and will not spend even what those means would comfortably allow.
 
 The point of the classification is not tidiness. The common error is to take the praise that religious texts bestow on essential poverty, the need of all things for God, or on contentment and detachment from the world, and transfer it to financial poverty, concluding that deprivation should be accepted. This book is about financial poverty and the poverty produced by social structures. As we shall see, Hakimi rejects that transfer explicitly.
 
@@ -64,13 +64,13 @@ Poverty separates people from those among whom they live. Hakimi traces the sepa
 
 ### 1. Familial and Environmental Isolation
 
-People whose bodies poverty has worn down and whose minds it has thrown into turmoil, and who have begun to wish for death, lose standing even within their own families. If they stay, nothing changes; if they leave, it is as though they had never been there. Imam ʿAli said: “Poverty in one’s homeland is exile” (Hakimi 1395 SH, 4:406). And of the poor: “The one with little is a stranger in his own town,”[^f1-5] and “The poor man is despised in his homeland.”[^f1-6]
+People whose bodies poverty has worn down and whose minds it has thrown into turmoil, and who have begun to wish for death, lose standing even within their own families. If they stay, nothing changes; if they leave, it is as though they had never been there. Imam ʿAli said: “Poverty in one’s homeland is exile” (Hakimi 1384 SH, 4:406). And of the poor: “The one with little is a stranger in his own town,”[^f1-5] and “The poor man is despised in his homeland.”[^f1-6]
 
 “Exile in one’s homeland” is an exact phrase. A stranger is someone who does not know a place, or whom the place does not know. The poor know the place where they were born. It is the place that has stopped recognizing them.
 
 ### 2. Social Isolation
 
-Poverty dissolves a person’s standing and social existence until society forgets that person exists. People look at the poor with contempt or, at best, with pity; the poor are belittled and live out their days in obscurity. Imam ʿAli said: “Poverty causes one to be forgotten.”[^f1-7] It drags a person into the shadows and removes him or her from the ranks of the living (Hakimi 1395 SH, 4:403). No fitting occupation or position comes their way, and they fail in most of what they attempt.
+Poverty dissolves a person’s standing and social existence until society forgets that person exists. People look at the poor with contempt or, at best, with pity; the poor are belittled and live out their days in obscurity. Imam ʿAli said: “Poverty causes one to be forgotten.”[^f1-7] It drags a person into the shadows and removes him or her from the ranks of the living (Hakimi 1384 SH, 4:403). No fitting occupation or position comes their way, and they fail in most of what they attempt.
 
 ### 3. Political Isolation
 
@@ -84,13 +84,13 @@ Few things damage religious life as much as poverty does. Hakimi divides the eco
 
 The first group, under the pressure of want, fall into doubt and a weakening of faith, and sometimes go as far as unbelief. They are easy prey for those who would lead people astray, which is why the Prophet and the Imams helped the deprived in person: to rescue them from the danger of losing their religion.
 
-The second group endure the suffering of poverty and keep their faith. Yet they too are set apart from the faithful, because they lack the strength and the means to perform their religious duties as they should be performed, and often even as they must be performed to be valid (Hakimi 1395 SH, 4:409). Someone without enough to eat, or whom poverty has made ill, cannot fast. Someone without means cannot take part in the great rites, such as the hajj,[^g-hajj] or in collective observances such as the Friday prayer and the festivals of ʿId al-Ghadir and ʿId al-Adha.[^g-friday-prayer-ghadir-adha]
+The second group endure the suffering of poverty and keep their faith. Yet they too are set apart from the faithful, because they lack the strength and the means to perform their religious duties as they should be performed, and often even as they must be performed to be valid (Hakimi 1384 SH, 4:409). Someone without enough to eat, or whom poverty has made ill, cannot fast. Someone without means cannot take part in the great rites, such as the hajj,[^g-hajj] or in collective observances such as the Friday prayer and the festivals of ʿId al-Ghadir and ʿId al-Adha.[^g-friday-prayer-ghadir-adha]
 
 [^g-hajj]: The pilgrimage to Mecca in the month of Dhu al-Hijja, obligatory once in a lifetime for every Muslim who is physically and financially able to perform it. It is one of the core ritual obligations of Islam.
 
 [^g-friday-prayer-ghadir-adha]: The Friday prayer (*salat al-jumuʿa*) is the congregational midday prayer held on Fridays and preceded by a sermon. ʿId al-Ghadir (18 Dhu al-Hijja) is a Shiʿi festival commemorating the Prophet’s declaration at Ghadir Khumm, which Shiʿis understand as his designation of Imam ʿAli as his successor. ʿId al-Adha (10 Dhu al-Hijja), the Feast of Sacrifice, coincides with the culmination of the hajj and is marked by the slaughter of an animal whose meat is shared with relatives and the poor.
 
-Does Islam intend the material means of religious life to belong to a few? Imam al-Sadiq answered: “The believer is given from the zakat enough to eat and drink, to clothe himself, to marry, to make the hajj and to give alms.”[^f1-9] If the rich Muslim goes on pilgrimage and gives alms, the poor Muslim must be able to do the same. Adapting what Imam al-Sadiq said to Aban ibn Taghlib,[^g-aban-ibn-taghlib] Hakimi asks whether the rich imagine that God gave them wealth to honor them and withheld it from the poor out of contempt. Never, he answers: this is a flimsy notion and a corrupt conceit (Hakimi 1395 SH, 4:410).
+Does Islam intend the material means of religious life to belong to a few? Imam al-Sadiq answered: “The believer is given from the zakat enough to eat and drink, to clothe himself, to marry, to make the hajj and to give alms.”[^f1-9] If the rich Muslim goes on pilgrimage and gives alms, the poor Muslim must be able to do the same. Adapting what Imam al-Sadiq said to Aban ibn Taghlib,[^g-aban-ibn-taghlib] Hakimi asks whether the rich imagine that God gave them wealth to honor them and withheld it from the poor out of contempt. Never, he answers: this is a flimsy notion and a corrupt conceit (Hakimi 1384 SH, 4:410).
 
 [^g-aban-ibn-taghlib]: Aban ibn Taghlib (d. 758), a Kufan authority on Quran recitation, hadith and the Arabic language, and a prominent disciple of Imam al-Baqir and Imam al-Sadiq.
 
@@ -134,23 +134,23 @@ Poverty makes virtues look like vices. Imam ʿAli told his son Imam al-Hasan:[^g
 
 [^g-zuhd]: Renunciation (*zuhd*) is detachment from worldly goods and pleasures for the sake of God, a central virtue in Islamic ethics and spirituality; one who practices it is a *zahid*. This chapter distinguishes *zuhd* from destitution (see Case Study 1.1).
 
-Poverty takes a person’s merits and hands them to someone else: “When the world turns toward a people, it lends them the merits of others; and when it turns away from them, it strips them of their own merits.”[^f1-14] (Hakimi 1395 SH, 4:412)
+Poverty takes a person’s merits and hands them to someone else: “When the world turns toward a people, it lends them the merits of others; and when it turns away from them, it strips them of their own merits.”[^f1-14] (Hakimi 1384 SH, 4:412)
 
 Poverty makes people contemptible to those closest to them: “Whoever becomes rich is honored by his family, and whoever becomes poor is held cheap by them.”[^f1-15]
 
 Poverty drives people to flattery. Imam ʿAli prayed: “O God, preserve my honor through ease and do not cheapen my standing through penury, lest I seek provision from those who themselves seek Your provision, beg kindness from the worst of Your creatures, be afflicted with praising whoever gives to me and be tempted to censure whoever withholds from me.”[^f1-16] The prayer shows that the death of personality does not happen only in other people’s eyes. Poverty can force people to sell their own personality.
 
-And poverty destroys honor, which no wealth can restore. Imam al-Sadiq said: “God rewards a kindness when it is not prompted by a request. But when your brother comes to you in need, his face flushed red with shame, having risked everything, not knowing whether you will give to him or turn him away, then by God, and again by God, were you to hand over to him all that you own, you would not have repaid him.”[^f1-17] (Hakimi 1395 SH, 4:418)
+And poverty destroys honor, which no wealth can restore. Imam al-Sadiq said: “God rewards a kindness when it is not prompted by a request. But when your brother comes to you in need, his face flushed red with shame, having risked everything, not knowing whether you will give to him or turn him away, then by God, and again by God, were you to hand over to him all that you own, you would not have repaid him.”[^f1-17] (Hakimi 1384 SH, 4:418)
 
 Later chapters return to this report again and again, because its consequence is practical. If no amount of wealth can repay the honor of the one who asks, then the best help is the help that arrives before anyone has to ask.
 
 ### 2. The Death of the Body
 
-The poor may die suddenly or by degrees. Sudden death comes from the lack of food and medical care. Gradual death, the more common kind, comes from the effects of poverty: malnutrition, illnesses that become chronic, the slow exhaustion of the body, treatment that arrives too late. Hakimi cites mortality figures and life expectancy in the world’s disempowered countries as evidence of both [Insert Reference: comparative data on the relationship between poverty and mortality and life expectancy].
+The poor may die suddenly or by degrees. Sudden death comes from the lack of food and medical care. Gradual death, the more common kind, comes from the effects of poverty: malnutrition, illnesses that become chronic, the slow exhaustion of the body, treatment that arrives too late. Hakimi cites mortality figures and life expectancy in the world’s disempowered countries as evidence of both.
 
 ### 3. The Death of Talent
 
-Imam ʿAli said: “And if he becomes poor, he despairs and grows feeble.”[^f1-18] The poor have no concern beyond staying alive (Hakimi 1395 SH, 4:430). The most basic needs consume them, and no room is left to develop their gifts; even when an opportunity appears, they cannot pay for the education it requires. Poverty kills talent and closes the path to material and spiritual growth.
+Imam ʿAli said: “And if he becomes poor, he despairs and grows feeble.”[^f1-18] The poor have no concern beyond staying alive (Hakimi 1384 SH, 4:430). The most basic needs consume them, and no room is left to develop their gifts; even when an opportunity appears, they cannot pay for the education it requires. Poverty kills talent and closes the path to material and spiritual growth.
 
 This death follows directly from Hakimi’s definition. If poverty is the absence of what talent needs to flourish, the death of talent is not one of poverty’s effects. It is poverty itself.
 
@@ -162,15 +162,15 @@ The report quoted above, “If the poor man is truthful, they call him a liar,�
 
 Finally, poverty can kill faith. Three reports say so in nearly identical terms. The Prophet said: “Poverty comes close to leading into unbelief.”[^f1-19] Imam ʿAli said: “Poverty lies alongside unbelief.”[^f1-20] Imam al-Sadiq repeated: “Poverty comes close to leading into unbelief.”[^f1-21]
 
-Hakimi’s conclusion is measured. Poverty and want, he says, more often than not prevent believers from remaining believers in practice, and from being diligent in their religious duties (Hakimi 1395 SH, 4:431). The poor lack the strength and the time to fulfill their obligations properly, and may be unable to observe even the elementary rules of religion, from what is obligatory and recommended to what is permitted and forbidden, and the rules of ritual purity.[^g-legal-categories]
+Hakimi’s conclusion is measured. Poverty and want, he says, more often than not prevent believers from remaining believers in practice, and from being diligent in their religious duties (Hakimi 1384 SH, 4:431). The poor lack the strength and the time to fulfill their obligations properly, and may be unable to observe even the elementary rules of religion, from what is obligatory and recommended to what is permitted and forbidden, and the rules of ritual purity.[^g-legal-categories]
 
 [^g-legal-categories]: Islamic jurisprudence classifies every human act under one of five rulings: obligatory (*wajib*), recommended (*mustahabb*), permitted (*mubah*, broadly *halal*), reprehensible (*makruh*) and forbidden (*haram*). Ritual purity (*tahara*) is the state of cleanliness, attained through ablution or full washing, that is a precondition of prayer and other acts of worship.
 
-Another report raises the connection to the level of government. Sensing his death approaching, the Prophet gathered the people in the mosque and said: “I remind whoever rules over my community after me of God... that he not impoverish them and so drive them into unbelief.”[^f1-22] (Hakimi 1395 SH, 4:421) If poverty is close to unbelief, whoever impoverishes the people has pushed them toward it. Chapter 6 returns to this report.
+Another report raises the connection to the level of government. Sensing his death approaching, the Prophet gathered the people in the mosque and said: “I remind whoever rules over my community after me of God... that he not impoverish them and so drive them into unbelief.”[^f1-22] (Hakimi 1384 SH, 4:421) If poverty is close to unbelief, whoever impoverishes the people has pushed them toward it. Chapter 6 returns to this report.
 
 ### Does Islam Praise Poverty?
 
-Set against all these condemnations are reports that seem, at first glance, to accept poverty. The Prophet said to Imam ʿAli: “O ʿAli! Need is a trust from God held by His servants. Whoever keeps it hidden, God gives him the reward of one who prays; and whoever discloses it to someone able to relieve him, and that person does not do so, has killed him, not with a sword, a spearhead or an arrow, but with the wound he inflicted on his heart.”[^f1-23] ʿAllama Majlisi[^g-majlisi] took “one who prays” (*man salla*) to mean one who stands in prayer through the night, or who is constant in prayer (Hakimi 1395 SH, 4:425).
+Set against all these condemnations are reports that seem, at first glance, to accept poverty. The Prophet said to Imam ʿAli: “O ʿAli! Need is a trust from God held by His servants. Whoever keeps it hidden, God gives him the reward of one who prays; and whoever discloses it to someone able to relieve him, and that person does not do so, has killed him, not with a sword, a spearhead or an arrow, but with the wound he inflicted on his heart.”[^f1-23] ʿAllama Majlisi[^g-majlisi] took “one who prays” (*man salla*) to mean one who stands in prayer through the night, or who is constant in prayer (Hakimi 1384 SH, 4:425).
 
 [^g-majlisi]: Muhammad-Baqir Majlisi (d. 1699), the leading Shiʿi scholar of late Safavid Iran and compiler of the hadith encyclopedia *Bihar al-Anwar*. ʿAllama (“most learned”) is an honorific title given to eminent scholars.
 
@@ -196,7 +196,7 @@ This is the distinction the chapter drew at the outset between essential and fin
 
 Up to this point the discussion has concerned individuals. In Hakimi’s logic, however, individual deaths add up to a collective one. Poverty and incapacity are among the main forces behind the collapse of social security, political turmoil, national tension and the spread of licentiousness; and, as the reports attest and experience confirms, they destroy morality, manners, culture, religion, upbringing and belief.
 
-Hakimi lists twenty values, each of which poverty in one way or another deprives of the ground it needs to exist and grow (Hakimi 1395 SH, 4:575):
+Hakimi lists twenty values, each of which poverty in one way or another deprives of the ground it needs to exist and grow (Hakimi 1384 SH, 4:575):
 
 1\. virtue; 2. right (*haqq*); 3. justice; 4. beneficence; 5. *qist* and balance; 6. social order; 7. humanity and freedom; 8. religion and devotion to God; 9. worship (prayer, fasting and the like); 10. reverence for the rites of God; 11. Islamic brotherhood; 12. public courage; 13. readiness for defense; 14. security and peace; 15. happiness; 16. morality and moral formation; 17. human dignity; 18. cultural and intellectual maturity; 19. scientific flourishing; 20. progress and advancement.
 

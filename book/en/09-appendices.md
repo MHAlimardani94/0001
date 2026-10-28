@@ -38,7 +38,7 @@ The main limitations are discussed in the Conclusion: reliance chiefly on a comp
 
 ### Table B.1: Types of Poverty and the Limits of What Zakat Can Reach
 
-This table is based on Hakimi’s list (Hakimi 1395 SH, 6:419 and 420). The “Category” column is this book’s interpretation (Chapter 2).
+This table is based on Hakimi’s list (Hakimi 1384 SH, 6:419 and 420). The “Category” column is this book’s interpretation (Chapter 2).
 
 | No. | Type of poverty | Category |
 |--------------|----------------------------------------------------------|----------------------|
@@ -59,7 +59,7 @@ This table is based on Hakimi’s list (Hakimi 1395 SH, 6:419 and 420). The “C
 
 ### Table B.2: The Twenty-Two Principles of Equality
 
-Hakimi’s list (Hakimi 1395 SH, 5:222). The “Category” column is this book’s classification in Chapter 5.
+Hakimi’s list (Hakimi 1384 SH, 5:222). The “Category” column is this book’s classification in Chapter 5.
 
 | No. | Principle | Category |
 |--------------|------------------------------------------------------------|----------------------|
@@ -88,7 +88,7 @@ Hakimi’s list (Hakimi 1395 SH, 5:222). The “Category” column is this book�
 
 ### Table B.3: Values That Die with Poverty
 
-Hakimi’s list (Hakimi 1395 SH, 4:575); Chapter 1.
+Hakimi’s list (Hakimi 1384 SH, 4:575); Chapter 1.
 
 | No. | Value | No. | Value |
 |--------------|----------------------------|--------------|----------------------------|
@@ -105,7 +105,7 @@ Hakimi’s list (Hakimi 1395 SH, 4:575); Chapter 1.
 
 ### Table B.4: Twenty Kinds of Hadith That Call for Keeping Company with the Disempowered
 
-Hakimi’s list (Hakimi 1395 SH, 4:598 and 599); Chapter 6.
+Hakimi’s list (Hakimi 1384 SH, 4:598 and 599); Chapter 6.
 
 | No. | Subject of the hadiths |
 |--------------|------------------------------------------------------------------|
@@ -149,11 +149,9 @@ This book draws on four volumes of the collection:
 
 ### Citation Conventions
 
-In-text references to *al-Hayat* take the form (Hakimi 1395 SH, 4:615): author, year, volume and page, with the year given in the Iranian solar calendar (SH) and not converted [Insert Reference: confirm the year of the printing of the Persian translation used; the copies consulted for verification are printings of 1384 SH, and earlier drafts recorded both 1391 and 1395].
+In-text references to *al-Hayat* take the form (Hakimi 1384 SH, 4:615): author, year of the printing used, volume and page, with the year given in the Iranian solar calendar (SH). The printings used are: volume 3, eighth printing, 1386 SH (cited as Hakimi 1386 SH); volume 4, fifth printing, spring 1384 SH; volume 5, fifth printing, spring 1384 SH; volume 6, second printing, 1384 SH (all Qom: Dalil-e Ma). The first editions of the Persian translation of these volumes appeared in 1375, 1376, 1377 and 1380 SH respectively.
 
 References in Chapter 7 to *Khurshid-e Maghrib: Ghaybat, entezar, taklif* take the form (Hakimi 1382 SH, page). The copy used is the twenty-fifth printing (Qom: Dalil-e Ma, autumn 1382 SH). Where Hakimi cites a report from the hadith collections in that book, the original source is given in a footnote as he gives it.
-
-One reference is to “Hakimi 1389 SH,” which concerns a work other than the translation of *al-Hayat* [Insert Reference: full details of Hakimi’s 1389 SH work].
 
 Quranic verses are cited by sura number and verse number, in the form (Q 35:15).
 

@@ -11,7 +11,7 @@ Poverty, Justice, and the Network of Social Responsibility in the Thought of Moh
 :::
 
 ::: {custom-style="Author"}
-Alireza Kia
+Mohammad Hossein Alimardani and Alireza Kia
 :::
 
 \
@@ -20,7 +20,7 @@ Alireza Kia
 
 ## Copyright Page
 
-[Insert Reference: The book’s catalog information, including publisher, edition and year of printing, ISBN, and Library of Congress cataloging-in-publication data, to be prepared by the publisher]
+[Catalog information to be supplied by the publisher]
 
 ---
 
@@ -58,4 +58,4 @@ Fourth, the book does not assume familiarity with Islamic, and particularly Shi�
 
 ### Acknowledgments
 
-[Insert Reference: The author’s acknowledgments to teachers, readers, and others who contributed to shaping this book]
+[Acknowledgments to be supplied by the authors]
