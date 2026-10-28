@@ -3,11 +3,11 @@ lang: en
 ---
 
 ::: {custom-style="Title"}
-Were It Not for Bread
+Bread before Belief
 :::
 
 ::: {custom-style="Subtitle"}
-Poverty, Justice, and the Network of Social Responsibility in the Thought of Mohammad-Reza Hakimi
+Poverty, Justice and Social Responsibility in Modern Shiʿi Thought
 :::
 
 ::: {custom-style="Author"}
