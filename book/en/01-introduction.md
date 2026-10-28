@@ -158,7 +158,7 @@ Fourth, it locates Hakimi’s distinctive contribution in two moves that the con
 
 The book rests on qualitative library research. Its data come from the Persian translation of volumes 3 to 6 of *al-Hayat*, from Hakimi’s *Khurshid-e Maghrib*, and from secondary sources, gathered through systematic note-taking and organized through qualitative content analysis. The aim has been to reconstruct the internal logic of these texts. Like any interpretive reading, this one is shaped by the reader’s presuppositions, and the account of method in Appendix A tries to make those presuppositions visible.
 
-Two conventions follow from this. Much of what appears in the chapters is an account of Hakimi’s views, not the author’s judgment; where Hakimi speaks, the text marks it with his name and a reference to *al-Hayat*, and where the analysis is the author’s own, the text says so. The source of each hadith is given in a footnote in the form in which *al-Hayat* gives it. Key reports are quoted in full; others are summarized.
+Two conventions follow from this. Much of what appears in the chapters is an account of Hakimi’s views, not the authors’ judgment; where Hakimi speaks, the text marks it with his name and a reference to *al-Hayat*, and where the analysis is the authors’ own, the text says so. The source of each hadith is given in a footnote in the form in which *al-Hayat* gives it. Key reports are quoted in full; others are summarized.
 
 ## A Map of the Book
 

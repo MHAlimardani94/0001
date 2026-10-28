@@ -58,7 +58,7 @@ Finally, the comparative literature. Michael Cook’s history of “commanding r
 
 ### Hakimi and the Schools of Social Thought
 
-Chapter 2 set out five positions in modern social thought, each with its own answer to the question of who should combat poverty. Where does Hakimi stand among them? The answer, which is the author’s reading, is that he fits none entirely.
+Chapter 2 set out five positions in modern social thought, each with its own answer to the question of who should combat poverty. Where does Hakimi stand among them? The answer, which is the authors’ reading, is that he fits none entirely.
 
 He is openly opposed to **classical liberalism** and **neoliberalism**. He counts the free economy and “economic liberalism” among the causes of poverty, regards unsupervised pricing as un-Islamic and asks the state to keep its distance from capitalists.
 
@@ -96,7 +96,7 @@ Fifth, **the courts must take the side of the deprived**. The legal isolation of
 
 Sixth, **the poor must share in decisions**. This may be the most original implication of Hakimi’s thought: policy for the poor made without the poor is incomplete, and their representatives must come from among them.
 
-Present-day instruments suggest themselves as translations of these principles: progressive taxation of large incomes and fortunes, broader social insurance, cash transfers to low-income households, and support for cooperative and charitable institutions. These are the author’s proposals, not Hakimi’s, and they do not appear in this form in *al-Hayat*. They are consistent with his logic in the way that his own remark about inheritance taxes is consistent with it. Which instruments best serve that logic is a question for future research.
+Present-day instruments suggest themselves as translations of these principles: progressive taxation of large incomes and fortunes, broader social insurance, cash transfers to low-income households, and support for cooperative and charitable institutions. These are the authors’ proposals, not Hakimi’s, and they do not appear in this form in *al-Hayat*. They are consistent with his logic in the way that his own remark about inheritance taxes is consistent with it. Which instruments best serve that logic is a question for future research.
 
 ## Limits and Open Questions
 

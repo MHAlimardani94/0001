@@ -26,7 +26,7 @@ The texts were read in full and recorded through systematic note-taking. Passage
 
 ### The Reader’s Presuppositions
 
-An interpretive reading cannot claim to be free of the reader’s presuppositions. The book has tried to contain their influence by two rules. First, wherever a view is Hakimi’s, it appears under his name and with a reference to *al-Hayat*; wherever the analysis is the author’s, the text says so. Second, Hakimi’s harshest judgments, such as his verdict on the free economy or his claim that accumulative wealth “has no property-value” (*maliyya*), are reported as they stand, neither softened nor sharpened, and assessed separately in the Conclusion.
+An interpretive reading cannot claim to be free of the reader’s presuppositions. The book has tried to contain their influence by two rules. First, wherever a view is Hakimi’s, it appears under his name and with a reference to *al-Hayat*; wherever the analysis is the authors’, the text says so. Second, Hakimi’s harshest judgments, such as his verdict on the free economy or his claim that accumulative wealth “has no property-value” (*maliyya*), are reported as they stand, neither softened nor sharpened, and assessed separately in the Conclusion.
 
 ### Limitations
 

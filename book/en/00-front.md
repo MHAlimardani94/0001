@@ -42,7 +42,7 @@ The book has four parts, preceded by a prologue on Hakimi’s life and times. Pa
 
 Each chapter opens with a short “Conceptual Context” that places its theme in the wider scholarly conversation, contains one case study and one analytical box, and closes with a summary of its main points. The case studies anchor an abstract claim in a specific text; the boxes isolate a concept that needs more careful handling than the main line of argument allows.
 
-Two conventions hold throughout. Where Hakimi’s views are presented, they appear under his name and with a reference to *al-Hayat*; where the analysis is the author’s, the text says so. The source of each hadith, as *al-Hayat* gives it, appears in a footnote. Appendix C explains the citation method.
+Two conventions hold throughout. Where Hakimi’s views are presented, they appear under his name and with a reference to *al-Hayat*; where the analysis is the authors’, the text says so. The source of each hadith, as *al-Hayat* gives it, appears in a footnote. Appendix C explains the citation method.
 
 ### A Note on the English Edition
 
