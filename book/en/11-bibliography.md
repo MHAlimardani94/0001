@@ -144,6 +144,8 @@ Bonner, Michael. 2005. “Poverty and Economics in the Qurʾan.” *Journal of I
 
 Bonner, Michael, Mine Ener, and Amy Singer, eds. 2003. *Poverty and Charity in Middle Eastern Contexts*. Albany: State University of New York Press.
 
+Congregation for the Doctrine of the Faith. 1984. *Instruction on Certain Aspects of the “Theology of Liberation”* (*Libertatis Nuntius*). Vatican City.
+
 Cook, David. 2002. *Studies in Muslim Apocalyptic*. Princeton, NJ: Darwin Press.
 
 Cook, Michael. 2000. *Commanding Right and Forbidding Wrong in Islamic Thought*. Cambridge: Cambridge University Press.
