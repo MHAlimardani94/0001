@@ -3,11 +3,9 @@ title: "Who Must End Poverty? Mohammad-Reza Hakimi and the Distribution of Respo
 lang: en
 ---
 
-**[Anonymized for review. Author details on separate title page.]**
-
 # Abstract
 
-Debates about Islamic economics have concentrated on banking, finance and the design of alternative institutions, and have largely neglected clerical theories of obligation. This article examines one such theory: the account of responsibility for poverty developed by the Iranian scholar Mohammad-Reza Hakimi (1935–2021) in the economic volumes of his hadith compendium *al-Hayat*. It argues that Hakimi does not answer the familiar question of whether poverty is the task of the state or of charity. Instead, he distributes the duty to end poverty across a differentiated network of agents: the executive, legislature and judiciary; scholars and preachers; schools, universities and the media; merchants and the wealthy; ordinary believers; and the poor themselves, whose participation in political decision-making he treats as indispensable. Reconstructing the principles by which Hakimi allocates these duties, the article shows that they combine causal contribution, capacity, proximity and participation. Read alongside Iris Marion Young’s social connection model and Robert Goodin’s vulnerability model, Hakimi’s network appears as an independent, scripturally grounded theory of shared responsibility for structural injustice, one that is unusual in assigning the poor a role as bearers of responsibility rather than only as its objects.
+Scholarship on poverty in modern Iran has examined the welfare institutions of the Islamic Republic and the lay intellectuals of the religious left, while debates about Islamic economics have concentrated on banking and finance. Clerical theories of obligation toward the poor have received little attention. This article examines one such theory: the account of responsibility for poverty developed by the Iranian scholar Mohammad-Reza Hakimi (1935–2021) in the economic volumes of his hadith compendium *al-Hayat*. It argues that Hakimi does not answer the familiar question of whether poverty is the task of the state or of charity. Instead, he distributes the duty to end poverty across a differentiated network of agents: the executive, legislature and judiciary; scholars and preachers; schools, universities and the media; merchants and the wealthy; ordinary believers; and the poor themselves, whose participation in political decision-making he treats as indispensable. Reconstructing the principles by which Hakimi allocates these duties, the article shows that they combine causal contribution, capacity, proximity and participation. Read alongside Iris Marion Young’s social connection model, Maeve McKeown’s account of power and responsibility, and Robert Goodin’s vulnerability model, Hakimi’s network appears as an independent, scripturally grounded theory of shared responsibility for structural injustice, one that is unusual in assigning the poor a role as bearers of responsibility rather than only as its objects.
 
 **Keywords:** Shiʿism; Mohammad-Reza Hakimi; poverty; social responsibility; structural injustice; Iran
 
@@ -21,11 +19,25 @@ This article addresses that gap through the work of Mohammad-Reza Hakimi (1935�
 
 The article makes three claims. First, Hakimi refuses the choice between state and charity and replaces it with a differentiated network of responsibility. Second, the network is not an arbitrary list: each duty corresponds to a cause of poverty that Hakimi has identified, and the duties are allocated according to identifiable principles, namely causal contribution, capacity, proximity and participation. Third, read against recent political philosophy on structural injustice, Hakimi’s network constitutes an independent theory of shared responsibility, with one feature that is rare in both Islamic and Western discussions: it treats the poor themselves as bearers of responsibility and as partners in decision-making, not only as recipients of aid.
 
-The argument proceeds as follows. Section 2 sets out the theoretical frame, drawing on the debate about the allocation of responsibility for structural injustice. Section 3 describes the sources and method. Section 4 summarizes Hakimi’s account of the causes of poverty, on which his allocation of responsibility depends. Section 5 reconstructs the network itself. Section 6 extracts the principles of allocation and compares them with two influential models in political philosophy. Section 7 considers the limits of Hakimi’s account, and Section 8 concludes.
+The argument proceeds as follows. Section 2 situates the article in recent scholarship on welfare in the Islamic Republic, the Iranian religious left, the Islamic moral economy and structural injustice. Section 3 sets out the theoretical frame. Section 4 describes the sources and method. Section 5 summarizes Hakimi’s account of the causes of poverty, on which his allocation of responsibility depends. Section 6 reconstructs the network itself. Section 7 extracts the principles of allocation and compares them with influential models in political philosophy. Section 8 considers the limits of Hakimi’s account, and Section 9 concludes.
 
-# 2. Allocating Responsibility for Structural Injustice
+# 2. Poverty, Welfare and Responsibility in Recent Scholarship
 
-The problem Hakimi confronts has a counterpart in contemporary political philosophy. When harm results not from the act of a single wrongdoer but from the combined operation of many actions, institutions and rules, the standard model of responsibility, which looks for an agent who caused the harm and assigns blame accordingly, gives poor guidance. Iris Marion Young called such harms “structural injustice” and argued that responsibility for them should be understood on a “social connection model”: all those who contribute, through their participation in social processes, to an unjust outcome share responsibility for changing it, even if none of them is individually to blame (Young 2011). Young proposed that the degree and kind of responsibility could be differentiated by four parameters: power, privilege, interest and collective ability.
+Four bodies of recent work frame the question this article asks, and each leaves a gap that Hakimi’s writing helps to fill.
+
+The first concerns the welfare state of the Islamic Republic. Kevan Harris’s study of social policy after 1979 shows that the revolution produced not only a theocratic state but an expansive welfare system of health care, education and aid, delivered through ministries, revolutionary foundations and charitable bodies, which both embedded the state in everyday life and created new constituencies capable of challenging it (Harris 2017). Djavad Salehi-Isfahani’s work on income distribution adds a sobering measure: after a sharp fall in inequality in the early revolutionary years, inequality remained broadly stable, and anti-poverty policy repeatedly took populist forms (Salehi-Isfahani 2009). These studies tell us how the Islamic Republic organized welfare and with what results. They say much less about the religious arguments with which clerics both justified and criticized that organization. Hakimi, who supported the revolution and became one of its sharpest clerical critics on the question of poverty, is a case in point. His network of responsibility is, among other things, a normative standard against which the welfare institutions Harris describes can be measured.
+
+The second concerns the Iranian religious left and its afterlives. The English-language history of religious radicalism in Iran was long written through lay intellectuals such as Ali Shariati and the People’s Mojahedin (Abrahamian 1989; Dabashi 1993; Rahnema 1998). More recent work has widened the frame. Siavash Saffari has reconstructed the cosmopolitan and dialogical side of Shariati’s legacy and, in a recent comparative essay, has examined the persistence of a “Muslim left” in post-Islamist Iran and Turkey (Saffari 2017; 2025). Eskandar Sadeghi-Boroujerdi has traced the political thought of the reformist current that emerged from within the revolutionary elite (Sadeghi-Boroujerdi 2019). In both bodies of work, however, the actors are mostly lay intellectuals or reformist politicians. The clerical, seminary-based strand of egalitarian thought, of which Hakimi is a leading representative, remains largely unexamined in English.
+
+The third concerns Islamic economics and the Islamic moral economy. Critics have long argued that Islamic economics produced an identity project and a set of financial instruments rather than a coherent alternative (Kuran 2004). A recent strand of work within the field draws a similar conclusion from the opposite direction: Mehmet Asutay argues that Islamic finance has drifted away from the substantive moral aims of the Islamic moral economy and calls for those aims to be recovered (Asutay 2025). Charles Tripp’s broader history of Muslim responses to capitalism reads such aims as an attempt to subordinate the market to an order of rights and duties (Tripp 2006), and Jonathan Benthall’s work on Islamic charities shows how those duties were institutionalized in practice, often in tension with states (Benthall 2016). What remains underdeveloped across this literature is an account of the allocation of moral-economic duties: if the poor have a claim, against whom, concretely, does it run?
+
+The fourth concerns structural injustice in political philosophy. Iris Marion Young’s social connection model has become the standard point of departure for thinking about responsibility for harms that no single agent causes (Young 2011). Maeve McKeown has recently pressed Young’s model further, arguing that most structural injustice involves identifiable collective agents, states and corporations among them, whose power makes them bearers of moral responsibility, and distinguishing injustice that is unavoidable from injustice that is avoidable or deliberately maintained (McKeown 2024). The literature on structural injustice is overwhelmingly secular and Western in its sources. It rarely engages religious traditions that have their own developed accounts of how responsibility for the poor is shared.
+
+Hakimi’s work stands at the intersection of these four literatures. It offers a religious account of poverty as a structural wrong, assigns differentiated duties to the state and to non-state actors, and was written by a cleric who observed the Islamic Republic’s welfare state from inside. The sections that follow reconstruct that account and then return to these debates.
+
+# 3. Allocating Responsibility for Structural Injustice
+
+The problem Hakimi confronts has a counterpart in contemporary political philosophy. When harm results not from the act of a single wrongdoer but from the combined operation of many actions, institutions and rules, the standard model of responsibility, which looks for an agent who caused the harm and assigns blame accordingly, gives poor guidance. Iris Marion Young called such harms “structural injustice” and argued that responsibility for them should be understood on a “social connection model”: all those who contribute, through their participation in social processes, to an unjust outcome share responsibility for changing it, even if none of them is individually to blame (Young 2011). Young proposed that the degree and kind of responsibility could be differentiated by four parameters: power, privilege, interest and collective ability. McKeown’s revision of the model gives particular weight to power: agents who can change unjust structures, and especially those who benefit from maintaining them, bear heavier responsibility than those who merely participate in them (McKeown 2024).
 
 An earlier and different answer was offered by Robert Goodin, who grounded special responsibilities not in contribution but in vulnerability. On Goodin’s view, we bear responsibility toward those who are particularly vulnerable to our actions and choices, and the strength of the responsibility tracks the degree of their vulnerability and our capacity to affect it (Goodin 1985).
 
@@ -35,7 +47,7 @@ The literature on moral economy offers a further frame. E. P. Thompson and James
 
 Hakimi’s work can be read as an answer to the allocation question posed in all three debates. It is grounded in scripture rather than in social theory, and it was developed without any engagement with Young, Goodin or Thompson. That independence is precisely what makes the comparison illuminating.
 
-# 3. Sources and Method
+# 4. Sources and Method
 
 Hakimi (1935–2021) was trained in the seminary of Mashhad, where his principal teacher was Shaykh Mojtaba Qazvini, a leading figure of the current that Hakimi later named the Tafkik (“Separation”) School. Its central claim is that the knowledge derived from the Quran and the teachings of the Prophet and the Imams must be kept distinct from Greek-derived philosophy and speculative mysticism (Nazarzadeh 1399 SH). Hakimi supported the 1979 revolution and later became one of its prominent clerical critics, explaining his estrangement in terms of the persistence of poverty. In 2009 he declined a state prize on the grounds that festivals of that kind could not be a priority while poverty persisted (Tabnak 1388 SH).
 
@@ -43,7 +55,7 @@ Hakimi (1935–2021) was trained in the seminary of Mashhad, where his principal
 
 The analysis below is based on a close reading of volumes 4 and 5 of the Persian translation of *al-Hayat* (Hakimi 1384 SH), with reference to volumes 3 and 6 where relevant. The unit of analysis is the report together with the heading under which it is placed and the commentary attached to it. Passages were coded for the agents to whom duties are assigned, the content of each duty and the justification offered. The article does not assess the authenticity of the reports Hakimi cites; it reports his reliance on them as evidence of his reasoning.
 
-# 4. From Cause to Responsibility
+# 5. From Cause to Responsibility
 
 Hakimi’s allocation of responsibility depends on his account of the causes of poverty, which he sets out in three layers (Hakimi 1384 SH, 4:441–515).
 
@@ -57,7 +69,7 @@ The three layers are not weighted equally. Individual causes explain why a parti
 
 One further element of Hakimi’s account is essential. He rejects the claim that unequal provision is divinely decreed. The goods of the earth, he argues, were created for all; divine decree assigns different aptitudes and roles, not different rights; and the poor are “partners” of the rich in their wealth, in the words of a report from Imam al-Sadiq (Hakimi 1384 SH, 4:551–555). The consequence is that helping the poor is, for Hakimi, not supererogatory beneficence but the return of something owed. Responsibility for poverty is therefore a matter of justice, and it can be allocated in the way that duties of justice are allocated.
 
-# 5. The Network of Responsibility
+# 6. The Network of Responsibility
 
 ## 5.1 A Precondition
 
@@ -115,7 +127,7 @@ He then draws a political conclusion. The isolation of the poor, and above all t
 
 Hakimi closes the discussion by returning to the most concrete form of responsibility, feeding the hungry. Even here he resists the logic of individual charity. Feeding one or two people a day or a week is not the goal. “For carrying out this great social task, fundamental and complete sources of revenue, and comprehensive practical programs consistent with general economic principles, must be provided, so that hunger is eliminated from every sphere of life” (Hakimi 1384 SH, 5:323). The simplest of duties requires an organized program, and an organized program requires the network.
 
-# 6. Principles of Allocation
+# 7. Principles of Allocation
 
 Hakimi does not state the principles by which he allocates duties. They can, however, be reconstructed from the correspondence between his account of causes and his list of duties. Four principles emerge.
 
@@ -127,13 +139,13 @@ Hakimi does not state the principles by which he allocates duties. They can, how
 
 **Participation.** The poor are not only beneficiaries but participants. Their presence in parties, councils, legislatures and planning bodies is both a right and a condition of the network’s functioning, since without it decisions about poverty are made by those who do not live it.
 
-The comparison with Young’s social connection model is instructive. Young allocates responsibility for structural injustice according to power, privilege, interest and collective ability (Young 2011). Hakimi’s principles of capacity and causal contribution correspond broadly to Young’s power and privilege. Young’s inclusion of “interest” recognizes that victims of injustice have a particular interest in its removal and therefore share responsibility for organizing against it, which comes close to Hakimi’s principle of participation. But the two differ on the role of blame. Young deliberately separates structural responsibility from liability for wrongdoing. Hakimi, by contrast, frequently uses the language of wrongdoing, theft and betrayal: the rich who withhold the due of the poor have, in his sources, committed a wrong, and those who fail to help a brother have “betrayed God, His Prophet and the believers” (Hakimi 1384 SH, 4:465). His network combines a forward-looking responsibility of the kind Young describes with a backward-looking liability that Young sets aside.
+The comparison with Young’s social connection model is instructive. Young allocates responsibility for structural injustice according to power, privilege, interest and collective ability (Young 2011). Hakimi’s principles of capacity and causal contribution correspond broadly to Young’s power and privilege. Young’s inclusion of “interest” recognizes that victims of injustice have a particular interest in its removal and therefore share responsibility for organizing against it, which comes close to Hakimi’s principle of participation. But the two differ on the role of blame. Young deliberately separates structural responsibility from liability for wrongdoing. Hakimi, by contrast, frequently uses the language of wrongdoing, theft and betrayal: the rich who withhold the due of the poor have, in his sources, committed a wrong, and those who fail to help a brother have “betrayed God, His Prophet and the believers” (Hakimi 1384 SH, 4:465). His network combines a forward-looking responsibility of the kind Young describes with a backward-looking liability that Young sets aside. In this respect Hakimi stands closer to McKeown, who argues that where injustice is avoidable or deliberately maintained, powerful collective agents can be held morally responsible and not merely called to share in reform (McKeown 2024). Hakimi’s treatment of the state, whose policies can “impoverish the people,” and of accumulators who collude with officials, is a theory of exactly this kind of avoidable and maintained injustice.
 
 The comparison with Goodin is equally revealing. Goodin’s vulnerability model explains why special responsibilities attach to those who are able to affect the vulnerable (Goodin 1985). Hakimi’s principle of proximity has a similar structure, and his insistence that the unspoken need of the *faqir* places a heavier duty on society echoes Goodin’s emphasis on vulnerability that is not voiced. But Goodin’s model, like most theories of responsibility toward the vulnerable, treats the vulnerable as patients rather than agents. Hakimi’s principle of participation does not.
 
 The comparison with Cook’s history of commanding right and forbidding wrong suggests a final observation. In that tradition, as Cook shows, the distribution of a shared duty was often shaped by concerns about order: individuals were warned against usurping the authority of rulers, and scholars were cautioned about the dangers of confrontation (Cook 2000). Hakimi’s distribution of the duty to end poverty runs in a different direction. It places the heaviest burden on rulers, requires scholars to keep their independence from wealth, and brings the poor into the arena of decision. In this respect it is a theory of responsibility that is also a theory of accountability.
 
-# 7. Limits
+# 8. Limits
 
 Hakimi’s account has several limits, which are worth stating plainly.
 
@@ -147,19 +159,27 @@ Fourth, his account engages only minimally with economics. His judgment of the f
 
 Finally, the material says little about the economic position of women, except as dependents within households, or about non-Muslims, except as protected subjects. Hakimi’s universalist premises point toward a more inclusive account. He insists that God’s provision belongs to all creatures, “even those who do not believe in Him” (Hakimi 1384 SH, 4:542). The texts he assembles, however, do not develop it.
 
-# 8. Conclusion
+# 9. Conclusion
 
 The question with which this article began, by whose hands the hungry are to be fed, receives in Hakimi’s work an answer that is neither “the state” nor “charity.” It is a network of agents, each bound by duties that correspond to their contribution to poverty, their capacity to affect it, their proximity to those who suffer it, and, in the case of the poor themselves, their standing as participants in the decisions that shape their lives.
 
-For the study of Islamic economics, Hakimi’s case suggests that clerical thought in the late twentieth century produced not only programs for alternative institutions but also theories of obligation that deserve attention in their own right. For the study of the Iranian religious left, it shows that an egalitarian reading of the Shiʿi sources was available to a traditionalist scholar who rejected the borrowings of figures such as Ali Shariati. And for political philosophy, it offers a scripturally grounded theory of shared responsibility for structural injustice that converges with, and in its treatment of the poor as agents departs from, the models of Young and Goodin.
+For the study of the Islamic Republic’s welfare state, Hakimi’s network offers a standard, drawn from within the regime’s own religious vocabulary, by which its institutions can be judged and by which some of its clerics did judge them. For the study of Islamic economics, Hakimi’s case suggests that clerical thought in the late twentieth century produced not only programs for alternative institutions but also theories of obligation that deserve attention in their own right. For the study of the Iranian religious left, it shows that an egalitarian reading of the Shiʿi sources was available to a traditionalist scholar who rejected the borrowings of figures such as Ali Shariati. And for political philosophy, it offers a scripturally grounded theory of shared responsibility for structural injustice that converges with, and in its treatment of the poor as agents departs from, the models of Young and Goodin.
 
 Hakimi summed up the point of the network in a single sentence: “A hungry stomach has no faith, just as full stomachs that live alongside the hungry have no true and genuine faith either” (Hakimi 1384 SH, 5:321). The duty to end poverty, on this view, belongs to no single agent. Anyone who lives alongside the hungry carries part of it.
 
 # References
 
+Abrahamian, Ervand. 1989. *Radical Islam: The Iranian Mojahedin*. London: I.B. Tauris.
+
 Armanmehr, Mohammad-Reza, and Mohammad Lashkari. 1392 SH. “Emkan-sanji-ye ʿamaliyati shodan-e model-e eslami-ye ʿedalat-e eqtesadi-ye Hakimi” [Assessing the Feasibility of Operationalizing Hakimi’s Islamic Model of Economic Justice]. *Pazhuhesh-ha-ye Maliye-ye Eslami*: 83–97.
 
+Asutay, Mehmet. 2025. “Islamic Moral Economy: Bringing Back Substantive Morality to Humanise Islamic Finance.” *Global Policy* 16: 7–11.
+
+Benthall, Jonathan. 2016. *Islamic Charities and Islamic Humanism in Troubled Times*. Manchester: Manchester University Press.
+
 Cook, Michael. 2000. *Commanding Right and Forbidding Wrong in Islamic Thought*. Cambridge: Cambridge University Press.
+
+Dabashi, Hamid. 1993. *Theology of Discontent: The Ideological Foundation of the Islamic Revolution in Iran*. New York: New York University Press.
 
 Goodin, Robert E. 1985. *Protecting the Vulnerable: A Reanalysis of Our Social Responsibilities*. Chicago: University of Chicago Press.
 
@@ -167,13 +187,27 @@ Hakimi, Mohammad-Reza, Mohammad Hakimi, and ʿAli Hakimi. 1384 SH. *Tarjome-ye a
 
 Hakimi, Mohammad-Reza, Mohammad Hakimi, and ʿAli Hakimi. 1386 SH. *Tarjome-ye al-Hayat*. Persian translation by Ahmad Aram. Vol. 3. Qom: Dalil-e Ma.
 
+Harris, Kevan. 2017. *A Social Revolution: Politics and the Welfare State in Iran*. Oakland: University of California Press.
+
 Kuran, Timur. 2004. *Islam and Mammon: The Economic Predicaments of Islamism*. Princeton, NJ: Princeton University Press.
+
+McKeown, Maeve. 2024. *With Power Comes Responsibility: The Politics of Structural Injustice*. London: Bloomsbury Academic.
 
 Nazarzadeh, ʿAbdollah. 1399 SH. “Mabani va andishe-ye siyasi-ye Mohammad-Reza Hakimi” [The Foundations and Political Thought of Mohammad-Reza Hakimi]. *Siyasat-e Motaʿaliye*, no. 31: 158–174.
 
 Nomani, Farhad, and Ali Rahnema. 1994. *Islamic Economic Systems*. London: Zed Books.
 
 Parsania, Hamid, Yahya Bouzarinejad, and Keyvan Soleimani. 1400 SH. “Mabani-ye maʿrefati va zamine-ha-ye ejtemaʿi-ye nazariye-ye ʿedalat-e Mohammad-Reza Hakimi” [The Epistemological Foundations and Social Contexts of Mohammad-Reza Hakimi’s Theory of Justice]. *Motaleʿat-e Andishe-ye Moʿaser-e Mosalmanan*, no. 13: 143–174.
+
+Rahnema, Ali. 1998. *An Islamic Utopian: A Political Biography of Ali Shariʿati*. London: I.B. Tauris.
+
+Sadeghi-Boroujerdi, Eskandar. 2019. *Revolution and Its Discontents: Political Thought and Reform in Iran*. Cambridge: Cambridge University Press.
+
+Saffari, Siavash. 2017. *Beyond Shariati: Modernity, Cosmopolitanism, and Islam in Iranian Political Thought*. Cambridge: Cambridge University Press.
+
+Saffari, Siavash. 2025. “Post-Islamism and the Muslim Left: Notes on Turkey and Iran.” *Asian Journal of Political Science* 33 (2).
+
+Salehi-Isfahani, Djavad. 2009. “Poverty, Inequality, and Populist Politics in Iran.” *Journal of Economic Inequality* 7 (1): 5–24.
 
 Scott, James C. 1976. *The Moral Economy of the Peasant: Rebellion and Subsistence in Southeast Asia*. New Haven, CT: Yale University Press.
 
