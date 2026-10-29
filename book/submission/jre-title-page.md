@@ -24,6 +24,6 @@ Faculty of Social Sciences, University of Tehran, Tehran, Iran
 
 **Conflict of interest:** The second author co-founded and directs a charity established under Mohammad-Reza Hakimi’s guidance. The article takes a critical approach to Hakimi’s thought and discusses the limits of his framework.
 
-**Relation to other work:** The article draws on a book manuscript by the same authors on poverty and justice in Hakimi’s thought, currently under consideration by a publisher. It has a distinct question, comparative framework and argument, and has not been published or submitted elsewhere.
+**Relation to other work:** The article draws on a book manuscript by the same authors on poverty and justice in Hakimi’s thought, currently under review at Brill. It has a distinct question, comparative framework and argument, and has not been published or submitted elsewhere.
 
 **Use of AI tools:** [Authors to complete according to Wiley’s policy on AI-assisted writing.]
