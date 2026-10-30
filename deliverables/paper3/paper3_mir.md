@@ -199,7 +199,7 @@ McLevey, J. (2022). *Doing computational social science: A practical introductio
 
 Müller, M. (2015). *Fundamentals of music processing: Audio, analysis, algorithms, applications*. Springer. https://doi.org/10.1007/978-3-319-21945-5
 
-Nie, K. (2025). Machine learning of sound and music for sociological research. In C. Borch & J. P. Pardo-Guerra (Eds.), *The Oxford handbook of the sociology of machine learning* (pp. 173–188). Oxford University Press.
+Nie, K. (2025). The machine learning of sound and music in sociological research. In C. Borch & J. P. Pardo-Guerra (Eds.), *The Oxford handbook of the sociology of machine learning* (pp. 173–188). Oxford University Press.
 
 Parc, J., & Kim, S. D. (2020). The digital transformation of the Korean music industry and the global emergence of K-pop. *Sustainability, 12*(18), Article 7790. https://doi.org/10.3390/su12187790
 
