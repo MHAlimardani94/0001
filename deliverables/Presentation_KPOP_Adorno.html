@@ -199,6 +199,31 @@ figure.fw{margin:0;min-width:0}
 #yearChart svg{max-height:27vh}#stimChart svg{max-height:36vh}#heatChart svg{max-height:48vh}#forestChart svg{max-height:44vh}
 .compact p{font-size:clamp(13px,1.1vw,17.5px)}
 
+
+/* phone + small tablet */
+@media (max-width:700px){
+  #dots{display:none}
+  #nav{bottom:10px;gap:10px}
+  .navb{width:40px;height:40px;font-size:17px}
+  .slide{inset:8px 8px 62px;border-radius:18px;padding:16px 14px 22px}
+  h1,h2{word-break:normal;overflow-wrap:anywhere}
+  .t th,.t td{padding:.4em .45em;font-size:12.5px;line-height:1.65}
+  table.t{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .t .pill{white-space:normal;font-size:.78em}
+  img,svg,canvas,video,iframe{max-width:100%;height:auto}
+  .chart svg{height:auto}
+  .t th{width:auto!important}
+  .slide [style*="grid-template-columns"]{grid-template-columns:1fr 1fr!important}
+  .chainwrap{height:auto!important;display:flex;flex-direction:column;gap:10px;touch-action:auto}
+  .chainwrap svg{display:none}
+  .chainwrap .node{position:static!important;transform:none!important;width:auto!important;cursor:default;touch-action:auto}
+  .chainwrap .node:not(:last-child)::after{content:"⬇";display:block;margin-top:6px;color:var(--pink)}
+}
+@media (max-height:500px) and (orientation:landscape){
+  #dots{display:none}.slide{inset:6px 60px 6px 60px;padding:14px 18px}
+  #nav{bottom:auto;top:50%;left:6px;right:6px;justify-content:space-between;transform:translateY(-50%)}
+  #help,#count{display:none}
+}
 </style>
 
 </head>
