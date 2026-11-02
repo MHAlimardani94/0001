@@ -1,0 +1,584 @@
+English	فارسی	فصل
+abductive reasoning	استدلال ابداکتیو	1
+actionable predictions	پیش‌بینی‌های کاربردپذیر	1
+actor-network theory (ANT)	نظریه کنشگر شبکه	1
+agency	عاملیت	1
+AI winter	زمستان هوش مصنوعی	1
+algorithm	الگوریتم	1
+algorithmic fairness	انصاف الگوریتمی	1
+annotation	حاشیه‌نویسی	1
+autonomous vehicles	خودروهای خودران	1
+bias	سوگیری	1
+big data	کلان‌داده	1
+classifier	طبقه‌بند	1
+coding (qualitative)	کدگذاری	1
+computational ethnography	قوم‌نگاری محاسباتی	1
+computational social science	علوم اجتماعی محاسباتی	1
+confounding variables	متغیرهای مخدوش‌کننده	1
+corpus / corpora	پیکره / پیکره‌ها	1
+creole computational social science	علوم اجتماعی محاسباتی دورگه	1
+credit scoring	رتبه‌بندی اعتباری	1
+criminal justice	عدالت کیفری	1
+data wrangling	آماده‌سازی داده	1
+dataset	مجموعه‌داده	1
+decolonization	استعمارزدایی	1
+deep learning	یادگیری عمیق	1
+ethnography	قوم‌نگاری	1
+expertise	تخصص	1
+explainability	تبیین‌پذیری	1
+explainable AI	هوش مصنوعی تبیین‌پذیر	1
+facial recognition	بازشناسی چهره	1
+fieldwork	کار میدانی	1
+fitting	برازش	1
+generative models	مدل‌های مولد	1
+graphics processing units (GPUs)	واحدهای پردازش گرافیکی	1
+handbook	دستنامه	1
+hate speech	گفتار نفرت‌انگیز	1
+human-machine interaction	تعامل انسان و ماشین	1
+image recognition	بازشناسی تصویر	1
+infrastructure	زیرساخت	1
+intelligibility	فهم‌پذیری	1
+interaction (sociological)	کنش متقابل	1
+interface	رابط	1
+intersectionality	تقاطع‌مندی	1
+labeled data/images	داده/تصاویر برچسب‌خورده	1
+large language models (LLMs)	مدل‌های زبانی بزرگ	1
+latent	پنهان	1
+machine ethics	اخلاق ماشین	1
+machine learning (ML)	یادگیری ماشین	1
+meaning space	فضای معنا	1
+music information retrieval (MIR)	بازیابی اطلاعات موسیقی	1
+natural language processing (NLP)	پردازش زبان طبیعی	1
+opaque	غیرشفاف	1
+ordinary least squares (OLS) regression	رگرسیون حداقل مربعات معمولی	1
+overfitting	بیش‌برازش	1
+pattern recognition	بازشناسی الگو	1
+performative	اجراگرانه	1
+postcolonial	پسااستعماری	1
+power over / power to	قدرت بر / قدرت انجام	1
+predictability hypotheses	فرضیه‌های پیش‌بینی‌پذیری	1
+predictive analytics	تحلیل‌گری پیش‌بینانه	1
+predictive policing	پلیس‌گری پیش‌بینانه	1
+preemptive	پیش‌دستانه	1
+proprietary	انحصاری	1
+racial profiling	نیم‌رخ‌سازی نژادی	1
+reflexivity	بازاندیشی	1
+sentience	ادراک حسی	1
+smart city	شهر هوشمند	1
+social action	کنش اجتماعی	1
+social credit system	نظام اعتبار اجتماعی	1
+social diffusion	اشاعه اجتماعی	1
+social influence	نفوذ اجتماعی	1
+sociolinguistics	زبان‌شناسی اجتماعی	1
+sociospatial	اجتماعی‌فضایی	1
+sociotechnical	اجتماعی‌فنی	1
+sociotechnical imaginaries	انگاره‌های اجتماعی‌فنی	1
+spatial metaphors	استعاره‌های فضایی	1
+standpoint	موضع	1
+street view	نمای خیابان	1
+supervised	نظارت‌شده	1
+theorization	نظریه‌پردازی	1
+theory-informed craft	هنر نظریه‌مند	1
+topic modeling	مدل‌سازی موضوعی	1
+training (a model)	آموزش	1
+transparency	شفافیت	1
+underfitting	کم‌برازش	1
+unsupervised	نظارت‌نشده	1
+agnostic approach	رویکرد ندانم‌گرایانه	2
+algorithm aversion	بیزاری از الگوریتم	2
+bag of words	کیسه واژه‌ها	2
+Bayesian network	شبکه بیزی	2
+bipartite network	شبکه دوبخشی	2
+black box	جعبه سیاه	2
+causal inference	استنباط علّی	2
+cluster analysis	تحلیل خوشه‌ای	2
+co-occurrence	هم‌رخدادی	2
+common-task framework	چارچوب وظیفه مشترک	2
+community detection	تشخیص اجتماع	2
+completeness (of theories)	کامل‌بودن	2
+computational thinking	تفکر محاسباتی	2
+cosine distance	فاصله کسینوسی	2
+cultural frames	قاب‌های فرهنگی	2
+data partitioning	افراز داده‌ها	2
+decision tree	درخت تصمیم	2
+decomposition techniques	فنون تجزیه	2
+deep fakes	جعل عمیق	2
+digital divide	شکاف دیجیتال	2
+digital trace data	داده‌های ردپای دیجیتال	2
+error parity	برابری خطا	2
+false positive rate	نرخ مثبت کاذب	2
+feature	ویژگی	2
+feature selection	انتخاب ویژگی	2
+feedback loop	حلقه بازخورد	2
+fit potential	ظرفیت برازش	2
+fuzzy cluster analysis	تحلیل خوشه‌ای فازی	2
+general linear reality	واقعیت خطی عام	2
+generative modeling (statistics)	مدل‌سازی مولد	2
+gradient-boosted decision tree	درخت تصمیم تقویت‌شده با گرادیان	2
+ground truth	حقیقت زمینه‌ای	2
+grounded theory	نظریه زمینه‌ای	2
+held-out data	داده‌های کنارگذاشته‌شده	2
+heterogeneous treatment effects	اثرهای ناهمگون مداخله	2
+homophily	هم‌جنس‌گزینی	2
+humans in the loop	انسان در چرخه	2
+hybrid intelligence	هوش ترکیبی	2
+inference	استنباط	2
+instrumental variables	متغیرهای ابزاری	2
+integrative modeling	مدل‌سازی یکپارچه	2
+interpretability	تفسیرپذیری	2
+label propagation	انتشار برچسب	2
+labeling	برچسب‌گذاری	2
+lasso	لاسو	2
+latent Dirichlet allocation (LDA)	تخصیص پنهان دیریکله	2
+lexical analysis	تحلیل واژگانی	2
+matching	همتاسازی	2
+middle-range theorizing	نظریه‌پردازی میان‌برد	2
+mixed-methods research	پژوهش با روش‌های ترکیبی	2
+model specification	تصریح مدل	2
+network externalities	پیامدهای خارجی شبکه‌ای	2
+neural network	شبکه عصبی	2
+noise	نوفه	2
+out-of-sample	بیرون از نمونه	2
+predictability ceiling	سقف پیش‌بینی‌پذیری	2
+predictive modeling	مدل‌سازی پیش‌بین	2
+predictive parity	برابری پیش‌بینی	2
+preregistration	پیش‌ثبت	2
+principal components analysis	تحلیل مؤلفه‌های اصلی	2
+profiling	نیم‌رخ‌سازی	2
+propensity scores	نمره‌های گرایش	2
+proxy	جانشین	2
+qualitative comparative analysis (QCA)	تحلیل تطبیقی کیفی	2
+random forest	جنگل تصادفی	2
+recommendation systems	نظام‌های توصیه‌گر	2
+redundant encodings	رمزگذاری‌های زائد	2
+relational class analysis	تحلیل طبقه رابطه‌ای	2
+replication	تکرار (پژوهش)	2
+representation	بازنمایی	2
+researcher degrees of freedom	درجات آزادی پژوهشگر	2
+self-supervised learning	یادگیری خودنظارتی	2
+semantic network analysis	تحلیل شبکه معنایی	2
+sequence analysis	تحلیل توالی	2
+Shapley values	مقادیر شپلی	2
+shallow neural networks	شبکه‌های عصبی کم‌عمق	2
+TF-IDF	فراوانی واژه و معکوس فراوانی سند	2
+token	نشانه	2
+training data	داده‌های آموزشی	2
+test data	داده‌های آزمون	2
+validation data	داده‌های اعتبارسنجی	2
+word embeddings	تعبیه‌های واژه	2
+workflow	گردش کار	2
+agreement (vs accuracy)	توافق	4
+AI hype	هیاهوی هوش مصنوعی	4
+BERT	بازنمایی‌های رمزگذار دوسویه از ترنسفورمرها	4
+binary opposition	تقابل دوتایی	4
+cartographic violence	خشونت نقشه‌نگارانه	4
+Common Crawl	کامن کرال	4
+communities of practice	اجتماعات کردار	4
+computational text analysis	تحلیل محاسباتی متن	4
+context of discovery	بافت کشف	4
+context window	پنجره بافتی	4
+continuous bag of words (CBOW)	کیسه واژه‌های پیوسته	4
+curse of dimensionality	نفرین ابعاد	4
+datasheets	برگه‌های داده	4
+downstream	پایین‌دستی	4
+embedding space	فضای تعبیه	4
+epistemic humility	فروتنی معرفتی	4
+error terms	جمله‌های خطا	4
+factor analysis	تحلیل عاملی	4
+field	میدان	4
+garden of forking paths	باغ گذرگاه‌های دوشاخه	4
+gold standard	استاندارد طلایی	4
+habitus	عادتواره	4
+high dimensional	با ابعاد بالا	4
+interrater agreement	توافق میان ارزیابان	4
+intransitive	ناتعدی‌پذیر	4
+language modeling	مدل‌سازی زبان	4
+log-likelihood	لگاریتم درست‌نمایی	4
+logistic regression	رگرسیون لجستیک	4
+low resource languages	زبان‌های کم‌منبع	4
+maximum likelihood	درست‌نمایی بیشینه	4
+metric space	فضای متریک	4
+mining (metaphor)	استخراج معدن	4
+model cards	کارت‌های مدل	4
+nuance traps	تله‌های ظرافت	4
+objective function	تابع هدف	4
+pointwise mutual information	اطلاعات متقابل نقطه‌ای	4
+polysemy	چندمعنایی	4
+post-processing	پس‌پردازش	4
+pretrained	پیش‌آموخته	4
+relationalism	رابطه‌گرایی	4
+representativeness	بازنمایی‌کنندگی	4
+reproducibility	بازتولیدپذیری	4
+scraper	خزنده وب	4
+semantic space	فضای معنایی	4
+singular value decomposition	تجزیه مقادیر منفرد	4
+skip-gram	اسکیپ‌گرم	4
+social network analysis	تحلیل شبکه اجتماعی	4
+spatial turn	چرخش فضایی	4
+structural holes	حفره‌های ساختاری	4
+substantialism	جوهرگرایی	4
+technical debt	بدهی فنی	4
+thing-concepts / relation-concepts	مفهوم‌های شیء / مفهوم‌های رابطه	4
+topology	توپولوژی	4
+training objectives	اهداف آموزش	4
+transformer	ترنسفورمر	4
+tuning parameters	پارامترهای تنظیمی	4
+vector	بردار	4
+à la carte (embedding)	آلاکارت	5
+affirmative action	اقدام ایجابی	5
+automated speech recognition	بازشناسی خودکار گفتار	5
+concept movers distance	فاصله جابه‌جاکننده مفهوم	5
+correlated topic modeling (CTM)	مدل‌سازی موضوعی همبسته	5
+cosine similarity	شباهت کسینوسی	5
+covariates	هم‌متغیرها	5
+crowdsourcing	جمع‌سپاری	5
+demonyms	نام‌های قومی‌مکانی	5
+embedding regression	رگرسیون تعبیه	5
+fictive kin	خویشاوندی خیالی	5
+fine-tuning	تنظیم دقیق	5
+Herfindahl index	شاخص هرفیندال	5
+hyperparameter tuning	تنظیم ابرپارامتر	5
+imputation	جانهی	5
+intracategorical	درون‌مقوله‌ای	5
+Latinx	لاتین‌تبار	5
+linguistic marketplace	بازار زبانی	5
+metadata	فراداده	5
+named entity recognition	بازشناسی موجودیت‌های نام‌دار	5
+panethnic	فراقومی	5
+preprocessing	پیش‌پردازش	5
+stemming / stemmer	ریشه‌یابی / ریشه‌یاب	5
+structural topic modeling (STM)	مدل‌سازی موضوعی ساختاری	5
+variation (linguistic)	تنوع	5
+Welch’s t-test	آزمون t ولش	5
+word window	پنجره واژه	5
+adaptive resonance associative maps (ARAM)	نگاشت‌های تداعی تشدید انطباقی	6
+APIs	رابط‌های برنامه‌نویسی کاربردی	6
+artificial intelligence (AI)	هوش مصنوعی	6
+cascade networks	شبکه‌های آبشاری	6
+Chinese computational sociology	جامعه‌شناسی محاسباتی چینی	6
+coloniality	استعمارگی	6
+commercialized censorship	سانسور تجاری‌شده	6
+computer vision	بینایی رایانه‌ای	6
+contentious politics	سیاست ستیزه‌جویانه	6
+data sparsity	کم‌دادگی	6
+dictionary-based	مبتنی بر فرهنگ‌نامه	6
+information retrieval	بازیابی اطلاعات	6
+k nearest neighbor (kNN)	k نزدیک‌ترین همسایه	6
+Long Short-Term Memory (LSTM)	حافظه طولانی کوتاه‌مدت	6
+machine translation	ترجمه ماشینی	6
+maximum entropy	بیشینه آنتروپی	6
+multimodal ML	یادگیری ماشین چندوجهی	6
+outliers	داده‌های پرت	6
+parser	تجزیه‌گر	6
+part-of-speech (POS) tagging	برچسب‌گذاری اجزای کلام	6
+placebo tests	آزمون‌های دارونما	6
+reverse engineering	مهندسی معکوس	6
+segmentation	تقطیع	6
+self-media	خودرسانه	6
+sentiment analysis	تحلیل احساسات	6
+support vector machine (SVM)	ماشین بردار پشتیبان	6
+text classification	طبقه‌بندی متن	6
+text mining	متن‌کاوی	6
+tokenization	نشانه‌گذاری	6
+unstructured data	داده‌های بی‌ساختار	6
+active learning	یادگیری فعال	7
+African American English (AAE)	انگلیسی آمریکایی آفریقایی‌تبار	7
+annotated dataset	مجموعه‌داده حاشیه‌نویسی‌شده	7
+audit	ممیزی	7
+confusion matrix	ماتریس درهم‌ریختگی	7
+content moderation	تعدیل محتوا	7
+contextualized embeddings	تعبیه‌های بافتمند	7
+counter-speech	گفتار مقابله‌ای	7
+critical race theory	نظریه انتقادی نژاد	7
+dense representation	بازنمایی چگال	7
+distributional semantics	معناشناسی توزیعی	7
+document-term matrix	ماتریس سند واژه	7
+evaluation templates	قالب‌های ارزیابی	7
+false negatives	منفی‌های کاذب	7
+few-shot learning	یادگیری با نمونه‌های اندک	7
+GPT	ترنسفورمرهای مولد پیش‌آموخته	7
+hapax legomena	تک‌کاربردها	7
+lexicon	فرهنگ‌واژه	7
+ML pipeline	زنجیره یادگیری ماشین	7
+natural experiment	آزمایش طبیعی	7
+oversampling	بیش‌نمونه‌گیری	7
+precision	دقت	7
+recall	بازیابی	7
+reclaimed slurs	دشنام‌های بازپس‌گرفته‌شده	7
+reliability	پایایی	7
+sampling bias	سوگیری نمونه‌گیری	7
+slurs	دشنام‌های تحقیرآمیز	7
+sparse representation	بازنمایی تنک	7
+stopwords	واژه‌های ایست	7
+supervised text classification	طبقه‌بندی نظارت‌شده متن	7
+synthetic data	داده‌های ساختگی	7
+architecture (model)	معماری	8
+bag-of-visual-words	کیسه واژه‌های دیداری	8
+CLIP	پیش‌آموزش تقابلی زبان و تصویر	8
+content analysis	تحلیل محتوا	8
+convolutional neural network	شبکه عصبی پیچشی	8
+dual-coding theory	نظریه رمزگذاری دوگانه	8
+end-to-end	سرتاسری	8
+hierarchical clustering	خوشه‌بندی سلسله‌مراتبی	8
+intercoder reliability	پایایی میان کدگذاران	8
+K-means	K-میانگین	8
+microinteractions	کنش‌های متقابل خرد	8
+object detection	تشخیص شیء	8
+panel	تابلویی	8
+representation learning	یادگیری بازنمایی	8
+ROC curve	منحنی مشخصه عملکرد گیرنده	8
+self-personalization	شخصی‌سازی خود	8
+semantic segmentation	تقطیع معنایی	8
+state capacity	ظرفیت دولتی	8
+text-as-data	متن به‌مثابه داده	8
+unsupervised clustering	خوشه‌بندی نظارت‌نشده	8
+validation	اعتبارسنجی	8
+visual landscapes	چشم‌اندازهای دیداری	8
+anomaly detection	تشخیص ناهنجاری	9
+association mining	کاوش وابستگی	9
+backpropagation	پس‌انتشار	9
+balanced classes	کلاس‌های متوازن	9
+brute force	زورآزمایانه	9
+centroid	مرکز خوشه	9
+cluster label	برچسب خوشه	9
+clustering	خوشه‌بندی	9
+confounder	عامل مخدوش‌کننده	9
+container strategy	راهبرد ظرف	9
+cultural capital	سرمایه فرهنگی	9
+dimensionality reduction	کاهش ابعاد	9
+Euclidean distance	فاصله اقلیدسی	9
+feature distance	فاصله ویژگی‌ها	9
+fuzzy clustering	خوشه‌بندی فازی	9
+lagged value	مقدار وقفه‌دار	9
+neighborhood effects	اثرهای محله	9
+pseudocode	شبه‌کد	9
+segregation	جداگزینی	9
+selection paradigm	پارادایم گزینش	9
+sociogeographical	جامعه‌جغرافیایی	9
+spatial autocorrelation	خودهمبستگی فضایی	9
+spatial data	داده‌های فضایی	9
+spatial social science	علوم اجتماعی فضایی	9
+spatial weights	وزن‌های فضایی	9
+spatially weighted approaches	رویکردهای وزن‌دهی‌شده فضایی	9
+transfer learning	یادگیری انتقالی	9
+within-cluster sum of squares	مجموع مجذورات درون‌خوشه‌ای	9
+audio signal processing	پردازش سیگنال صوتی	10
+audio tagging	برچسب‌گذاری صوت	10
+essentialist	ذات‌گرایانه	10
+market partitions	بخش‌بندی بازار	10
+MFCC	ضرایب کپسترال فرکانس مل	10
+organizational ecology	بوم‌شناسی سازمانی	10
+singing voice synthesis	ترکیب صدای آواز	10
+social distinction	تمایز اجتماعی	10
+spectrogram	طیف‌نگاره	10
+abductive inquiry	پژوهش ابداکتیو	11
+accessing	دسترسی	11
+affect control theory	نظریه کنترل عاطفه	11
+assembling	سرهم‌کردن	11
+benchmark datasets	مجموعه‌داده‌های محک	11
+betweenness centrality	مرکزیت بینابینی	11
+casting	قالب‌ریزی	11
+categorical myopia	کوته‌بینی مقوله‌ای	11
+coded bias	سوگیری رمزگذاری‌شده	11
+coded inequality	نابرابری رمزگذاری‌شده	11
+computational grounded theory	نظریه زمینه‌ای محاسباتی	11
+conceptual metaphor theory	نظریه استعاره مفهومی	11
+convertibility	تبدیل‌پذیری	11
+craft	هنر (به معنای پیشه و مهارت)	11
+data appropriation	تصاحب داده	11
+data stewardship	نگهداری داده	11
+dependency parsing	تجزیه وابستگی	11
+durable inequality	نابرابری پایدار	11
+ethnoarray	آرایه قوم‌نگارانه	11
+eugenics	اصلاح نژاد	11
+feature engineering	مهندسی ویژگی	11
+filtering	پالایش	11
+gentrification	اعیانی‌سازی	11
+linkage	پیوندپذیری	11
+modularity	پیمانگی	11
+munging	ورزدادن	11
+noticing	دریافتن	11
+ontology	هستی‌شناسی	11
+provenance	خاستگاه	11
+prospecting	جست‌وجوگری	11
+rational choice	انتخاب عقلانی	11
+reactivity	واکنش‌مندی	11
+redlining	خط‌قرمزکشی	11
+retracing	بازپیمایی	11
+semantic coherence	انسجام معنایی	11
+visualizing	بصری‌سازی	11
+weaving	بافتن	11
+accuracy (metric, vs precision)	صحت (در معنای عام و در «دقت پیش‌بینی»: دقت)	12
+Akaike information criterion	معیار اطلاعات آکائیکه	12
+aleatoric uncertainty	عدم قطعیت تصادفی	12
+AUC-ROC	مساحت زیر منحنی مشخصه عملکرد گیرنده	12
+Bayesian information criterion	معیار اطلاعات بیزی	12
+black-box problem	مسئله جعبه سیاه	12
+comparative fit index	شاخص برازش تطبیقی	12
+cost function	تابع هزینه	12
+cross-validation	اعتبارسنجی متقابل	12
+double-descent curve	منحنی فرود دوگانه	12
+dropout	کنارگذاشتن تصادفی واحدها	12
+early stopping	توقف زودهنگام	12
+ensemble models	مدل‌های گروهی	12
+epistemic uncertainty	عدم قطعیت معرفتی	12
+goodness of fit	نیکویی برازش	12
+k-fold cross-validation	اعتبارسنجی متقابل k-لایه‌ای	12
+leave-one-out cross-validation	اعتبارسنجی متقابل یکی‌کنارگذار	12
+loss function	تابع زیان	12
+mean absolute error (MAE)	میانگین قدرمطلق خطا	12
+mean squared error (MSE)	میانگین مجذور خطا	12
+misspecification	خطای تصریح	12
+pruning (pre/post)	هرس (پیش‌هرس / پس‌هرس)	12
+regularization	منظم‌سازی	12
+residual analysis	تحلیل باقیمانده‌ها	12
+RMSEA	ریشه میانگین مجذور خطای تقریب	12
+scope conditions	شرایط دامنه	12
+sensitivity	حساسیت	12
+SHAP	توضیحات افزایشی شپلی	12
+specificity	ویژگی‌مندی	12
+structural equation models	مدل‌های معادلات ساختاری	12
+Tucker-Lewis index	شاخص تاکر لوئیس	12
+under-computing	کم‌محاسبه‌کردن	12
+unknown fitting	برازش نامعلوم	12
+adjusted R-squared	ضریب تعیین تعدیل‌شده	13
+ANOVA	تحلیل واریانس	13
+Benjamini-Hochberg procedure	رویه بنیامینی هوخبرگ	13
+boundary work	مرزبندی علمی	13
+convergent validity	اعتبار همگرا	13
+counterfactuals	خلاف‌واقع‌ها	13
+divergent validity	اعتبار واگرا	13
+estimand	برآوردخواه	13
+false discovery rate	نرخ کشف کاذب	13
+hypothetico-deductive model	مدل فرضی‌قیاسی	13
+linguistic relativity hypothesis	فرضیه نسبیت زبانی	13
+metatheoretical	فرانظری	13
+multiple comparisons	مقایسه‌های چندگانه	13
+nature versus nurture	طبیعت در برابر تربیت	13
+penalized regression	رگرسیون جریمه‌شده	13
+polygenic score	نمره چندژنی	13
+potential outcomes framework	چارچوب پیامدهای بالقوه	13
+predictability hypothesis	فرضیه پیش‌بینی‌پذیری	13
+predictability main/moderation effects	اثرهای اصلی/تعدیلی پیش‌بینی‌پذیری	13
+semantic differential scales	مقیاس‌های افتراق معنایی	13
+symbolic interactionism	کنش متقابل نمادین	13
+treatment	مداخله	13
+digital ethnography	قوم‌نگاری دیجیتال	14
+computational ethnography	قوم‌نگاری محاسباتی	14
+machine anthropology	انسان‌شناسی ماشینی	14
+participant observation	مشاهده مشارکتی	14
+extended case method	روش مورد گسترده	14
+post-positivist realism	واقع‌گرایی پسااثبات‌گرا	14
+ecological validity	اعتبار بوم‌شناختی	14
+CAQDAS	نرم‌افزار تحلیل داده کیفی به کمک رایانه	14
+QDA	تحلیل داده‌های کیفی	14
+transcription	پیاده‌سازی	14
+codebook	کتاب کد	14
+heatmap	نقشه حرارتی	14
+seed words	واژه‌های بذر	14
+truncated SVD	تجزیه مقادیر منفرد بریده	14
+contextualized word embeddings	تعبیه‌های واژه بافتمند	14
+Krippendorff’s α	آلفای کریپندورف	14
+modularity-based partition	افراز مبتنی بر پیمانگی	14
+extended computational case method	روش مورد محاسباتی گسترده	14
+abduction	ابداکشن	15
+point estimates	برآوردهای نقطه‌ای	15
+sociological imagination	تخیل جامعه‌شناختی	15
+trading zone	منطقه مبادله	15
+computational ethnographer	قوم‌نگار محاسباتی	15
+science and technology studies (STS)	مطالعات علم و فناوری	15
+analogical theorizing	نظریه‌پردازی قیاسی (تمثیلی)	15
+affordances	قابلیت‌ها	15
+co-occurrence	هم‌رخدادی	15
+structural equivalence	هم‌ارزی ساختاری	15
+dynamic window	پنجره پویا	15
+data augmentation	افزایش داده	15
+treatment effects	اثرهای مداخله	15
+causal inference	استنباط علّی	15
+causal trees	درخت‌های علّی	15
+bias-variance tradeoff	بده‌بستان سوگیری و واریانس	15
+holdout sample	نمونه کنارگذاشته‌شده	15
+noise	نوفه	15
+replication crisis	بحران تکرارپذیری	15
+analytical sociology	جامعه‌شناسی تحلیلی	15
+street-level bureaucracy	دیوان‌سالاری سطح خیابان	15
+cultural sociology	جامعه‌شناسی فرهنگی	34
+data mining	داده‌کاوی	34
+thick reading	خوانش ضخیم	34
+computational hermeneutics	هرمنوتیک محاسباتی	34
+forensic social sciences	علوم اجتماعی جنایی (پزشکی قانونی)	34
+lexicometric analysis	تحلیل واژه‌سنجی	34
+culture of data	فرهنگ داده	34
+stereotypes	کلیشه‌ها	34
+total corpus quality	کیفیت کلی پیکره	34
+annotators	حاشیه‌نویسان	34
+gig workers	کارگران گیگ	34
+generative AI	هوش مصنوعی مولد	34
+feature extraction	استخراج ویژگی	34
+frames	قاب‌ها	34
+schemas	طرح‌واره‌ها	34
+elective affinity	خویشاوندی گزینشی	34
+heteroglossia	چندصدایی	34
+computational abductive analysis	تحلیل ابداکتیو محاسباتی	34
+preprocessing	پیش‌پردازش	34
+text classification	طبقه‌بندی متن	34
+sequence labeling	برچسب‌گذاری توالی	34
+fatigue effect	اثر خستگی	34
+generative pre-trained transformer (GPT)	ترنسفورمر پیش‌آموخته مولد	34
+zero-shot learning	یادگیری بدون نمونه	34
+crowd-workers	کارگران جمع‌سپاری‌شده	34
+open-source	متن‌باز	34
+de-biasing	سوگیری‌زدایی	34
+stances	مواضع	34
+semantic triplets	سه‌تایی‌های معنایی	34
+dependency parsers	تجزیه‌گرهای وابستگی	34
+keypoints	نقاط کلیدی	34
+universal approximation	تقریب جهانی	34
+omitted variables	متغیرهای حذف‌شده	34
+methodological bricolage	سرهم‌بندی روش‌شناختی	34
+Galois lattices	مشبکه‌های گالوا	34
+multiple correspondence analysis	تحلیل تناظر چندگانه	34
+path dependence	وابستگی به مسیر	35
+tipping points	نقاط اوج‌گیری	35
+social diffusion	اشاعه اجتماعی	35
+threshold models	مدل‌های آستانه‌ای	35
+social learning	یادگیری اجتماعی	35
+high-dimensional	پربعد	35
+causal identification	شناسایی علّی	35
+regression adjustment	تعدیل رگرسیونی	35
+stochastic actor-oriented models	مدل‌های تصادفی کنشگرمحور	35
+proxy	جانشین	35
+ridge regression	رگرسیون ستیغی	35
+statistical twins	دوقلوهای آماری	35
+recommender system	نظام توصیه‌گر	35
+algorithmic confounding	مخدوش‌کنندگی الگوریتمی	35
+bootstrap	بوت‌استرپ	35
+relative risk	خطر نسبی	35
+risk ratio	نسبت خطر	35
+latent homophily	هم‌جنس‌گزینی پنهان	35
+mixed-membership stochastic block models	مدل‌های بلوکی تصادفی با عضویت آمیخته	35
+node embeddings	تعبیه‌های گره	35
+matrix factorization	تجزیه ماتریسی	35
+exponential random graph model (ERGM)	مدل گراف تصادفی نمایی	35
+ego / alters	خود / دیگری‌ها	35
+latent space model	مدل فضای پنهان	35
+log odds	لگاریتم بخت	35
+exogenous variation	تغییرپذیری برون‌زا	35
+two-stage least squares	حداقل مربعات دومرحله‌ای	35
+causal directed acyclic graph (DAG)	گراف جهت‌دار بی‌دور علّی	35
+critical mass	توده بحرانی	35
+micro-macro link	پیوند خرد و کلان	35
+complex contagion	سرایت پیچیده	35
+self-fulfilling prophecy	پیشگویی خودکامبخش	35
+cumulative advantage	مزیت انباشتی	35
+mechanism-based explanation	تبیین سازوکارمحور	35
+agent-based models	مدل‌های عامل‌بنیان	35
+generative sufficiency	کفایت مولد	35
+moderators	تعدیل‌کننده‌ها	35
+sensitivity analysis	تحلیل حساسیت	35
+measurement error	خطای اندازه‌گیری	35
+treatment leakage	نشت مداخله	35
+difference-in-differences	تفاضل در تفاضل	35
+regression discontinuity design	طرح ناپیوستگی رگرسیونی	35
+negative control methods	روش‌های کنترل منفی	35
+selection bias	سوگیری گزینش	35
