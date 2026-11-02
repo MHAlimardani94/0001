@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head>
+<head><script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>صنعت فرهنگ و نگاه</title>
@@ -224,6 +224,13 @@ figure.fw{margin:0;min-width:0}
   #nav{bottom:auto;top:50%;left:6px;right:6px;justify-content:space-between;transform:translateY(-50%)}
   #help,#count{display:none}
 }
+
+/* no-JS fallback (e.g. iPhone Files preview): show all slides as a scrolling list */
+html:not(.js),html:not(.js) body{height:auto;overflow:auto}
+html:not(.js) #stage{position:static}
+html:not(.js) .slide{position:relative;inset:auto;margin:12px;opacity:1;visibility:visible;transform:none;pointer-events:auto;overflow:visible}
+html:not(.js) #nav,html:not(.js) #help{display:none}
+html:not(.js) .fadeup{opacity:1!important;transform:none!important}
 </style>
 
 </head>
