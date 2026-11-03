@@ -16,7 +16,7 @@ Alireza Kia
 Faculty of Social Sciences, University of Tehran, Tehran, Iran
 [email]
 
-**Word count:** c. 6,500, including notes and references.
+**Word count:** c. 9,250, including notes and references.
 
 **Acknowledgments:** [Optional.]
 
