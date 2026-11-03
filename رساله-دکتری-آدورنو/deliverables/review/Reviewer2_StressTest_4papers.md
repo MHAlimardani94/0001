@@ -11,7 +11,7 @@ Pillars with no material flaw are stated at the end of each paper, so that effor
 **1. [Results – Validity]: The headline validity coefficient comes entirely from separating the three strata, not from ordering videos.**
 - Evidence from text: "The main estimate, rho = 0.47 (bootstrap CI 0.12 to 0.75, p = 0.008), passes the 0.30 threshold (Table 5)".
 - Reviewer's concern: The 30 videos were sampled from the top, middle and bottom thirds. Rerunning V1 within each third gives rho = 0.61, −0.26 and −0.55 (10 videos each); the pooled within-third correlation is −0.07. A reader who sees only 0.47 will assume the index orders videos the way humans do. It does not; it separates bands.
-- Required action (Done): Report the within-stratum result and state the claim it licenses: extreme-groups validity, not fine-grained ordering. This also gives the existing sentence "the exact order of videos close to each other should be read with caution" an empirical basis.
+- Required action (Done): Report the within-stratum result and explain it. The coding cannot test order within a band: the index range is narrow there, there are ceiling effects and ties, and n = 10. So this is not evidence against the index. State the claim the coding licenses, extreme-groups validity, and note that fine ordering rests on model agreement and split-half reliability.
 
 **2. [Methodology – Construct contamination]: The index may be a studio-versus-location detector.**
 - Evidence from text: "In this case the index registers the absence of a studio set more than the absence of the performance template."
