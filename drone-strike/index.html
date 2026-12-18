@@ -62,7 +62,17 @@ const sun=new THREE.DirectionalLight(0xffedcf,2.7);sun.position.set(-500,800,250
 const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 const sand=mat(0xb99b6d),sand2=mat(0x947b59),rock=mat(0x657078),dark=mat(0x252f35,.55,.35),droneMat=mat(0x56635d,.65,.25),glass=mat(0x182e3b,.3,.5),glow=new THREE.MeshBasicMaterial({color:0x45ffe0});
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(4200,4200,1,1),sand);ground.rotation.x=-Math.PI/2;ground.position.y=-20;ground.receiveShadow=true;scene.add(ground);
-// terrain ridges
+
+// animated ocean patch: layered shader waves, Fresnel edge and moving sun glints
+const oceanUniforms={uTime:{value:0},uDeep:{value:new THREE.Color(0x062b43)},uShallow:{value:new THREE.Color(0x278b91)},uSun:{value:new THREE.Vector3(-.4,.8,.25).normalize()}};
+const oceanMat=new THREE.ShaderMaterial({uniforms:oceanUniforms,transparent:false,vertexShader:`
+varying vec3 vWorld; varying vec3 vNormal; varying vec2 vUv; uniform float uTime;
+void main(){vUv=uv; vec3 p=position; float wave=sin(p.x*.018+uTime*1.1)*.8+cos(p.y*.025-uTime*.8)*.55+sin((p.x+p.y)*.009+uTime*.6)*.9; p.z+=wave; vec4 world=modelMatrix*vec4(p,1.0); vWorld=world.xyz; vNormal=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*world;}`,
+fragmentShader:`
+uniform vec3 uDeep; uniform vec3 uShallow; uniform vec3 uSun; uniform float uTime; varying vec3 vWorld; varying vec3 vNormal; varying vec2 vUv;
+void main(){vec3 N=normalize(vNormal); vec3 V=normalize(cameraPosition-vWorld); float fres=pow(1.0-max(dot(N,V),0.0),3.0); float rip=sin(vUv.x*950.0+uTime*2.0)*sin(vUv.y*740.0-uTime*1.7); float bands=smoothstep(.15,.95,rip); vec3 col=mix(uDeep,uShallow,.25+.22*bands+fres*.5); vec3 H=normalize(uSun+V); float spec=pow(max(dot(N,H),0.0),100.0); float sparkle=pow(max(dot(N,H),0.0),380.0); col+=vec3(.48,.72,.72)*spec*.7+vec3(1.0,.83,.57)*sparkle*.85; gl_FragColor=vec4(col,1.0);}`});
+const ocean=new THREE.Mesh(new THREE.PlaneGeometry(2300,2600,1,1),oceanMat);ocean.rotation.x=-Math.PI/2;ocean.position.set(1450,-18.8,-1050);scene.add(ocean);
+\n// terrain ridges
 for(let i=0;i<34;i++){const h=90+Math.random()*190,w=180+Math.random()*300;const mesh=new THREE.Mesh(new THREE.ConeGeometry(w,h,5),rock);mesh.position.set((Math.random()-.5)*2700,h/2-22,-700-Math.random()*2100);mesh.rotation.y=Math.random()*6;mesh.scale.z=.7+Math.random();mesh.castShadow=true;scene.add(mesh)}
 // desert ripples
 for(let i=0;i<95;i++){const ridge=new THREE.Mesh(new THREE.TorusGeometry(45+Math.random()*130,1.3,4,36,Math.PI),mat(0x806b50));ridge.rotation.x=Math.PI/2;ridge.position.set((Math.random()-.5)*2600,-18,-100-Math.random()*2300);ridge.scale.set(1,.35,1);scene.add(ridge)}
@@ -85,7 +95,37 @@ const navLight=new THREE.Mesh(new THREE.SphereGeometry(.55,8,8),glow);navLight.p
 const nav2=navLight.clone();nav2.position.x=18;aircraft.add(nav2);
 aircraft.position.set(0,90,120);
 // target markers and gates: abstract, non-real-world training props
-const targets=[];
+
+// Cinematic, non-functional training-marker burst: hot core, sparks, smoke and expanding shock ring
+const effects=[];
+const rand=(a,b)=>a+Math.random()*(b-a);
+function spawnBurst(position){
+ const group=new THREE.Group();group.position.copy(position);scene.add(group);
+ const count=95,positions=new Float32Array(count*3),vel=[];
+ for(let i=0;i<count;i++){positions[i*3]=rand(-2,2);positions[i*3+1]=rand(-2,2);positions[i*3+2]=rand(-2,2);const d=new THREE.Vector3(rand(-1,1),rand(-.15,1.4),rand(-1,1)).normalize();vel.push(d.multiplyScalar(rand(18,75)));}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+ const fire=new THREE.Points(geo,new THREE.PointsMaterial({color:0xff9a32,size:5.5,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false}));group.add(fire);
+ const smokeGeo=new THREE.BufferGeometry(),smokePos=new Float32Array(34*3),smokeVel=[];
+ for(let i=0;i<34;i++){smokePos[i*3]=rand(-2,2);smokePos[i*3+1]=rand(-1,1);smokePos[i*3+2]=rand(-2,2);smokeVel.push(new THREE.Vector3(rand(-1,1),rand(.5,1.8),rand(-1,1)).multiplyScalar(rand(5,15)));}
+ smokeGeo.setAttribute('position',new THREE.BufferAttribute(smokePos,3));
+ const smoke=new THREE.Points(smokeGeo,new THREE.PointsMaterial({color:0x555d61,size:13,transparent:true,opacity:.58,depthWrite:false}));group.add(smoke);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2,.65,8,48),new THREE.MeshBasicMaterial({color:0xffc36a,transparent:true,opacity:.95,blending:THREE.AdditiveBlending}));ring.rotation.x=Math.PI/2;group.add(ring);
+ const core=new THREE.Mesh(new THREE.SphereGeometry(3,12,10),new THREE.MeshBasicMaterial({color:0xffe2a0,transparent:true,opacity:.95,blending:THREE.AdditiveBlending}));group.add(core);
+ effects.push({group,fire,smoke,ring,core,vel,smokeVel,life:1.8,max:1.8});
+}
+function updateEffects(dt){
+ for(let i=effects.length-1;i>=0;i--){const e=effects[i];e.life-=dt;const t=1-e.life/e.max;
+ const a=e.fire.geometry.attributes.position.array, b=e.smoke.geometry.attributes.position.array;
+ for(let j=0;j<e.vel.length;j++){e.vel[j].y-=18*dt;a[j*3]+=e.vel[j].x*dt;a[j*3+1]+=e.vel[j].y*dt;a[j*3+2]+=e.vel[j].z*dt;}
+ for(let j=0;j<e.smokeVel.length;j++){e.smokeVel[j].y+=3*dt;b[j*3]+=e.smokeVel[j].x*dt;b[j*3+1]+=e.smokeVel[j].y*dt;b[j*3+2]+=e.smokeVel[j].z*dt;}
+ e.fire.geometry.attributes.position.needsUpdate=true;e.smoke.geometry.attributes.position.needsUpdate=true;
+ e.fire.material.opacity=Math.max(0,1-t);e.fire.material.size=5.5*(1+t*.5);
+ e.smoke.material.opacity=Math.max(0,.58*(1-t));e.smoke.material.size=13+t*19;
+ e.ring.scale.setScalar(1+t*10);e.ring.material.opacity=1-t;e.core.scale.setScalar(1+t*3);e.core.material.opacity=1-t;
+ if(e.life<=0){scene.remove(e.group);e.fire.geometry.dispose();e.smoke.geometry.dispose();effects.splice(i,1);}
+ }
+}
+\nconst targets=[];
 for(let i=0;i<9;i++){let x=(Math.random()-.5)*620,y=18+Math.random()*35,z=-350-i*190;const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
 const ring=new THREE.Mesh(new THREE.TorusGeometry(12,1.4,8,24),glow);g.add(ring);const core=new THREE.Mesh(new THREE.OctahedronGeometry(7),mat(0x2b766f,.35,.3));g.add(core);const beam=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,35,8),glow);beam.position.y=-24;g.add(beam);targets.push({group:g,tagged:false});}
 const gates=[];
@@ -96,10 +136,10 @@ const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e
 document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
 document.getElementById('fire').addEventListener('pointerdown',tagTarget);
 let active=false,speed=110,alt=90,heading=0,pitch=0,roll=0,tagged=0,gateCount=0;
-function tagTarget(){if(!active)return;let best=null,dist=Infinity;for(const t of targets){if(t.tagged)continue;const p=t.group.position.clone().project(camera);const d=Math.hypot(p.x,p.y);if(p.z<1&&d<dist){dist=d;best=t}}if(best&&dist<.24){best.tagged=true;best.group.scale.setScalar(.001);tagged++;document.getElementById('objective').textContent='TRAINING TAG CONFIRMED — '+tagged+'/'+targets.length+' markers';}}
+function tagTarget(){if(!active)return;let best=null,dist=Infinity;for(const t of targets){if(t.tagged)continue;const p=t.group.position.clone().project(camera);const d=Math.hypot(p.x,p.y);if(p.z<1&&d<dist){dist=d;best=t}}if(best&&dist<.24){best.tagged=true;spawnBurst(best.group.position.clone());best.group.scale.setScalar(.001);tagged++;document.getElementById('objective').textContent='TRAINING TAG CONFIRMED — '+tagged+'/'+targets.length+' markers';}}
 document.getElementById('launch').onclick=()=>{active=true;document.getElementById('start').style.display='none';};
 let last=performance.now();
-function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
+function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;oceanUniforms.uTime.value=now/1000;updateEffects(dt);
 if(active){
 const turn=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0);
 const climb=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
