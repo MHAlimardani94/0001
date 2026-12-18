@@ -1,162 +1,169 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>DRONE STRIKE // MQ-1</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07131c">
+<title>DRONE STRIKE — Flight Test Range</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#06111b;color:#d9f4f3;font-family:Arial,sans-serif}canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 5px #000}
-.panel{background:linear-gradient(135deg,#071b27cc,#0a2634aa);border:1px solid #65d8d477;padding:10px 13px;backdrop-filter:blur(5px);clip-path:polygon(0 0,100% 0,100% 82%,91% 100%,0 100%)}
-#top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:12px}
-#brand{font-size:12px;letter-spacing:3px;color:#7ce6dd}#mission{font-size:11px;color:#d5e8e7;margin-top:5px}
-#status{font-size:11px;line-height:1.7;text-align:right}
-#reticle{position:absolute;left:50%;top:48%;width:82px;height:82px;transform:translate(-50%,-50%);border:1px solid #8cebe0aa;border-radius:50%}
-#reticle:before,#reticle:after{content:"";position:absolute;background:#8cebe0aa}
-#reticle:before{width:110px;height:1px;left:-15px;top:40px}#reticle:after{height:110px;width:1px;top:-15px;left:40px}
-.corner{position:absolute;width:15px;height:15px;border-color:#a1fff1;border-style:solid}.c1{top:-3px;left:-3px;border-width:2px 0 0 2px}.c2{top:-3px;right:-3px;border-width:2px 2px 0 0}.c3{bottom:-3px;left:-3px;border-width:0 0 2px 2px}.c4{bottom:-3px;right:-3px;border-width:0 2px 2px 0}
-#bottom{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:end;gap:12px}
-#readout{font-size:11px;line-height:1.8}#objective{font-size:12px;color:#b9ffdf;max-width:320px}
-#help{font-size:10px;color:#afc5c6;text-align:right;line-height:1.7}
-#start{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#164052cc,#030a12f2);z-index:5}
-#card{width:min(540px,92vw);padding:30px;background:#071923ee;border:1px solid #65d8d4;box-shadow:0 0 70px #16a8a055}
-h1{margin:0 0 5px;font-size:clamp(28px,6vw,48px);letter-spacing:4px}#sub{color:#7ce6dd;letter-spacing:3px;font-size:11px}
-p{color:#c1d3d4;line-height:1.6;font-size:13px}button{pointer-events:auto;background:#75e4d7;color:#03131b;border:0;padding:13px 22px;font-weight:bold;letter-spacing:2px;cursor:pointer}
-#touch{position:fixed;bottom:85px;left:0;right:0;display:none;justify-content:space-between;padding:0 18px;pointer-events:none}
-.pad{display:grid;grid-template-columns:repeat(3,44px);gap:5px;pointer-events:auto}.pad button{padding:10px 0;background:#0b2838aa;color:#bafff4;border:1px solid #77ddd866}
-#fire{pointer-events:auto;border-radius:50%;width:72px;height:72px;padding:0;background:#963f39dd;color:white;border:2px solid #ffaaa0}
-@media(max-width:700px){#touch{display:flex}#help{display:none}#top{font-size:10px}.panel{padding:8px}#bottom{bottom:165px}}
+:root{color-scheme:dark;--cyan:#7af4ec;--ice:#dff7f5;--muted:#9bb8bf;--panel:rgba(5,18,27,.76);--line:rgba(122,244,236,.36);--gold:#ffca76}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07131c;color:var(--ice);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;touch-action:none}
+body{isolation:isolate}
+#game-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#hud{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .5s ease}
+body.playing #hud{opacity:1}
+.hud-panel{background:linear-gradient(135deg,rgba(5,19,29,.82),rgba(8,33,43,.56));border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.2),inset 0 0 28px rgba(88,219,207,.035);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+#topbar{position:absolute;top:max(12px,env(safe-area-inset-top));left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#brand{padding:10px 14px;min-width:190px}
+.eyebrow{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);font-weight:800}
+#mission-name{font-size:13px;font-weight:800;letter-spacing:1.6px;margin-top:5px}
+#mission-sub{font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:3px}
+#status{padding:9px 13px;text-align:right;font-size:9px;line-height:1.8;min-width:125px;color:#c5d9db}
+#status strong{color:var(--cyan);font-weight:800}
+#reticle{position:absolute;left:50%;top:46%;width:74px;height:74px;transform:translate(-50%,-50%);border:1px solid rgba(188,255,247,.7);border-radius:50%;box-shadow:0 0 18px rgba(68,240,220,.12)}
+#reticle:before,#reticle:after{content:"";position:absolute;background:rgba(188,255,247,.7)}
+#reticle:before{width:98px;height:1px;left:-13px;top:36px}
+#reticle:after{height:98px;width:1px;top:-13px;left:36px}
+.reticle-dot{position:absolute;width:4px;height:4px;background:var(--cyan);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+#reticle small{position:absolute;left:50%;top:calc(100% + 13px);transform:translateX(-50%);font-size:8px;letter-spacing:2px;color:#d4ffff;white-space:nowrap}
+#left-readout{position:absolute;left:14px;bottom:max(15px,env(safe-area-inset-bottom));display:flex;gap:7px;align-items:stretch}
+.read-cell{padding:8px 11px;min-width:78px}
+.read-label{font-size:8px;letter-spacing:2px;color:var(--muted)}
+.read-value{font-size:18px;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums;margin-top:2px}
+.read-unit{font-size:8px;color:var(--cyan);margin-left:3px}
+#objective{position:absolute;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 16px;width:min(380px,42vw);min-width:230px}
+#objective-title{font-size:8px;letter-spacing:2.5px;color:var(--cyan);font-weight:900}
+#objective-line{font-size:11px;font-weight:700;margin:5px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#progress-track{height:3px;background:rgba(255,255,255,.13);overflow:hidden}
+#progress-fill{height:100%;width:0;background:linear-gradient(90deg,#4bc9bf,#e1ffbf);box-shadow:0 0 12px rgba(122,244,236,.7);transition:width .25s ease}
+#radar-wrap{position:absolute;right:14px;bottom:max(15px,env(safe-area-inset-bottom));width:120px;height:120px;padding:8px;border-radius:50%;background:rgba(3,14,22,.55);border:1px solid rgba(122,244,236,.35);box-shadow:0 0 24px rgba(0,0,0,.2)}
+#radar{width:100%;height:100%;display:block}
+#toast{position:absolute;left:50%;top:14%;transform:translate(-50%,-10px);opacity:0;padding:9px 15px;border:1px solid rgba(122,244,236,.52);background:rgba(4,20,29,.84);font-size:10px;letter-spacing:1.3px;font-weight:800;transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#touch-ui{position:fixed;z-index:3;inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0;display:none;align-items:flex-end;justify-content:space-between;padding:0 18px;pointer-events:none}
+#stick{width:132px;height:132px;border-radius:50%;border:1px solid rgba(155,255,245,.32);background:radial-gradient(circle,rgba(43,114,126,.23),rgba(4,20,29,.25));box-shadow:inset 0 0 30px rgba(122,244,236,.08);position:relative;pointer-events:auto;touch-action:none}
+#stick:before{content:"";position:absolute;left:50%;top:50%;height:1px;width:74%;transform:translate(-50%,-50%);background:rgba(155,255,245,.16)}
+#stick:after{content:"";position:absolute;left:50%;top:50%;width:1px;height:74%;transform:translate(-50%,-50%);background:rgba(155,255,245,.16)}
+#stick-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#c9fffa,#42b7b2 60%,#17606c);border:1px solid rgba(222,255,252,.85);box-shadow:0 4px 18px rgba(0,0,0,.4),0 0 20px rgba(88,244,224,.2)}
+#touch-actions{display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:auto}
+.touch-btn{width:82px;height:54px;border:1px solid rgba(122,244,236,.48);background:rgba(5,22,32,.74);color:#e2ffff;font-size:9px;font-weight:900;letter-spacing:1.5px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+#tag-btn{width:88px;height:88px;border-radius:50%;clip-path:none;border:2px solid rgba(122,244,236,.7);background:radial-gradient(circle,rgba(31,111,111,.8),rgba(3,24,34,.88));box-shadow:0 0 24px rgba(64,232,218,.18);font-size:10px}
+#launch-screen{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 68% 42%,rgba(35,91,105,.24),transparent 40%),linear-gradient(120deg,rgba(3,12,20,.78),rgba(3,17,26,.94));}
+#launch-screen:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,10,16,.22),transparent 32%,rgba(3,10,16,.42)),repeating-linear-gradient(0deg,transparent 0 54px,rgba(154,239,231,.025) 55px 56px)}
+#launch-card{position:relative;width:min(660px,94vw);max-height:90vh;overflow:auto;padding:clamp(22px,5vw,46px);border:1px solid rgba(122,244,236,.72);background:linear-gradient(138deg,rgba(4,22,32,.95),rgba(7,28,40,.87));box-shadow:0 30px 100px rgba(0,0,0,.48),inset 0 0 80px rgba(79,192,185,.07)}
+#launch-card:before{content:"";position:absolute;right:-60px;top:-70px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(122,244,236,.12);box-shadow:0 0 0 26px rgba(122,244,236,.025),0 0 0 58px rgba(122,244,236,.018);pointer-events:none}
+#launch-tag{font-size:10px;color:var(--cyan);letter-spacing:4px;font-weight:900}
+h1{font-size:clamp(34px,7vw,68px);line-height:.96;letter-spacing:clamp(3px,.7vw,9px);margin:14px 0 13px;font-weight:950}
+#launch-desc{max-width:530px;font-size:14px;line-height:1.75;color:#c3d6d9;margin:18px 0}
+#feature-row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.feature{border:1px solid rgba(122,244,236,.24);padding:7px 10px;font-size:9px;color:#c8e9e7;letter-spacing:1.2px;background:rgba(79,193,186,.07)}
+#launch{width:100%;padding:16px 22px;border:0;background:linear-gradient(90deg,#a1fff1,#5ed7cd);color:#031720;font-weight:950;font-size:12px;letter-spacing:3px;box-shadow:0 7px 30px rgba(83,228,213,.2);cursor:pointer}
+#launch:disabled{opacity:.6;cursor:progress}
+#loading-line{margin-top:12px;min-height:16px;font-size:10px;letter-spacing:1px;color:#8daeb4;text-align:center}
+#error-box{display:none;margin-top:14px;padding:10px 12px;border:1px solid rgba(255,130,115,.55);background:rgba(90,27,24,.25);font-size:11px;line-height:1.5;color:#ffd2c9;overflow-wrap:anywhere}
+#footer-note{margin-top:18px;font-size:9px;line-height:1.6;color:#76939a;letter-spacing:.6px}
+@media(max-width:700px){
+ #topbar{top:max(8px,env(safe-area-inset-top));left:8px;right:8px}
+ #brand{padding:8px 10px;min-width:0}
+ .eyebrow{font-size:8px;letter-spacing:2px}
+ #mission-name{font-size:11px}
+ #mission-sub{font-size:8px}
+ #status{min-width:94px;padding:7px 9px;font-size:8px}
+ #reticle{top:43%;width:58px;height:58px}
+ #reticle:before{width:78px;left:-11px;top:28px}
+ #reticle:after{height:78px;top:-11px;left:28px}
+ #left-readout{left:8px;bottom:160px;gap:4px}
+ .read-cell{min-width:65px;padding:6px 7px}
+ .read-value{font-size:15px}
+ #objective{left:8px;right:8px;bottom:112px;transform:none;width:auto;min-width:0;padding:8px 10px}
+ #objective-line{font-size:10px;margin:3px 0 6px}
+ #radar-wrap{right:8px;bottom:160px;width:82px;height:82px;padding:5px}
+ #touch-ui{display:flex}
+ #launch-screen{padding:14px}
+ #launch-card{padding:24px 20px}
+ #launch-desc{font-size:12px}
+ #footer-note{font-size:8px}
+}
+@media(max-height:700px) and (max-width:700px){
+ #stick{width:108px;height:108px}
+ #stick-knob{width:42px;height:42px}
+ #touch-ui{bottom:max(8px,env(safe-area-inset-bottom))}
+ #left-readout{bottom:132px}
+ #radar-wrap{bottom:132px}
+ #objective{bottom:92px}
+ #tag-btn{width:72px;height:72px}
+}
 </style>
 </head>
 <body>
 <div id="hud">
- <div id="top">
-  <div class="panel"><div id="brand">CRANIUM FLIGHT SYSTEMS // PROTOTYPE</div><div id="mission">OPERATION 01 — DESERT TEST RANGE</div></div>
-  <div class="panel" id="status">AIRFRAME: MQ-1 CLASS<br>LINK: <span style="color:#76e5ba">STABLE</span><br>MODE: SIMULATION</div>
+ <div id="topbar">
+  <div id="brand" class="hud-panel">
+   <div class="eyebrow">CRANIUM FLIGHT SYSTEMS</div>
+   <div id="mission-name">DESERT RANGE // FLIGHT 01</div>
+   <div id="mission-sub">AUTONOMOUS FLIGHT TEST • PROTOTYPE</div>
+  </div>
+  <div id="status" class="hud-panel">LINK <strong>STABLE</strong><br>MODE <strong>SIMULATION</strong><br>FRAME <strong id="fps">-- FPS</strong></div>
  </div>
- <div id="reticle"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i></div>
- <div id="bottom">
-  <div class="panel" id="readout">ALT <b id="alt">1200</b> m<br>SPD <b id="spd">145</b> km/h<br>HULL <b id="hull">100</b>%</div>
-  <div class="panel" id="objective">OBJECTIVE: Fly through the navigation gates and tag the holographic test targets.</div>
-  <div class="panel" id="help">W / S — PITCH &nbsp; A / D — BANK<br>↑ ↓ ← → — CONTROL<br>SPACE — PULSE TAG &nbsp; SHIFT — BOOST</div>
+ <div id="reticle"><i class="reticle-dot"></i><small>FLIGHT VECTOR</small></div>
+ <div id="left-readout">
+  <div class="read-cell hud-panel"><div class="read-label">ALTITUDE</div><div class="read-value"><span id="alt">110</span><span class="read-unit">M</span></div></div>
+  <div class="read-cell hud-panel"><div class="read-label">SPEED</div><div class="read-value"><span id="spd">145</span><span class="read-unit">KM/H</span></div></div>
+  <div class="read-cell hud-panel"><div class="read-label">AIRFRAME</div><div class="read-value"><span id="hull">100</span><span class="read-unit">%</span></div></div>
+ </div>
+ <div id="objective" class="hud-panel">
+  <div id="objective-title">FLIGHT TEST OBJECTIVE</div>
+  <div id="objective-line">Pass through the illuminated navigation gates</div>
+  <div id="progress-track"><div id="progress-fill"></div></div>
+ </div>
+ <div id="radar-wrap"><canvas id="radar" width="160" height="160"></canvas></div>
+ <div id="toast"></div>
+</div>
+<div id="touch-ui">
+ <div id="stick" aria-label="Flight joystick"><div id="stick-knob"></div></div>
+ <div id="touch-actions">
+  <button class="touch-btn" id="boost-btn">BOOST</button>
+  <button class="touch-btn" id="tag-btn">SCAN<br>TARGET</button>
  </div>
 </div>
-<div id="touch">
- <div class="pad"><span></span><button data-key="w">▲</button><span></span><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
- <button id="fire">TAG</button>
+<div id="launch-screen">
+ <div id="launch-card">
+  <div id="launch-tag">UNMANNED FLIGHT SIMULATION / 01</div>
+  <h1>DRONE<br>STRIKE</h1>
+  <p id="launch-desc">A cinematic flight test across a vast desert range. Fly through illuminated checkpoints, follow the canyon corridor and scan the fictional holographic markers. Explore a fully 3D environment with responsive flight controls.</p>
+  <div id="feature-row">
+   <span class="feature">PROCEDURAL 3D WORLD</span>
+   <span class="feature">INERTIAL FLIGHT MODEL</span>
+   <span class="feature">MOBILE TOUCH CONTROLS</span>
+  </div>
+  <button id="launch">START FLIGHT</button>
+  <div id="loading-line">READY FOR PRE-FLIGHT CHECK</div>
+  <div id="error-box"></div>
+  <div id="footer-note">KEYBOARD: W/S PITCH • A/D BANK • SHIFT BOOST • SPACE SCAN<br>TOUCH: VIRTUAL JOYSTICK • BOOST • SCAN TARGET</div>
+ </div>
 </div>
-<div id="start"><div id="card">
- <div id="sub">UNMANNED FLIGHT SIMULATION</div><h1>DRONE STRIKE</h1>
- <p>A cinematic Three.js flight prototype. Pilot a stylized MQ-1-inspired drone over a vast desert range, pass navigation gates, and tag holographic training targets. This is an arcade simulation with fictional targets.</p>
- <p><b>Controls:</b> WASD / arrow keys to maneuver · Shift to boost · Space to tag targets.</p>
- <button id="launch">START FLIGHT</button>
-</div></div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb8c4);scene.fog=new THREE.Fog(0x9bb8c4,450,2600);
-const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,5000);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xd7efff,0x806044,2.1));
-const sun=new THREE.DirectionalLight(0xffedcf,2.7);sun.position.set(-500,800,250);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const sand=mat(0xb99b6d),sand2=mat(0x947b59),rock=mat(0x657078),dark=mat(0x252f35,.55,.35),droneMat=mat(0x56635d,.65,.25),glass=mat(0x182e3b,.3,.5),glow=new THREE.MeshBasicMaterial({color:0x45ffe0});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(4200,4200,1,1),sand);ground.rotation.x=-Math.PI/2;ground.position.y=-20;ground.receiveShadow=true;scene.add(ground);
-
-// animated ocean patch: layered shader waves, Fresnel edge and moving sun glints
-const oceanUniforms={uTime:{value:0},uDeep:{value:new THREE.Color(0x062b43)},uShallow:{value:new THREE.Color(0x278b91)},uSun:{value:new THREE.Vector3(-.4,.8,.25).normalize()}};
-const oceanMat=new THREE.ShaderMaterial({uniforms:oceanUniforms,transparent:false,vertexShader:`
-varying vec3 vWorld; varying vec3 vNormal; varying vec2 vUv; uniform float uTime;
-void main(){vUv=uv; vec3 p=position; float wave=sin(p.x*.018+uTime*1.1)*.8+cos(p.y*.025-uTime*.8)*.55+sin((p.x+p.y)*.009+uTime*.6)*.9; p.z+=wave; vec4 world=modelMatrix*vec4(p,1.0); vWorld=world.xyz; vNormal=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*world;}`,
-fragmentShader:`
-uniform vec3 uDeep; uniform vec3 uShallow; uniform vec3 uSun; uniform float uTime; varying vec3 vWorld; varying vec3 vNormal; varying vec2 vUv;
-void main(){vec3 N=normalize(vNormal); vec3 V=normalize(cameraPosition-vWorld); float fres=pow(1.0-max(dot(N,V),0.0),3.0); float rip=sin(vUv.x*950.0+uTime*2.0)*sin(vUv.y*740.0-uTime*1.7); float bands=smoothstep(.15,.95,rip); vec3 col=mix(uDeep,uShallow,.25+.22*bands+fres*.5); vec3 H=normalize(uSun+V); float spec=pow(max(dot(N,H),0.0),100.0); float sparkle=pow(max(dot(N,H),0.0),380.0); col+=vec3(.48,.72,.72)*spec*.7+vec3(1.0,.83,.57)*sparkle*.85; gl_FragColor=vec4(col,1.0);}`});
-const ocean=new THREE.Mesh(new THREE.PlaneGeometry(2300,2600,1,1),oceanMat);ocean.rotation.x=-Math.PI/2;ocean.position.set(1450,-18.8,-1050);scene.add(ocean);
-
-// terrain ridges
-for(let i=0;i<34;i++){const h=90+Math.random()*190,w=180+Math.random()*300;const mesh=new THREE.Mesh(new THREE.ConeGeometry(w,h,5),rock);mesh.position.set((Math.random()-.5)*2700,h/2-22,-700-Math.random()*2100);mesh.rotation.y=Math.random()*6;mesh.scale.z=.7+Math.random();mesh.castShadow=true;scene.add(mesh)}
-// desert ripples
-for(let i=0;i<95;i++){const ridge=new THREE.Mesh(new THREE.TorusGeometry(45+Math.random()*130,1.3,4,36,Math.PI),mat(0x806b50));ridge.rotation.x=Math.PI/2;ridge.position.set((Math.random()-.5)*2600,-18,-100-Math.random()*2300);ridge.scale.set(1,.35,1);scene.add(ridge)}
-// fictional remote test compound
-function box(w,h,d,material,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
-for(let i=0;i<24;i++){let x=(Math.random()-.5)*950,z=-500-Math.random()*1500;let w=18+Math.random()*36,h=12+Math.random()*34;box(w,h,18+Math.random()*30,mat(i%3?0x77766b:0xaaa18b),x,h/2-19,z);box(w*.65,1,3,dark,x,h-18,z)}
-// runway and hangars
-box(110,1,850,mat(0x40464a),0,-18,-850);
-for(let x of [-85,85])for(let z of [-600,-1000]){box(90,34,65,mat(0x777c78),x,0,z);const roof=new THREE.Mesh(new THREE.ConeGeometry(68,16,4),mat(0x555f60));roof.position.set(x,25,z);roof.rotation.y=Math.PI/4;scene.add(roof)}
-// stylized MQ-1 inspired unmanned aircraft
-const aircraft=new THREE.Group();scene.add(aircraft);
-const fus=new THREE.Mesh(new THREE.CylinderGeometry(1.7,2.7,27,12),droneMat);fus.rotation.x=Math.PI/2;fus.castShadow=true;aircraft.add(fus);
-const nose=new THREE.Mesh(new THREE.SphereGeometry(2.2,12,8),droneMat);nose.position.z=-14;aircraft.add(nose);
-const wing=new THREE.Mesh(new THREE.BoxGeometry(38,.65,5.5),droneMat);wing.position.set(0,.1,1);aircraft.add(wing);
-const tail=new THREE.Mesh(new THREE.BoxGeometry(12,.45,3),droneMat);tail.position.set(0,0,11);aircraft.add(tail);
-const fin=new THREE.Mesh(new THREE.BoxGeometry(.55,5,4),droneMat);fin.position.set(0,2,11);aircraft.add(fin);
-const prop=new THREE.Mesh(new THREE.BoxGeometry(.35,15,.3),dark);prop.position.z=15;aircraft.add(prop);
-const pod=new THREE.Mesh(new THREE.SphereGeometry(1.2,10,8),glass);pod.position.set(0,-2,-12);aircraft.add(pod);
-const navLight=new THREE.Mesh(new THREE.SphereGeometry(.55,8,8),glow);navLight.position.set(-18,0,1);aircraft.add(navLight);
-const nav2=navLight.clone();nav2.position.x=18;aircraft.add(nav2);
-aircraft.position.set(0,90,120);
-// target markers and gates: abstract, non-real-world training props
-
-// Cinematic, non-functional training-marker burst: hot core, sparks, smoke and expanding shock ring
-const effects=[];
-const rand=(a,b)=>a+Math.random()*(b-a);
-function spawnBurst(position){
- const group=new THREE.Group();group.position.copy(position);scene.add(group);
- const count=95,positions=new Float32Array(count*3),vel=[];
- for(let i=0;i<count;i++){positions[i*3]=rand(-2,2);positions[i*3+1]=rand(-2,2);positions[i*3+2]=rand(-2,2);const d=new THREE.Vector3(rand(-1,1),rand(-.15,1.4),rand(-1,1)).normalize();vel.push(d.multiplyScalar(rand(18,75)));}
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
- const fire=new THREE.Points(geo,new THREE.PointsMaterial({color:0xff9a32,size:5.5,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false}));group.add(fire);
- const smokeGeo=new THREE.BufferGeometry(),smokePos=new Float32Array(34*3),smokeVel=[];
- for(let i=0;i<34;i++){smokePos[i*3]=rand(-2,2);smokePos[i*3+1]=rand(-1,1);smokePos[i*3+2]=rand(-2,2);smokeVel.push(new THREE.Vector3(rand(-1,1),rand(.5,1.8),rand(-1,1)).multiplyScalar(rand(5,15)));}
- smokeGeo.setAttribute('position',new THREE.BufferAttribute(smokePos,3));
- const smoke=new THREE.Points(smokeGeo,new THREE.PointsMaterial({color:0x555d61,size:13,transparent:true,opacity:.58,depthWrite:false}));group.add(smoke);
- const ring=new THREE.Mesh(new THREE.TorusGeometry(2,.65,8,48),new THREE.MeshBasicMaterial({color:0xffc36a,transparent:true,opacity:.95,blending:THREE.AdditiveBlending}));ring.rotation.x=Math.PI/2;group.add(ring);
- const core=new THREE.Mesh(new THREE.SphereGeometry(3,12,10),new THREE.MeshBasicMaterial({color:0xffe2a0,transparent:true,opacity:.95,blending:THREE.AdditiveBlending}));group.add(core);
- effects.push({group,fire,smoke,ring,core,vel,smokeVel,life:1.8,max:1.8});
-}
-function updateEffects(dt){
- for(let i=effects.length-1;i>=0;i--){const e=effects[i];e.life-=dt;const t=1-e.life/e.max;
- const a=e.fire.geometry.attributes.position.array, b=e.smoke.geometry.attributes.position.array;
- for(let j=0;j<e.vel.length;j++){e.vel[j].y-=18*dt;a[j*3]+=e.vel[j].x*dt;a[j*3+1]+=e.vel[j].y*dt;a[j*3+2]+=e.vel[j].z*dt;}
- for(let j=0;j<e.smokeVel.length;j++){e.smokeVel[j].y+=3*dt;b[j*3]+=e.smokeVel[j].x*dt;b[j*3+1]+=e.smokeVel[j].y*dt;b[j*3+2]+=e.smokeVel[j].z*dt;}
- e.fire.geometry.attributes.position.needsUpdate=true;e.smoke.geometry.attributes.position.needsUpdate=true;
- e.fire.material.opacity=Math.max(0,1-t);e.fire.material.size=5.5*(1+t*.5);
- e.smoke.material.opacity=Math.max(0,.58*(1-t));e.smoke.material.size=13+t*19;
- e.ring.scale.setScalar(1+t*10);e.ring.material.opacity=1-t;e.core.scale.setScalar(1+t*3);e.core.material.opacity=1-t;
- if(e.life<=0){scene.remove(e.group);e.fire.geometry.dispose();e.smoke.geometry.dispose();effects.splice(i,1);}
- }
-}
-
-const targets=[];
-for(let i=0;i<9;i++){let x=(Math.random()-.5)*620,y=18+Math.random()*35,z=-350-i*190;const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(12,1.4,8,24),glow);g.add(ring);const core=new THREE.Mesh(new THREE.OctahedronGeometry(7),mat(0x2b766f,.35,.3));g.add(core);const beam=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,35,8),glow);beam.position.y=-24;g.add(beam);targets.push({group:g,tagged:false});}
-const gates=[];
-for(let i=0;i<7;i++){const g=new THREE.Group();g.position.set((Math.random()-.5)*320,90+Math.random()*100,-250-i*300);scene.add(g);const ring=new THREE.Mesh(new THREE.TorusGeometry(38,2.2,8,48),mat(0x43cbb7,.4,.4));g.add(ring);gates.push(g)}
-// clouds
-for(let i=0;i<25;i++){const cloud=new THREE.Group();for(let j=0;j<5;j++){let s=new THREE.Mesh(new THREE.SphereGeometry(18+Math.random()*17,8,6),new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.72}));s.position.set(j*23,Math.random()*8,Math.random()*24);cloud.add(s)}cloud.position.set((Math.random()-.5)*1800,250+Math.random()*350,-Math.random()*2200);scene.add(cloud)}
-const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='Space'){e.preventDefault();tagTarget()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-document.getElementById('fire').addEventListener('pointerdown',tagTarget);
-let active=false,speed=110,alt=90,heading=0,pitch=0,roll=0,tagged=0,gateCount=0;
-function tagTarget(){if(!active)return;let best=null,dist=Infinity;for(const t of targets){if(t.tagged)continue;const p=t.group.position.clone().project(camera);const d=Math.hypot(p.x,p.y);if(p.z<1&&d<dist){dist=d;best=t}}if(best&&dist<.24){best.tagged=true;spawnBurst(best.group.position.clone());best.group.scale.setScalar(.001);tagged++;document.getElementById('objective').textContent='TRAINING TAG CONFIRMED — '+tagged+'/'+targets.length+' markers';}}
-document.getElementById('launch').onclick=()=>{active=true;document.getElementById('start').style.display='none';};
-let last=performance.now();
-function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;oceanUniforms.uTime.value=now/1000;updateEffects(dt);
-if(active){
-const turn=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0);
-const climb=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
-heading+=turn*dt*.65;pitch=THREE.MathUtils.clamp(pitch+climb*dt*.55,-.48,.48);roll=THREE.MathUtils.lerp(roll,-turn*.55,.06);
-speed=THREE.MathUtils.lerp(speed,keys.shift?175:125,.02);const dir=new THREE.Vector3(Math.sin(heading),Math.sin(pitch),-Math.cos(heading));
-aircraft.position.addScaledVector(dir,speed*dt*.8);aircraft.position.y=THREE.MathUtils.clamp(aircraft.position.y+climb*speed*dt*.45,22,360);
-aircraft.rotation.set(-pitch,heading,roll,'YXZ');
-prop.rotation.z+=dt*35;
-for(const g of gates){if(!g.userData.done&&aircraft.position.distanceTo(g.position)<45){g.userData.done=true;g.visible=false;gateCount++;document.getElementById('objective').textContent='NAVIGATION GATE PASSED — '+gateCount+'/'+gates.length}}
-document.getElementById('alt').textContent=Math.round(aircraft.position.y*12);document.getElementById('spd').textContent=Math.round(speed*1.35);
-}
-const behind=new THREE.Vector3(0,13,38).applyQuaternion(aircraft.quaternion).add(aircraft.position);
-camera.position.lerp(behind,.075);const look=aircraft.position.clone().add(new THREE.Vector3(0,0,-45).applyQuaternion(aircraft.quaternion));camera.lookAt(look);
-renderer.render(scene,camera)}
-requestAnimationFrame(animate);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+<script>
+(function(){
+ const button=document.getElementById('launch');
+ const line=document.getElementById('loading-line');
+ const error=document.getElementById('error-box');
+ button.addEventListener('click',async function(){
+  button.disabled=true;button.textContent='LOADING FLIGHT SYSTEMS';line.textContent='CHECKING GRAPHICS ENGINE…';error.style.display='none';
+  try{
+   const game=await import('./game.js?v=2');
+   await game.startGame();
+   document.body.classList.add('playing');
+   document.getElementById('launch-screen').style.display='none';
+  }catch(err){
+   console.error(err);
+   button.disabled=false;button.textContent='RETRY FLIGHT SYSTEMS';
+   line.textContent='STARTUP FAILED';
+   error.style.display='block';
+   error.textContent='The 3D engine could not start. ' + (err && err.message ? err.message : String(err)) + ' — Check your connection and try again.';
+  }
+ });
+})();
 </script>
-</body></html>
+</body>
+</html>
