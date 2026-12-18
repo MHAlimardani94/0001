@@ -218,29 +218,29 @@ function addBase() {
     const edge = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 720), white); edge.rotation.x = -Math.PI / 2; edge.position.set(x, -20.32, -660); base.add(edge);
   }
   for (let x of [-170, 170]) {
-    addBox(base, 96, 27, 86, concrete, x, -6.5, -610);
-    const roof = addBox(base, 104, 5, 94, concreteDark, x, 9.5, -610);
-    addBox(base, 74, 16, 2, metal, x, -11, -565);
-    for (let j = 0; j < 5; j++) addBox(base, 1.2, 13, 1, white, x - 30 + j * 15, -11, -563.5);
-    addBox(base, 18, 4, 11, metal, x + 27, 14, -635);
-    addBox(base, 9, 3, 5, metal, x - 27, 14, -584);
+    addBox(base, 96, 27, 86, concrete, x, -11.5, -610);
+    const roof = addBox(base, 104, 5, 94, concreteDark, x, 4.5, -610);
+    addBox(base, 74, 16, 2, metal, x, -16, -565);
+    for (let j = 0; j < 5; j++) addBox(base, 1.2, 13, 1, white, x - 30 + j * 15, -16, -563.5);
+    addBox(base, 18, 4, 11, metal, x + 27, 9, -635);
+    addBox(base, 9, 3, 5, metal, x - 27, 9, -584);
   }
   // Control tower and service buildings
-  addBox(base, 58, 18, 48, concrete, 255, -11, -620);
-  addBox(base, 15, 52, 15, concreteDark, 255, 24, -620);
-  addBox(base, 26, 10, 26, metal, 255, 55, -620);
-  addBox(base, 25, 2, 2, white, 255, 55, -606);
-  addBox(base, 2, 2, 25, white, 243, 55, -620);
-  const antenna = new THREE.Mesh(new THREE.CylinderGeometry(.7, 1, 24, 8), metal); antenna.position.set(255, 73, -620); base.add(antenna);
+  addBox(base, 58, 18, 48, concrete, 255, -16, -620);
+  addBox(base, 15, 52, 15, concreteDark, 255, 20, -620);
+  addBox(base, 26, 10, 26, metal, 255, 51, -620);
+  addBox(base, 25, 2, 2, white, 255, 51, -606);
+  addBox(base, 2, 2, 25, white, 243, 51, -620);
+  const antenna = new THREE.Mesh(new THREE.CylinderGeometry(.7, 1, 24, 8), metal); antenna.position.set(255, 69, -620); base.add(antenna);
   for (let i = 0; i < 8; i++) {
     const lamp = new THREE.Mesh(new THREE.SphereGeometry(2, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffcf82 }));
     lamp.position.set(i % 2 ? 70 : -70, -15, -320 - i * 82); base.add(lamp);
   }
   for (let i = 0; i < 18; i++) {
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(.35, .55, 9, 6), metal);
-    pole.position.set(-235 + i * 27, -16, -470); base.add(pole);
+    pole.position.set(-235 + i * 27, -20.5, -470); base.add(pole);
     const cap = new THREE.Mesh(new THREE.SphereGeometry(1.2, 6, 6), new THREE.MeshBasicMaterial({ color: 0x75dfd4 }));
-    cap.position.set(-235 + i * 27, -10.8, -470); base.add(cap);
+    cap.position.set(-235 + i * 27, -15.3, -470); base.add(cap);
   }
 }
 
