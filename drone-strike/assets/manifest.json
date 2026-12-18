@@ -1,0 +1,95 @@
+{
+  "format": "GLB 2.0",
+  "policy": "No procedural mesh generation for visible game assets. All visible aircraft, terrain pieces, buildings, vehicles and props are loaded as GLB models.",
+  "assets": [
+    {
+      "id": "player-drone",
+      "file": "military-surveillance-drone.glb",
+      "url": "https://mint.gg/free-3d-models/download/military-surveillance-drone.glb",
+      "source": "Mint",
+      "license": "CC0 1.0",
+      "details": "Realistic fixed-wing surveillance drone, 19,592 triangles, embedded textures, static mesh."
+    },
+    {
+      "id": "desert-oasis",
+      "file": "desert-oasis-with-pond-palms-and-grass.glb",
+      "url": "https://www.innerscene.com/api/library/desert-oasis-with-pond-palms-and-grass-dd35a1cf/download",
+      "source": "Innerscene",
+      "license": "CC0 1.0",
+      "details": "Sculpted desert oasis terrain scene, pond, palms and grass."
+    },
+    {
+      "id": "desert-mesa",
+      "file": "desert-mesa-with-strata-and-talus.glb",
+      "url": "https://www.innerscene.com/api/library/desert-mesa-with-strata-and-talus-ca730567/download",
+      "source": "Innerscene",
+      "license": "CC0 1.0",
+      "details": "Sculpted stratified sandstone mesa and talus."
+    },
+    {
+      "id": "camp-scene",
+      "file": "armoured-column-field-camp.glb",
+      "url": "https://cdn.3dassets.dev/assets/23739/v1/model.glb",
+      "source": "3DAssets.dev",
+      "license": "CC0 1.0",
+      "details": "Composed military camp scene with vehicles, guard tower, barriers and tents; 15,614 triangles."
+    },
+    {
+      "id": "radar-trailer",
+      "file": "radar-trailer.glb",
+      "url": "https://cdn.3dassets.dev/assets/23685/v1/model.glb",
+      "source": "3DAssets.dev",
+      "license": "CC0 1.0",
+      "details": "Radar trailer model."
+    },
+    {
+      "id": "guard-tower",
+      "file": "guard-tower.glb",
+      "url": "https://cdn.3dassets.dev/assets/23692/v1/model.glb",
+      "source": "3DAssets.dev",
+      "license": "CC0 1.0",
+      "details": "Timber guard tower."
+    },
+    {
+      "id": "command-vehicle",
+      "file": "command-vehicle.glb",
+      "url": "https://cdn.3dassets.dev/assets/23681/v1/model.glb",
+      "source": "3DAssets.dev",
+      "license": "CC0 1.0",
+      "details": "Command shelter vehicle with mast and roof dish."
+    },
+    {
+      "id": "supply-truck",
+      "file": "supply-truck.glb",
+      "url": "https://cdn.3dassets.dev/assets/23674/v1/model.glb",
+      "source": "3DAssets.dev",
+      "license": "CC0 1.0",
+      "details": "6x6 cargo truck."
+    },
+    {
+      "id": "fuel-tanker",
+      "file": "fuel-tanker.glb",
+      "url": "https://cdn.3dassets.dev/assets/23675/v1/model.glb",
+      "source": "3DAssets.dev",
+      "license": "CC0 1.0",
+      "details": "6x6 fuel tanker."
+    },
+    {
+      "id": "command-tent",
+      "file": "command-tent.glb",
+      "url": "https://cdn.3dassets.dev/assets/23689/v1/model.glb",
+      "source": "3DAssets.dev",
+      "license": "CC0 1.0",
+      "details": "Large ridge tent with awning."
+    },
+    {
+      "id": "storage-container",
+      "file": "storage-container.glb",
+      "url": "https://cdn.3dassets.dev/assets/23702/v1/model.glb",
+      "source": "3DAssets.dev",
+      "license": "CC0 1.0",
+      "details": "Steel storage container."
+    }
+  ],
+  "runtime": "Three.js GLTFLoader; external GLB files are loaded as static models. Source URLs are pinned where versioned CDN URLs are available."
+}
