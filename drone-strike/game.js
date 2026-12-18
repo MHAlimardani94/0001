@@ -2,17 +2,8 @@ const THREE = await loadThree();
 const { GLTFLoader } = await import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');
 
 async function loadThree() {
-  const sources = [
-    'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
-    'https://unpkg.com/three@0.170.0/build/three.module.js',
-    'https://esm.sh/three@0.170.0'
-  ];
-  const errors = [];
-  for (const url of sources) {
-    try { return await import(url); }
-    catch (error) { errors.push(url + ': ' + (error?.message || String(error))); }
-  }
-  throw new Error('Three.js could not be loaded. ' + errors.join(' | '));
+  try { return await import('https://esm.sh/three@0.170.0'); }
+  catch (error) { throw new Error('Three.js could not be loaded from esm.sh: ' + (error?.message || String(error))); }
 }
 
 const ASSETS = {
@@ -25,9 +16,11 @@ const ASSETS = {
   commandVehicle: 'https://cdn.3dassets.dev/assets/23681/v1/model.glb',
   supplyTruck: 'https://cdn.3dassets.dev/assets/23674/v1/model.glb',
   fuelTanker: 'https://cdn.3dassets.dev/assets/23675/v1/model.glb',
-  controlTower: 'https://tevy.dev/models/control-tower/v2/lod2.glb',
-  cliff: 'https://tevy.dev/models/cliff-face/v1/lod2.glb',
-  sandstone: 'https://tevy.dev/models/red-sandstone-mesa/v1/lod2.glb'
+  commandVehicle: 'https://cdn.3dassets.dev/assets/23681/v1/model.glb',
+  supplyTruck: 'https://cdn.3dassets.dev/assets/23674/v1/model.glb',
+  fuelTanker: 'https://cdn.3dassets.dev/assets/23675/v1/model.glb',
+  commandTent: 'https://cdn.3dassets.dev/assets/23689/v1/model.glb',
+  storageContainer: 'https://cdn.3dassets.dev/assets/23702/v1/model.glb'
 };
 
 let scene, camera, renderer, aircraft, clock, loader;
@@ -104,23 +97,8 @@ async function addEnvironment() {
     loadGLB(ASSETS.commandVehicle).then(g => fitAndPlace(g.scene, { x: 120, y: 0, z: -560 }, 16)),
     loadGLB(ASSETS.supplyTruck).then(g => fitAndPlace(g.scene, { x: 145, y: 0, z: -590 }, 14)),
     loadGLB(ASSETS.fuelTanker).then(g => fitAndPlace(g.scene, { x: 185, y: 0, z: -575 }, 16)),
-    loadGLB(ASSETS.controlTower).then(g => fitAndPlace(g.scene, { x: 250, y: 0, z: -680 }, 45)),
-    loadGLB(ASSETS.cliff).then(g => {
-      const model = g.scene;
-      fitAndPlace(model, { x: -1120, y: 0, z: -2300 }, 580);
-      const second = model.clone(true);
-      second.position.set(1050, 0, -2750);
-      second.rotation.y = Math.PI;
-      scene.add(second);
-    }),
-    loadGLB(ASSETS.sandstone).then(g => {
-      const model = g.scene;
-      fitAndPlace(model, { x: 690, y: 0, z: -870 }, 175);
-      const second = model.clone(true);
-      second.position.set(-720, 0, -1880);
-      second.rotation.y = .8;
-      scene.add(second);
-    })
+    loadGLB(ASSETS.commandTent).then(g => fitAndPlace(g.scene, { x: -170, y: 0, z: -640 }, 28)),
+    loadGLB(ASSETS.storageContainer).then(g => fitAndPlace(g.scene, { x: 220, y: 0, z: -630 }, 18))
   ];
   const results = await Promise.allSettled(jobs);
   const failed = results.filter(r => r.status === 'rejected');
@@ -136,7 +114,7 @@ async function makeDrone() {
   const size = box.getSize(new THREE.Vector3());
   const scale = 34 / Math.max(size.x, size.y, size.z);
   model.scale.setScalar(scale);
-  model.rotation.y = Math.PI / 2;
+  model.rotation.y = Math.PI;
   const scaledBox = new THREE.Box3().setFromObject(model);
   model.position.y -= scaledBox.min.y;
   root.add(model);
