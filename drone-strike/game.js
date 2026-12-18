@@ -102,7 +102,7 @@ function addSky() {
     side: THREE.BackSide,
     depthWrite: false,
     vertexShader: 'varying vec3 vDir; void main(){ vec4 p=modelMatrix*vec4(position,1.0); vDir=normalize(p.xyz-cameraPosition); gl_Position=projectionMatrix*viewMatrix*p; }',
-    fragmentShader: 'varying vec3 vDir; void main(){ float h=clamp(normalize(vDir).y*.5+.5,0.0,1.0); vec3 horizon=vec3(.93,.61,.39); vec3 zenith=vec3(.045,.15,.28); vec3 col=mix(horizon,zenith,pow(h,.78)); float sun=pow(max(dot(normalize(vDir),normalize(vec3(-.84,.22,-.48))),0.0),180.0); float halo=pow(max(dot(normalize(vDir),normalize(vec3(-.84,.22,-.48))),0.0),12.0); col+=vec3(1.0,.62,.31)*sun*2.0+vec3(.95,.47,.23)*halo*.38; float haze=pow(1.0-abs(normalize(vDir).y),5.0); col=mix(col,vec3(.96,.62,.42),haze*.18); gl_FragColor=vec4(col,1.0); }'
+    fragmentShader: 'varying vec3 vDir; void main(){ float h=clamp(normalize(vDir).y*.5+.5,0.0,1.0); vec3 horizon=vec3(.93,.61,.39); vec3 zenith=vec3(.045,.15,.28); vec3 col=mix(horizon,zenith,pow(h,.78)); float sun=pow(max(dot(normalize(vDir),normalize(vec3(-.84,.22,-.48))),0.0),180.0); float halo=pow(max(dot(normalize(vDir),normalize(vec3(-.84,.22,-.48))),0.0),12.0); col+=vec3(1.0,.62,.31)*sun*2.0+vec3(.95,.47,.23)*halo*.38; float haze=pow(1.0-abs(normalize(vDir).y),5.0); col=mix(col,vec3(.96,.62,.42),haze*.18); gl_FragColor=vec4(col,1.0); #include <tonemapping_fragment> #include <colorspace_fragment> }'
   });
   const sky = new THREE.Mesh(geometry, material); sky.frustumCulled = false; scene.add(sky);
   const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeCloudTexture(), color: 0xffc18a, transparent: true, opacity: .7, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -259,7 +259,7 @@ function makeDrone() {
   wingShape.moveTo(-2.1, -8.5); wingShape.lineTo(-2.6, -4.5); wingShape.lineTo(-16.8, -.9); wingShape.lineTo(-19, 2.4); wingShape.lineTo(-6.8, 4.6); wingShape.lineTo(-4.2, 7.5); wingShape.lineTo(4.2, 7.5); wingShape.lineTo(6.8, 4.6); wingShape.lineTo(19, 2.4); wingShape.lineTo(16.8, -.9); wingShape.lineTo(2.6, -4.5); wingShape.lineTo(2.1, -8.5); wingShape.closePath();
   const wingGeo = new THREE.ExtrudeGeometry(wingShape, { depth: .55, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: .14, bevelThickness: .14 });
   const wing = new THREE.Mesh(wingGeo, bodyMat); wing.rotation.x = Math.PI / 2; wing.position.y = .1; airframe.add(wing);
-  const stripe = new THREE.Mesh(new THREE.BoxGeometry(28, .035, .24), markingMat); stripe.position.set(0, .48, .9); airframe.add(stripe);
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(28, .035, .24), markingMat); stripe.position.set(0, .16, .9); airframe.add(stripe);
   // Twin canted tail surfaces and small stabilizer
   for (const side of [-1, 1]) {
     const tail = new THREE.Mesh(new THREE.BoxGeometry(7.5, .42, 3.4), bodyMat);
@@ -489,11 +489,11 @@ function tick(now) {
 
 export async function startGame() {
   if (active) return;
-  const canvas = document.createElement('canvas');
-  const gl = canvas.getContext('webgl2', { antialias: !mobile, alpha: false, powerPreference: 'high-performance' });
-  if (!gl) throw new Error('This browser did not provide WebGL 2. Try Safari/Chrome with graphics acceleration enabled.');
-  const rendererCanvas = document.createElement('canvas');
-  renderer = new THREE.WebGLRenderer({ canvas: rendererCanvas, context: gl, antialias: !mobile, powerPreference: 'high-performance' });
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: !mobile, alpha: false, powerPreference: 'high-performance' });
+  } catch (error) {
+    throw new Error('WebGL 2 could not be initialized. Try Safari/Chrome with graphics acceleration enabled. ' + (error && error.message ? error.message : ''));
+  }
   renderer.domElement.id = 'game-canvas';
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.65));
   renderer.setSize(window.innerWidth, window.innerHeight);
