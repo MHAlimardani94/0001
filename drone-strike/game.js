@@ -102,7 +102,7 @@ function addSky() {
     side: THREE.BackSide,
     depthWrite: false,
     vertexShader: 'varying vec3 vDir; void main(){ vec4 p=modelMatrix*vec4(position,1.0); vDir=normalize(p.xyz-cameraPosition); gl_Position=projectionMatrix*viewMatrix*p; }',
-    fragmentShader: 'varying vec3 vDir; void main(){ float h=clamp(normalize(vDir).y*.5+.5,0.0,1.0); vec3 horizon=vec3(.93,.61,.39); vec3 zenith=vec3(.045,.15,.28); vec3 col=mix(horizon,zenith,pow(h,.78)); float sun=pow(max(dot(normalize(vDir),normalize(vec3(-.84,.22,-.48))),0.0),180.0); float halo=pow(max(dot(normalize(vDir),normalize(vec3(-.84,.22,-.48))),0.0),12.0); col+=vec3(1.0,.62,.31)*sun*2.0+vec3(.95,.47,.23)*halo*.38; float haze=pow(1.0-abs(normalize(vDir).y),5.0); col=mix(col,vec3(.96,.62,.42),haze*.18); gl_FragColor=vec4(col,1.0); #include <tonemapping_fragment> #include <colorspace_fragment> }'
+    fragmentShader: 'varying vec3 vDir; void main(){ float h=clamp(normalize(vDir).y*.5+.5,0.0,1.0); vec3 horizon=vec3(.93,.61,.39); vec3 zenith=vec3(.045,.15,.28); vec3 col=mix(horizon,zenith,pow(h,.78)); float sun=pow(max(dot(normalize(vDir),normalize(vec3(-.84,.22,-.48))),0.0),180.0); float halo=pow(max(dot(normalize(vDir),normalize(vec3(-.84,.22,-.48))),0.0),12.0); col+=vec3(1.0,.62,.31)*sun*2.0+vec3(.95,.47,.23)*halo*.38; float haze=pow(1.0-abs(normalize(vDir).y),5.0); col=mix(col,vec3(.96,.62,.42),haze*.18); gl_FragColor=vec4(col,1.0); }'
   });
   const sky = new THREE.Mesh(geometry, material); sky.frustumCulled = false; scene.add(sky);
   const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeCloudTexture(), color: 0xffc18a, transparent: true, opacity: .7, depthWrite: false, blending: THREE.AdditiveBlending }));
