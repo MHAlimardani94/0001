@@ -72,7 +72,8 @@ fragmentShader:`
 uniform vec3 uDeep; uniform vec3 uShallow; uniform vec3 uSun; uniform float uTime; varying vec3 vWorld; varying vec3 vNormal; varying vec2 vUv;
 void main(){vec3 N=normalize(vNormal); vec3 V=normalize(cameraPosition-vWorld); float fres=pow(1.0-max(dot(N,V),0.0),3.0); float rip=sin(vUv.x*950.0+uTime*2.0)*sin(vUv.y*740.0-uTime*1.7); float bands=smoothstep(.15,.95,rip); vec3 col=mix(uDeep,uShallow,.25+.22*bands+fres*.5); vec3 H=normalize(uSun+V); float spec=pow(max(dot(N,H),0.0),100.0); float sparkle=pow(max(dot(N,H),0.0),380.0); col+=vec3(.48,.72,.72)*spec*.7+vec3(1.0,.83,.57)*sparkle*.85; gl_FragColor=vec4(col,1.0);}`});
 const ocean=new THREE.Mesh(new THREE.PlaneGeometry(2300,2600,1,1),oceanMat);ocean.rotation.x=-Math.PI/2;ocean.position.set(1450,-18.8,-1050);scene.add(ocean);
-\n// terrain ridges
+
+// terrain ridges
 for(let i=0;i<34;i++){const h=90+Math.random()*190,w=180+Math.random()*300;const mesh=new THREE.Mesh(new THREE.ConeGeometry(w,h,5),rock);mesh.position.set((Math.random()-.5)*2700,h/2-22,-700-Math.random()*2100);mesh.rotation.y=Math.random()*6;mesh.scale.z=.7+Math.random();mesh.castShadow=true;scene.add(mesh)}
 // desert ripples
 for(let i=0;i<95;i++){const ridge=new THREE.Mesh(new THREE.TorusGeometry(45+Math.random()*130,1.3,4,36,Math.PI),mat(0x806b50));ridge.rotation.x=Math.PI/2;ridge.position.set((Math.random()-.5)*2600,-18,-100-Math.random()*2300);ridge.scale.set(1,.35,1);scene.add(ridge)}
@@ -125,7 +126,8 @@ function updateEffects(dt){
  if(e.life<=0){scene.remove(e.group);e.fire.geometry.dispose();e.smoke.geometry.dispose();effects.splice(i,1);}
  }
 }
-\nconst targets=[];
+
+const targets=[];
 for(let i=0;i<9;i++){let x=(Math.random()-.5)*620,y=18+Math.random()*35,z=-350-i*190;const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
 const ring=new THREE.Mesh(new THREE.TorusGeometry(12,1.4,8,24),glow);g.add(ring);const core=new THREE.Mesh(new THREE.OctahedronGeometry(7),mat(0x2b766f,.35,.3));g.add(core);const beam=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,35,8),glow);beam.position.y=-24;g.add(beam);targets.push({group:g,tagged:false});}
 const gates=[];
