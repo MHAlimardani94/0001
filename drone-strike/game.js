@@ -16,9 +16,6 @@ const ASSETS = {
   commandVehicle: 'https://cdn.3dassets.dev/assets/23681/v1/model.glb',
   supplyTruck: 'https://cdn.3dassets.dev/assets/23674/v1/model.glb',
   fuelTanker: 'https://cdn.3dassets.dev/assets/23675/v1/model.glb',
-  commandVehicle: 'https://cdn.3dassets.dev/assets/23681/v1/model.glb',
-  supplyTruck: 'https://cdn.3dassets.dev/assets/23674/v1/model.glb',
-  fuelTanker: 'https://cdn.3dassets.dev/assets/23675/v1/model.glb',
   commandTent: 'https://cdn.3dassets.dev/assets/23689/v1/model.glb',
   storageContainer: 'https://cdn.3dassets.dev/assets/23702/v1/model.glb'
 };
